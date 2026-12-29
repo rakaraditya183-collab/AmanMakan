@@ -9,16 +9,40 @@ let lastShareText = '';
 
 // Isi contoh produk 1-klik
 window.loadSample = function (type) {
-  if (sampleProducts[type]) {
+  if (typeof sampleProducts !== 'undefined' && sampleProducts[type] && ingredientsInput) {
     ingredientsInput.value = sampleProducts[type];
   }
 };
+
+// Escape karakter khusus untuk RegExp
+function escapeRegExp(text) {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// Pencocokan kata kunci yang lebih akurat (hindari salah deteksi di tengah kata, mis. "oat" di "benzoat")
+function matchKeyword(text, keyword) {
+  const escaped = escapeRegExp(keyword.toLowerCase());
+  const regex = new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, 'i');
+  return regex.test(text);
+}
 
 // Fitur Scan Foto Komposisi menggunakan Tesseract.js
 if (photoInput) {
   photoInput.addEventListener('change', async function (e) {
     const file = e.target.files[0];
     if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      ocrStatus.textContent = '❌ File harus berupa gambar (JPG/PNG/WebP).';
+      photoInput.value = '';
+      return;
+    }
+
+    if (typeof Tesseract === 'undefined') {
+      ocrStatus.textContent = '❌ Pustaka OCR belum siap. Silakan ketik komposisi secara manual.';
+      photoInput.value = '';
+      return;
+    }
 
     ocrStatus.textContent = '⏳ Sedang membaca teks dari foto...';
     try {
@@ -29,10 +53,22 @@ if (photoInput) {
           }
         }
       });
-      ingredientsInput.value = result.data.text.replace(/\n/g, ' ').trim();
-      ocrStatus.textContent = '✅ Teks berhasil dibaca! Silakan klik Analisis Keamanan Bahan.';
+
+      const cleanedText = result.data.text
+        .replace(/[\r\n]+/g, ' ')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+
+      if (!cleanedText) {
+        ocrStatus.textContent = '⚠️ Teks tidak terbaca jelas. Coba foto ulang lebih dekat atau ketik manual.';
+      } else {
+        ingredientsInput.value = cleanedText;
+        ocrStatus.textContent = '✅ Teks berhasil dibaca! Silakan klik Analisis Keamanan Bahan.';
+      }
     } catch (err) {
       ocrStatus.textContent = '❌ Gagal membaca foto. Silakan ketik komposisi secara manual.';
+    } finally {
+      photoInput.value = '';
     }
   });
 }
@@ -56,41 +92,56 @@ if (analyzeBtn) {
     resultCards.innerHTML = '';
     let dangerCount = 0;
     let warnCount = 0;
-    const foundNames = [];
+    const foundItems = [];
+    const dangerNames = [];
+    const warnNames = [];
 
     ingredientsDB.forEach((item) => {
-      const isMatch = item.keywords.some((kw) => rawText.includes(kw));
-      if (!isMatch) return;
+      const matchedKeywords = item.keywords.filter((kw) => matchKeyword(rawText, kw));
+      if (matchedKeywords.length === 0) return;
 
-      foundNames.push(item.name);
       const isAllergyMatch = selectedAllergies.includes(item.allergyTag);
 
+      let priority = 3;
       let badge = '🟢 Aman';
       let cardStyle = 'bg-emerald-50 border-emerald-200';
+
       if (isAllergyMatch) {
+        priority = 1;
         badge = '🔴 Peringatan Alergi';
         cardStyle = 'bg-rose-50 border-rose-300';
         dangerCount++;
+        dangerNames.push(item.name);
       } else if (item.level === 'waspada') {
+        priority = 2;
         badge = '🟡 Waspada / Batasi';
         cardStyle = 'bg-amber-50 border-amber-200';
         warnCount++;
+        warnNames.push(item.name);
       }
 
+      foundItems.push({ item, matchedKeywords, badge, cardStyle, priority });
+    });
+
+    // Urutkan agar Peringatan Alergi tampil paling atas
+    foundItems.sort((a, b) => a.priority - b.priority);
+
+    foundItems.forEach(({ item, matchedKeywords, badge, cardStyle }) => {
       const card = document.createElement('div');
       card.className = `result-card p-5 rounded-2xl border ${cardStyle} space-y-2`;
       card.innerHTML = `
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold uppercase text-slate-500">${item.category}</span>
-          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white shadow-sm">${badge}</span>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white shadow-sm shrink-0">${badge}</span>
         </div>
         <h4 class="font-bold text-slate-900 text-lg">${item.name}</h4>
         <p class="text-sm text-slate-700">${item.desc}</p>
+        <p class="text-xs text-slate-500 pt-1">Terdeteksi pada label: <span class="font-semibold text-slate-700">${matchedKeywords.join(', ')}</span></p>
       `;
       resultCards.appendChild(card);
     });
 
-    if (foundNames.length === 0) {
+    if (foundItems.length === 0) {
       resultCards.innerHTML = '<p class="text-slate-500 col-span-full">Tidak ditemukan bahan kimia/alergen berisiko tinggi di database kami.</p>';
     }
 
@@ -109,8 +160,18 @@ if (analyzeBtn) {
       summaryDesc.textContent = 'Tidak ditemukan bahan pemicu alergi atau pengawet berisiko tinggi.';
     }
 
-    lastShareText = `*Hasil Cek AmanMakan*%0AStatus: ${summaryTitle.textContent}%0ABahan terdeteksi: ${foundNames.join(', ') || 'Aman'}`;
+    const foundNames = foundItems.map((entry) => entry.item.name);
+    const shareLines = [
+      '*Hasil Cek AmanMakan*',
+      `Status: ${summaryTitle.textContent}`,
+      dangerNames.length ? `🔴 Pemicu Alergi: ${dangerNames.join(', ')}` : null,
+      warnNames.length ? `🟡 Perlu Dibatasi: ${warnNames.join(', ')}` : null,
+      foundNames.length === 0 ? '🟢 Tidak ditemukan bahan berisiko tinggi.' : null
+    ].filter(Boolean);
+
+    lastShareText = encodeURIComponent(shareLines.join('\n'));
     resultSection.classList.remove('hidden');
+    resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
     if (typeof window.saveHistory === 'function') {
       window.saveHistory(summaryTitle.textContent, foundNames);
@@ -120,5 +181,9 @@ if (analyzeBtn) {
 
 // Bagikan ke WhatsApp
 document.getElementById('share-wa-btn')?.addEventListener('click', () => {
+  if (!lastShareText) {
+    alert('Silakan lakukan analisis komposisi terlebih dahulu sebelum membagikan.');
+    return;
+  }
   window.open(`https://wa.me/?text=${lastShareText}`, '_blank');
 });
