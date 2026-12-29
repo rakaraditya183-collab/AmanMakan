@@ -12,67 +12,81 @@
 <body class="bg-emerald-50/30 text-slate-800 font-sans antialiased">
 
   <!-- Navbar (Anggota 2: UI/UX & Landing) -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-emerald-100">
-    <nav class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="#hero" class="flex items-center gap-2 text-xl font-bold text-emerald-700">
-        <span>🥗</span>
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-emerald-100 shadow-sm">
+    <nav class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2.5 text-xl font-extrabold text-emerald-700 tracking-tight hover:opacity-90 transition">
+        <span class="w-9 h-9 rounded-xl bg-emerald-100 flex items-center justify-center text-lg shadow-sm">🥗</span>
         <span>AmanMakan</span>
       </a>
-      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-        <a href="#hero" class="hover:text-emerald-600 transition">Beranda</a>
-        <a href="#cek" class="hover:text-emerald-600 transition">Cek Komposisi</a>
-        <a href="#kamus" class="hover:text-emerald-600 transition">Kamus Bahan</a>
-        <a href="#riwayat" class="hover:text-emerald-600 transition">Riwayat</a>
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#hero" class="nav-link hover:text-emerald-700 transition">Beranda</a>
+        <a href="#cek" class="nav-link hover:text-emerald-700 transition">Cek Komposisi</a>
+        <a href="#kamus" class="nav-link hover:text-emerald-700 transition">Kamus Bahan</a>
+        <a href="#riwayat" class="nav-link hover:text-emerald-700 transition">Riwayat</a>
+        <a href="#cek" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-sm transition">
+          Cek Sekarang
+        </a>
       </div>
-      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-emerald-700 hover:bg-emerald-50" aria-label="Buka Menu">
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-emerald-700 hover:bg-emerald-50 transition" aria-label="Buka Menu">
         ☰
       </button>
     </nav>
     <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2 text-sm font-medium text-slate-600 bg-white border-b border-emerald-100">
-      <a href="#hero" class="block py-1 hover:text-emerald-600">Beranda</a>
-      <a href="#cek" class="block py-1 hover:text-emerald-600">Cek Komposisi</a>
-      <a href="#kamus" class="block py-1 hover:text-emerald-600">Kamus Bahan</a>
-      <a href="#riwayat" class="block py-1 hover:text-emerald-600">Riwayat</a>
+      <a href="#hero" class="block py-1.5 hover:text-emerald-600 transition">Beranda</a>
+      <a href="#cek" class="block py-1.5 hover:text-emerald-600 transition">Cek Komposisi</a>
+      <a href="#kamus" class="block py-1.5 hover:text-emerald-600 transition">Kamus Bahan</a>
+      <a href="#riwayat" class="block py-1.5 hover:text-emerald-600 transition">Riwayat</a>
     </div>
   </header>
 
   <main>
     <!-- Hero Section (Anggota 2: UI/UX & Landing) -->
-    <section id="hero" class="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
-      <div class="space-y-6">
-        <span class="inline-block px-3 py-1 text-xs font-semibold bg-emerald-100 text-emerald-800 rounded-full">
-          Pelayanan Masyarakat — Keamanan Pangan Keluarga
-        </span>
-        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight">
-          Pahami Isi Kemasan Makanan Sebelum Dikonsumsi.
-        </h1>
-        <p class="text-slate-600 text-lg">
-          Foto atau ketik komposisi makanan kemasan untuk mendeteksi bahan alergen, gula tersembunyi, pengawet, dan pewarna dengan bahasa yang mudah dipahami.
-        </p>
-        <div class="flex flex-wrap gap-3">
-          <a href="#cek" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-sm transition">
-            Cek Makanan Sekarang
-          </a>
-          <a href="#kamus" class="px-6 py-3 bg-white hover:bg-emerald-50 text-emerald-700 font-semibold rounded-xl border border-emerald-200 transition">
-            Lihat Kamus Bahan
-          </a>
+    <section id="hero" class="hero-bg">
+      <div class="max-w-6xl mx-auto px-4 py-14 md:py-24 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+        <div class="space-y-6 animate-fade-in-up">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold bg-emerald-100 text-emerald-800 rounded-full border border-emerald-200/60">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Pelayanan Masyarakat — Keamanan Pangan Keluarga
+          </span>
+          <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
+            Pahami Isi Kemasan Makanan <span class="text-emerald-600">Sebelum Dikonsumsi.</span>
+          </h1>
+          <p class="text-slate-600 text-lg leading-relaxed">
+            Foto atau ketik komposisi makanan kemasan untuk mendeteksi bahan alergen, gula tersembunyi, pengawet, dan pewarna dengan bahasa yang mudah dipahami.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#cek" class="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 hover:-translate-y-0.5 text-white font-semibold rounded-xl shadow-md shadow-emerald-600/20 transition">
+              Cek Makanan Sekarang
+            </a>
+            <a href="#kamus" class="px-6 py-3.5 bg-white hover:bg-emerald-50 hover:-translate-y-0.5 text-emerald-700 font-semibold rounded-xl border border-emerald-200 transition">
+              Lihat Kamus Bahan
+            </a>
+          </div>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs font-medium text-slate-500">
+            <span>✓ Scan Foto OCR</span>
+            <span>✓ Deteksi Profil Alergi</span>
+            <span>✓ Bahasa Mudah Dipahami</span>
+          </div>
         </div>
-      </div>
 
-      <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-emerald-100 space-y-4">
-        <h2 class="text-lg font-bold text-slate-800">Panduan Warna Keamanan</h2>
-        <div class="space-y-3 text-sm">
-          <div class="flex items-center gap-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-            <span class="text-xl">🟢</span>
-            <div><strong>Aman:</strong> Bahan umum dan aman dikonsumsi.</div>
+        <div class="bg-white/95 p-6 md:p-8 rounded-2xl shadow-lg shadow-emerald-900/5 border border-emerald-100 space-y-5 animate-fade-in-up animate-delay-150">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold text-slate-800">Panduan Warna Keamanan</h2>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">3 Level</span>
           </div>
-          <div class="flex items-center gap-3 p-3 rounded-xl bg-amber-50 border border-amber-200">
-            <span class="text-xl">🟡</span>
-            <div><strong>Waspada / Batasi:</strong> Pengawet, pewarna, atau gula tersembunyi.</div>
-          </div>
-          <div class="flex items-center gap-3 p-3 rounded-xl bg-rose-50 border border-rose-200">
-            <span class="text-xl">🔴</span>
-            <div><strong>Bahaya Alergi:</strong> Memicu alergi sesuai profil yang dipilih.</div>
+          <div class="space-y-3 text-sm">
+            <div class="guide-item flex items-center gap-3.5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="text-xl shrink-0">🟢</span>
+              <div><strong>Aman:</strong> Bahan umum dan aman dikonsumsi.</div>
+            </div>
+            <div class="guide-item flex items-center gap-3.5 p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+              <span class="text-xl shrink-0">🟡</span>
+              <div><strong>Waspada / Batasi:</strong> Pengawet, pewarna, atau gula tersembunyi.</div>
+            </div>
+            <div class="guide-item flex items-center gap-3.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+              <span class="text-xl shrink-0">🔴</span>
+              <div><strong>Bahaya Alergi:</strong> Memicu alergi sesuai profil yang dipilih.</div>
+            </div>
           </div>
         </div>
       </div>
@@ -184,8 +198,11 @@
     </section>
   </main>
 
-  <footer class="bg-white border-t border-emerald-100 py-6 text-center text-sm text-slate-500">
-    <p>© 2027 Tim AmanMakan — IT 9.0 Competition (Dinus Fest 2027)</p>
+  <footer class="bg-white border-t border-emerald-100 py-8 text-sm text-slate-500">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p class="font-semibold text-emerald-700">🥗 AmanMakan</p>
+      <p>© 2027 Tim AmanMakan — IT 9.0 Competition (Dinus Fest 2027)</p>
+    </div>
   </footer>
 
   <script src="js/database.js"></script>
