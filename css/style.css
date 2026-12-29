@@ -64,4 +64,18 @@
 
 .result-card:hover {
   transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+/* Efek hover halus pada kartu kamus & riwayat */
+#dictionary-list > div,
+#history-list > div {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+#dictionary-list > div:hover,
+#history-list > div:hover {
+  transform: translateY(-2px);
+  border-color: #6ee7b7;
+  box-shadow: 0 8px 18px rgba(16, 185, 129, 0.08);
 }
