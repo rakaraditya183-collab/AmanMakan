@@ -71,9 +71,11 @@ if (photoInput) {
       const letterCount = (cleanedText.match(/[a-zA-Z]/g) || []).length;
       const confidence = typeof result.data.confidence === 'number' ? result.data.confidence : 100;
 
-      if (!cleanedText || letterCount < 8 || confidence < 50) {
-        ingredientsInput.value = '';
-        ocrStatus.textContent = '⚠️ Foto tidak terbaca sebagai label komposisi makanan. Pastikan foto jelas dan berisi teks komposisi.';
+      if (!cleanedText) {
+        ocrStatus.textContent = '⚠️ Teks tidak terbaca dari foto. Silakan ketik komposisi atau nama makanan secara manual.';
+      } else if (letterCount < 8 || confidence < 50) {
+        ingredientsInput.value = cleanedText;
+        ocrStatus.textContent = '⚠️ Teks kurang jelas (tanpa label lengkap), silakan periksa lalu klik Analisis Keamanan Bahan.';
       } else {
         ingredientsInput.value = cleanedText;
         ocrStatus.textContent = '✅ Teks berhasil dibaca! Silakan klik Analisis Keamanan Bahan.';
