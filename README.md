@@ -8,7 +8,7 @@ Sub-Tema: **Keberlanjutan Lingkungan (Eco-Tech)**.
 2. **Dashboard Analisis:** Visualisasi rincian emisi menggunakan Chart.js.
 3. **Misi Hijau Harian (Gamification):** Checklist aksi hijau harian dengan sistem poin yang tersimpan di `localStorage`.
 
-## Pembagian Tugas Tim (4 Orang — Semua Mengerjakan Website)
+## Pembagian Tugas Tim (4 Orang)
 - **Anggota 1:** Kalkulator Jejak Karbon (`js/calculator.js` & section `#kalkulator`)
 - **Anggota 2:** UI/UX, Landing Page, Navbar & Footer (`css/style.css` & section `#hero`)
 - **Anggota 3:** Dashboard Grafik & Misi Hijau (`js/dashboard.js` & section `#dashboard`)
