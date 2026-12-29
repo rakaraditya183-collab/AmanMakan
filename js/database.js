@@ -3,6 +3,8 @@
 const ingredientsDB = [
   {
     keywords: [
+      'susu,',
+      'susu.',
       'kasein',
       'casein',
       'whey',
@@ -27,6 +29,8 @@ const ingredientsDB = [
   },
   {
     keywords: [
+      'mentega,',
+      'mentega.',
       'keju bubuk',
       'cheese powder',
       'krimer',
@@ -40,7 +44,9 @@ const ingredientsDB = [
       'lemak susu',
       'milk fat',
       'anhydrous milk fat',
-      'yogurt'
+      'buttermilk',
+      'yogurt',
+      'yoghurt'
     ],
     name: 'Keju / Krimer / Lemak Susu',
     category: 'Alergen Susu',
@@ -52,7 +58,6 @@ const ingredientsDB = [
     keywords: [
       'lesitin kedelai',
       'soy lecithin',
-      'e322',
       'kacang tanah',
       'peanut',
       'almond',
@@ -95,12 +100,15 @@ const ingredientsDB = [
       'barley',
       'jelai',
       'oatmeal',
+      'oats',
       'tepung oat',
       'rolled oat',
       'gandum oat',
       'tepung rye',
       'gandum hitam',
       'rye flour',
+      'semolina',
+      'spelt',
       'ekstrak malt',
       'malt extract',
       'barley malt',
@@ -188,6 +196,9 @@ const ingredientsDB = [
       'e250',
       'natrium nitrat',
       'e251',
+      'belerang dioksida',
+      'sulfur dioxide',
+      'e220',
       'natrium metabisulfit',
       'sodium metabisulfite',
       'e223',
@@ -258,6 +269,8 @@ const ingredientsDB = [
   },
   {
     keywords: [
+      'gula,',
+      'gula.',
       'gula pasir',
       'gula tebu',
       'gula rafinasi',
@@ -307,7 +320,7 @@ const ingredientsDB = [
       'salmon',
       'cod',
       'anchovy',
-      'teri',
+      'ikan teri',
       'minyak ikan',
       'fish oil',
       'kecap ikan',
@@ -329,6 +342,9 @@ const ingredientsDB = [
       'crab',
       'lobster',
       'kerang',
+      'tiram',
+      'oyster',
+      'sotong',
       'shellfish',
       'cumi',
       'squid',
@@ -356,6 +372,18 @@ const ingredientsDB = [
     allergyTag: 'wijen',
     level: 'waspada',
     desc: 'Biji atau minyak wijen yang sering digunakan pada roti, biskuit, dan bumbu masakan. Perlu dihindari penderita alergi wijen.'
+  },
+  {
+    keywords: [
+      'garam',
+      'natrium klorida',
+      'sodium chloride'
+    ],
+    name: 'Garam / Natrium Klorida',
+    category: 'Garam / Natrium',
+    allergyTag: 'none',
+    level: 'waspada',
+    desc: 'Penambah rasa asin dan pengawet alami. Konsumsi natrium berlebih perlu dibatasi untuk menjaga tekanan darah.'
   },
   {
     keywords: [
@@ -450,8 +478,8 @@ const ingredientsDB = [
 
 const sampleProducts = {
   snack: 'Tepung terigu, minyak nabati, kasein, keju bubuk, tartrazin CI 19140, mononatrium glutamat, maltodekstrin.',
-  minuman: 'Air, gula pasir, sirup jagung tinggi fruktosa, pengatur keasaman, natrium benzoat (E211), aspartam, kuning FCF, tartrazin.',
-  biskuit: 'Tepung terigu, gula pasir, margarin, susu bubuk, telur, lesitin kedelai (E322), sirup glukosa, biji wijen, kalsium, garam.',
+  minuman: 'Air, gula, sirup jagung tinggi fruktosa, pengatur keasaman, natrium benzoat (E211), aspartam, kuning FCF, tartrazin.',
+  biskuit: 'Tepung terigu, gula, margarin, susu, telur, lesitin kedelai, sirup glukosa, biji wijen, kalsium, garam.',
   mie: 'Tepung terigu, minyak nabati, TBHQ (E319), garam, mononatrium glutamat (E621), isolat protein kedelai, ekstrak udang, tartrazin.',
   sosis: 'Daging sapi, air, tepung tapioka, isolat protein kedelai, putih telur, susu skim, natrium nitrit (E250), natrium benzoat, penguat rasa.',
   esKrim: 'Air, gula tebu, susu full cream, whey, sirup glukosa, minyak nabati, karagenan (E407), pewarna karmoisin (CI 14720), biru berlian (CI 42090).'
