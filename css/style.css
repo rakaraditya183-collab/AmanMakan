@@ -1,10 +1,9 @@
 /* Custom styles untuk Anggota 2 (UI/UX & Landing Page) */
 
-/* Efek transisi halus untuk kartu */
-.mission-card {
+.report-card {
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.mission-card:hover {
+.report-card:hover {
   transform: translateY(-2px);
 }
