@@ -465,3 +465,84 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================
+   Polesan UI/UX: tema "cek label makanan"
+   ========================================================= */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 4.75rem;
+}
+
+/* Garis lampu lalu lintas: aman, waspada, bahaya */
+header::after {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, #1F7A4D 0 33.3%, #F2B530 33.3% 66.6%, #D9435A 66.6%);
+}
+
+/* Ikon makanan di chip alergi */
+.allergy-pill::after {
+  font-size: 1.15rem;
+}
+
+.allergy-pill:has([value="susu"])::after {
+  content: '🥛';
+}
+
+.allergy-pill:has([value="kacang"])::after {
+  content: '🥜';
+}
+
+.allergy-pill:has([value="gluten"])::after {
+  content: '🌾';
+}
+
+.allergy-pill:has([value="anak"])::after {
+  content: '🧒';
+}
+
+.allergy-pill:has(:checked)::after {
+  animation: am-pop 0.25s ease-out;
+}
+
+@keyframes am-pop {
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+/* Area foto label: garis pemindai saat disentuh atau difokus */
+div:has(> label > #photo-input) {
+  position: relative;
+  overflow: hidden;
+}
+
+div:has(> label > #photo-input):is(:hover, :focus-within)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--am-primary);
+  box-shadow: 0 0 10px 2px rgba(31, 122, 77, 0.35);
+  pointer-events: none;
+  animation: am-scan 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes am-scan {
+  to {
+    top: calc(100% - 2px);
+  }
+}
+
+#analyze-btn::before {
+  content: '🔍 ';
+}
