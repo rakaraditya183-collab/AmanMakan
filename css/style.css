@@ -43,11 +43,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Pastikan elemen hidden dari JS selalu tersembunyi */
-.hidden {
-  display: none !important;
-}
-
 /* Aksesibilitas: fokus keyboard terlihat jelas */
 a:focus-visible,
 button:focus-visible,
@@ -101,12 +96,24 @@ header {
   width: 100%;
 }
 
+/* Tombol menu mobile hanya tampil di bawah 768px */
 #mobile-menu-btn {
-  display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 44px;
   color: var(--am-primary);
+}
+
+@media (max-width: 767px) {
+  #mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 768px) {
+  #mobile-menu-btn {
+    display: none;
+  }
 }
 
 #mobile-menu a {
@@ -160,6 +167,27 @@ header {
   box-shadow: var(--am-shadow-hover);
 }
 
+/* Gelapkan teks kecil di Hero & kurangi ruang kosong kartu panduan */
+#hero .text-xs.font-medium.text-slate-500 {
+  color: #3B4C43;
+}
+
+#hero .bento-card p {
+  color: #2E3D35;
+}
+
+#hero .bento-card:not(.col-span-2) {
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+#hero .bento-card:not(.col-span-2) > * {
+  margin-top: 0 !important;
+}
+
 /* ---------- Alur Cek Komposisi (#cek) ---------- */
 #cek {
   background-color: var(--am-surface);
@@ -206,7 +234,10 @@ header {
 }
 
 .allergy-pill:has(.allergy-checkbox:checked) .allergy-checkbox {
-  accent-color: #FFFFFF;
+  accent-color: #0F5132;
+  outline: 2px solid #FFFFFF;
+  outline-offset: 1px;
+  border-radius: 3px;
 }
 
 /* Upload foto & indikator OCR */
