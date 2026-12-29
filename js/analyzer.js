@@ -59,8 +59,12 @@ if (photoInput) {
         .replace(/\s{2,}/g, ' ')
         .trim();
 
-      if (!cleanedText) {
-        ocrStatus.textContent = '⚠️ Teks tidak terbaca jelas. Coba foto ulang lebih dekat atau ketik manual.';
+      const letterCount = (cleanedText.match(/[a-zA-Z]/g) || []).length;
+      const confidence = typeof result.data.confidence === 'number' ? result.data.confidence : 100;
+
+      if (!cleanedText || letterCount < 5 || confidence < 35) {
+        ingredientsInput.value = '';
+        ocrStatus.textContent = '⚠️ Foto tidak terbaca sebagai label komposisi makanan. Pastikan foto jelas dan berisi teks komposisi.';
       } else {
         ingredientsInput.value = cleanedText;
         ocrStatus.textContent = '✅ Teks berhasil dibaca! Silakan klik Analisis Keamanan Bahan.';
@@ -154,6 +158,10 @@ if (analyzeBtn) {
       summaryBanner.className = 'p-5 rounded-2xl border bg-amber-50 border-amber-300 text-amber-900 flex flex-col md:flex-row md:items-center justify-between gap-4';
       summaryTitle.textContent = 'Perlu Dibatasi (Mengandung Bahan Tambahan)';
       summaryDesc.textContent = `Ditemukan ${warnCount} bahan yang sebaiknya dibatasi (pewarna/pengawet/gula tersembunyi).`;
+    } else if (foundItems.length === 0) {
+      summaryBanner.className = 'p-5 rounded-2xl border bg-slate-50 border-slate-300 text-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4';
+      summaryTitle.textContent = 'Belum Dapat Dipastikan';
+      summaryDesc.textContent = 'Tidak ada bahan yang cocok di database kami. Pastikan input berupa daftar komposisi makanan yang jelas.';
     } else {
       summaryBanner.className = 'p-5 rounded-2xl border bg-emerald-50 border-emerald-300 text-emerald-900 flex flex-col md:flex-row md:items-center justify-between gap-4';
       summaryTitle.textContent = 'Relatif Aman Dikonsumsi';

@@ -5,6 +5,7 @@ const ingredientsDB = [
     keywords: [
       'susu,',
       'susu.',
+      'susu)',
       'kasein',
       'casein',
       'whey',
@@ -31,6 +32,7 @@ const ingredientsDB = [
     keywords: [
       'mentega,',
       'mentega.',
+      'mentega)',
       'keju bubuk',
       'cheese powder',
       'krimer',
@@ -271,6 +273,7 @@ const ingredientsDB = [
     keywords: [
       'gula,',
       'gula.',
+      'gula)',
       'gula pasir',
       'gula tebu',
       'gula rafinasi',
@@ -473,6 +476,118 @@ const ingredientsDB = [
     allergyTag: 'none',
     level: 'aman',
     desc: 'Tambahan gizi untuk memperkaya nutrisi produk makanan atau minuman.'
+  },
+  {
+    keywords: [
+      'gelatin',
+      'kolagen',
+      'collagen',
+      'karmin',
+      'carmine',
+      'cochineal',
+      'e120',
+      'lard',
+      'lemak babi'
+    ],
+    name: 'Gelatin / Karmin / Lemak Hewani',
+    category: 'Bahan Hewani',
+    allergyTag: 'none',
+    level: 'waspada',
+    desc: 'Bahan turunan hewani atau serangga (karmin). Perlu diperhatikan bagi vegetarian atau yang menjaga kehalalan produk.'
+  },
+  {
+    keywords: [
+      'etanol',
+      'ethanol',
+      'alkohol',
+      'alcohol',
+      'mirin',
+      'rum',
+      'angciu'
+    ],
+    name: 'Etanol / Alkohol / Mirin',
+    category: 'Alkohol',
+    allergyTag: 'none',
+    level: 'waspada',
+    desc: 'Kandungan alkohol atau perisa beralkohol pada makanan/minuman. Tidak disarankan untuk anak-anak dan perlu diperhatikan kehalalannya.'
+  },
+  {
+    keywords: [
+      'stevia',
+      'glikosida steviol',
+      'e960',
+      'sorbitol',
+      'e420',
+      'xilitol',
+      'xylitol',
+      'e967',
+      'eritritol',
+      'erythritol',
+      'e968'
+    ],
+    name: 'Pemanis Alami & Poliol (Stevia / Sorbitol)',
+    category: 'Pemanis Alternatif',
+    allergyTag: 'none',
+    level: 'waspada',
+    desc: 'Pemanis rendah kalori. Umumnya aman, namun konsumsi poliol (sorbitol/xilitol) berlebih dapat memicu kembung.'
+  },
+  {
+    keywords: [
+      'asam sitrat',
+      'citric acid',
+      'e330',
+      'natrium sitrat',
+      'sodium citrate',
+      'e331',
+      'asam fosfat',
+      'phosphoric acid',
+      'e338'
+    ],
+    name: 'Pengatur Keasaman (Asam Sitrat / Fosfat)',
+    category: 'Bahan Tambahan Aman',
+    allergyTag: 'none',
+    level: 'aman',
+    desc: 'Penjaga rasa segar dan keasaman produk. Aman dalam batas wajar, namun asam fosfat pada soda sebaiknya tidak dikonsumsi berlebihan.'
+  },
+  {
+    keywords: [
+      'natrium bikarbonat',
+      'sodium bicarbonate',
+      'soda kue',
+      'e500',
+      'monogliserida',
+      'monoglycerides',
+      'e471',
+      'polisorbat',
+      'polysorbate',
+      'e433'
+    ],
+    name: 'Pengembang & Pengemulsi',
+    category: 'Bahan Tambahan Aman',
+    allergyTag: 'none',
+    level: 'aman',
+    desc: 'Membantu adonan mengembang dan mencampurkan bahan air-minyak agar tekstur produk tetap stabil.'
+  },
+  {
+    keywords: [
+      'kurkumin',
+      'curcumin',
+      'e100',
+      'klorofil',
+      'chlorophyll',
+      'e140',
+      'beta karoten',
+      'beta-carotene',
+      'e160a',
+      'ekstrak bit',
+      'beetroot red',
+      'e162'
+    ],
+    name: 'Pewarna Alami (Kurkumin / Klorofil / Beta Karoten)',
+    category: 'Pewarna Alami',
+    allergyTag: 'none',
+    level: 'aman',
+    desc: 'Pewarna yang diekstrak dari tumbuhan alami sehingga relatif aman untuk dikonsumsi.'
   }
 ];
 
@@ -482,5 +597,8 @@ const sampleProducts = {
   biskuit: 'Tepung terigu, gula, margarin, susu, telur, lesitin kedelai, sirup glukosa, biji wijen, kalsium, garam.',
   mie: 'Tepung terigu, minyak nabati, TBHQ (E319), garam, mononatrium glutamat (E621), isolat protein kedelai, ekstrak udang, tartrazin.',
   sosis: 'Daging sapi, air, tepung tapioka, isolat protein kedelai, putih telur, susu skim, natrium nitrit (E250), natrium benzoat, penguat rasa.',
-  esKrim: 'Air, gula tebu, susu full cream, whey, sirup glukosa, minyak nabati, karagenan (E407), pewarna karmoisin (CI 14720), biru berlian (CI 42090).'
+  esKrim: 'Air, gula tebu, susu full cream, whey, sirup glukosa, minyak nabati, karagenan (E407), pewarna karmoisin (CI 14720), biru berlian (CI 42090).',
+  saus: 'Air, pasta tomat, gula pasir, garam, cuka, pati termodifikasi, gom xanthan (E415), natrium benzoat (E211), mononatrium glutamat.',
+  permen: 'Gula, sirup glukosa, gelatin, asam sitrat (E330), perisa stroberi, pewarna merah allura (E129), karmin (E120), sukralosa (E955).',
+  minumanEnergi: 'Air, sukrosa, dekstrosa, asam sitrat, taurin, kafein, ekstrak guarana, natrium benzoat, asesulfam (E950), tartrazin (E102).'
 };
