@@ -2,111 +2,386 @@
 
 const ingredientsDB = [
   {
-    keywords: ['kasein', 'casein', 'whey', 'laktosa', 'lactose', 'susu bubuk', 'milk powder', 'susu skim', 'skim milk'],
-    name: 'Kasein / Whey / Laktosa',
+    keywords: [
+      'kasein',
+      'casein',
+      'whey',
+      'laktosa',
+      'lactose',
+      'susu sapi',
+      'susu bubuk',
+      'susu skim',
+      'susu full cream',
+      'susu kental manis',
+      'padatan susu',
+      'milk powder',
+      'skim milk',
+      'whole milk',
+      'milk solids'
+    ],
+    name: 'Kasein / Whey / Susu Sapi',
     category: 'Alergen Susu',
     allergyTag: 'susu',
     level: 'waspada',
-    desc: 'Protein atau gula yang berasal dari susu sapi. Berbahaya bagi penderita alergi susu sapi.'
+    desc: 'Protein atau gula yang berasal dari susu sapi. Perlu dihindari oleh penderita alergi susu sapi atau intoleransi laktosa.'
   },
   {
-    keywords: ['keju bubuk', 'cheese powder', 'krimer', 'creamer', 'mentega', 'butter', 'lemak susu', 'milk fat'],
+    keywords: [
+      'keju bubuk',
+      'cheese powder',
+      'krimer',
+      'creamer',
+      'mentega susu',
+      'mentega sapi',
+      'lemak mentega',
+      'butter oil',
+      'salted butter',
+      'unsalted butter',
+      'lemak susu',
+      'milk fat',
+      'anhydrous milk fat',
+      'yogurt'
+    ],
     name: 'Keju / Krimer / Lemak Susu',
     category: 'Alergen Susu',
     allergyTag: 'susu',
     level: 'waspada',
-    desc: 'Produk turunan susu sapi yang sering tersembunyi di snack gurih dan minuman instan.'
+    desc: 'Produk turunan susu sapi yang sering digunakan pada snack gurih, roti, dan minuman instan.'
   },
   {
-    keywords: ['lesitin kedelai', 'soy lecithin', 'kacang', 'peanut', 'almond', 'hazelnut', 'mete', 'cashew', 'walnut'],
-    name: 'Lesitin Kedelai / Kacang',
+    keywords: [
+      'lesitin kedelai',
+      'soy lecithin',
+      'e322',
+      'kacang tanah',
+      'peanut',
+      'almond',
+      'hazelnut',
+      'kacang mete',
+      'cashew',
+      'walnut',
+      'pistachio',
+      'pecan'
+    ],
+    name: 'Lesitin Kedelai / Kacang-Kacangan',
     category: 'Alergen Kacang & Kedelai',
     allergyTag: 'kacang',
     level: 'waspada',
-    desc: 'Ekstrak kedelai atau kacang-kacangan. Perlu dihindari oleh penderita alergi kacang/kedelai.'
+    desc: 'Ekstrak kedelai atau kacang pohon/tanah. Perlu dihindari oleh penderita alergi kacang atau kedelai.'
   },
   {
-    keywords: ['kedelai', 'soya', 'isolat protein kedelai', 'soy protein', 'edamame'],
+    keywords: [
+      'kedelai',
+      'soya',
+      'isolat protein kedelai',
+      'soy protein',
+      'tepung kedelai',
+      'susu kedelai',
+      'edamame',
+      'kecap'
+    ],
     name: 'Protein / Ekstrak Kedelai',
     category: 'Alergen Kacang & Kedelai',
     allergyTag: 'kacang',
     level: 'waspada',
-    desc: 'Bahan berbasis kedelai yang umum dipakai sebagai pengisi protein pada camilan dan daging olahan.'
+    desc: 'Bahan berbasis kedelai yang umum dipakai sebagai sumber protein atau pengisi pada camilan dan makanan olahan.'
   },
   {
-    keywords: ['tepung terigu', 'gluten', 'gandum', 'wheat', 'barley', 'jelai', 'oat', 'rye', 'malt'],
+    keywords: [
+      'tepung terigu',
+      'gluten',
+      'gandum',
+      'wheat',
+      'barley',
+      'jelai',
+      'oatmeal',
+      'tepung oat',
+      'rolled oat',
+      'gandum oat',
+      'tepung rye',
+      'gandum hitam',
+      'rye flour',
+      'ekstrak malt',
+      'malt extract',
+      'barley malt',
+      'sirup malt'
+    ],
     name: 'Tepung Terigu / Gluten',
     category: 'Alergen Gluten',
     allergyTag: 'gluten',
     level: 'aman',
-    desc: 'Protein dari gandum dan serealia. Aman untuk umum, namun memicu reaksi pada penderita alergi gluten/celiac.'
+    desc: 'Protein alami dari gandum dan serealia sejenis. Aman bagi kebanyakan orang, namun memicu reaksi pada penderita alergi gluten atau celiac.'
   },
   {
-    keywords: ['tartrazin', 'tartrazine', 'ci 19140', 'kuning fcf', 'sunset yellow', 'ponceau', 'merah allura', 'allura red'],
+    keywords: [
+      'tartrazin',
+      'tartrazine',
+      'ci 19140',
+      'e102',
+      'kuning fcf',
+      'sunset yellow',
+      'ci 15985',
+      'e110',
+      'ponceau',
+      'ci 16255',
+      'e124',
+      'merah allura',
+      'allura red',
+      'ci 16035',
+      'e129'
+    ],
     name: 'Tartrazin / Pewarna Sintetis',
     category: 'Pewarna Buatan',
     allergyTag: 'anak',
     level: 'waspada',
-    desc: 'Pewarna makanan buatan. Konsumsi berlebih dapat memicu hiperaktivitas atau alergi pada anak sensitif.'
+    desc: 'Pewarna makanan sintetis. Konsumsi berlebihan sebaiknya dibatasi, terutama untuk anak-anak yang sensitif.'
   },
   {
-    keywords: ['karmoisin', 'carmoisine', 'biru berlian', 'brilliant blue', 'eritrosin', 'erythrosine', 'ci 42090', 'ci 14720', 'ci 45430', 'pewarna sintetik'],
-    name: 'Pewarna Sintetis (Karmoisin / Biru Berlian)',
+    keywords: [
+      'karmoisin',
+      'carmoisine',
+      'ci 14720',
+      'e122',
+      'biru berlian',
+      'brilliant blue',
+      'ci 42090',
+      'e133',
+      'eritrosin',
+      'erythrosine',
+      'ci 45430',
+      'e127',
+      'hijau fcf',
+      'fast green',
+      'pewarna sintetik'
+    ],
+    name: 'Pewarna Sintetis Lainnya (Karmoisin / Biru Berlian)',
     category: 'Pewarna Buatan',
     allergyTag: 'anak',
     level: 'waspada',
-    desc: 'Pewarna buatan untuk warna cerah pada permen dan minuman. Sebaiknya dibatasi untuk anak-anak.'
+    desc: 'Pewarna buatan untuk memberikan warna cerah pada permen, jeli, dan minuman. Sebaiknya dibatasi untuk anak-anak.'
   },
   {
-    keywords: ['natrium benzoat', 'sodium benzoate', 'kalium sorbat', 'potassium sorbate', 'asam benzoat', 'asam sorbat'],
-    name: 'Natrium Benzoat / Pengawet',
+    keywords: [
+      'natrium benzoat',
+      'sodium benzoate',
+      'e211',
+      'kalium sorbat',
+      'potassium sorbate',
+      'e202',
+      'asam benzoat',
+      'benzoic acid',
+      'e210',
+      'asam sorbat',
+      'sorbic acid',
+      'e200'
+    ],
+    name: 'Natrium Benzoat / Kalium Sorbat',
     category: 'Pengawet Makanan',
     allergyTag: 'anak',
     level: 'waspada',
-    desc: 'Pengawet untuk mencegah jamur/bakteri. Sebaiknya dibatasi konsumsinya untuk anak-anak.'
+    desc: 'Pengawet untuk mencegah pertumbuhan jamur dan bakteri. Aman dalam batas izin edar, namun sebaiknya dibatasi untuk anak-anak.'
   },
   {
-    keywords: ['natrium nitrit', 'sodium nitrite', 'natrium metabisulfit', 'sulfit', 'sulfite', 'tbhq', 'bha', 'bht'],
+    keywords: [
+      'natrium nitrit',
+      'sodium nitrite',
+      'e250',
+      'natrium nitrat',
+      'e251',
+      'natrium metabisulfit',
+      'sodium metabisulfite',
+      'e223',
+      'sulfit',
+      'sulfite',
+      'tbhq',
+      'e319',
+      'butil hidroksianisol',
+      'butylated hydroxyanisole',
+      'e320',
+      'butil hidroksitoluena',
+      'butylated hydroxytoluene',
+      'e321'
+    ],
     name: 'Nitrit / Sulfit / Antioksidan Sintetis',
     category: 'Pengawet Makanan',
     allergyTag: 'anak',
     level: 'waspada',
-    desc: 'Pengawet pada daging olahan, makanan ringan, atau minyak goreng kemasan. Tidak disarankan dikonsumsi rutin.'
+    desc: 'Pengawet pada daging olahan, makanan ringan, atau minyak goreng kemasan. Tidak disarankan dikonsumsi terlalu sering.'
   },
   {
-    keywords: ['aspartam', 'aspartame', 'sakarin', 'saccharin', 'sukralosa', 'sucralose', 'acesulfame', 'asesulfam'],
+    keywords: [
+      'aspartam',
+      'aspartame',
+      'e951',
+      'sakarin',
+      'saccharin',
+      'e954',
+      'sukralosa',
+      'sucralose',
+      'e955',
+      'asesulfam',
+      'acesulfame',
+      'e950',
+      'siklamat',
+      'cyclamate',
+      'e952',
+      'neotam',
+      'e961'
+    ],
     name: 'Aspartam / Pemanis Buatan',
     category: 'Pemanis Buatan',
     allergyTag: 'anak',
     level: 'waspada',
-    desc: 'Pemanis sintetis nol kalori. Tidak disarankan dikonsumsi rutin oleh anak-anak dan ibu hamil.'
+    desc: 'Pemanis sintetis rendah atau nol kalori. Tidak disarankan dikonsumsi rutin oleh anak-anak dan ibu hamil.'
   },
   {
-    keywords: ['sirup jagung', 'hfcs', 'high fructose corn syrup', 'dekstrosa', 'dextrose', 'maltodekstrin', 'maltodextrin', 'sukrosa', 'fruktosa'],
-    name: 'Gula Tersembunyi (HFCS/Dekstrosa)',
+    keywords: [
+      'sirup jagung',
+      'hfcs',
+      'high fructose corn syrup',
+      'dekstrosa',
+      'dextrose',
+      'maltodekstrin',
+      'maltodextrin',
+      'sukrosa',
+      'sucrose',
+      'fruktosa',
+      'fructose',
+      'maltose',
+      'laktulosa'
+    ],
+    name: 'Gula Tersembunyi (HFCS / Dekstrosa / Maltodekstrin)',
     category: 'Gula Tersembunyi',
     allergyTag: 'none',
     level: 'waspada',
-    desc: 'Bentuk lain dari gula tambahan. Perhatikan total asupan harian agar terhindar dari risiko diabetes.'
+    desc: 'Bentuk lain dari gula tambahan pada label kemasan. Perhatikan total asupan gula harian.'
   },
   {
-    keywords: ['gula pasir', 'gula tebu', 'sirup glukosa', 'glucose syrup', 'gula invert', 'gula aren', 'gula merah'],
+    keywords: [
+      'gula pasir',
+      'gula tebu',
+      'gula rafinasi',
+      'gula invert',
+      'gula aren',
+      'gula merah',
+      'gula jagung',
+      'gula cair',
+      'sirup glukosa',
+      'glucose syrup',
+      'cane sugar',
+      'refined sugar',
+      'brown sugar',
+      'karamel'
+    ],
     name: 'Gula Tambahan / Sirup Glukosa',
     category: 'Gula Tersembunyi',
     allergyTag: 'none',
     level: 'waspada',
-    desc: 'Sumber pemanis tinggi kalori. Batasi konsumsi harian terutama pada minuman manis dan camilan anak.'
+    desc: 'Sumber pemanis berkalori tinggi. Batasi konsumsi harian terutama pada minuman manis dan camilan anak.'
   },
   {
-    keywords: ['kafein', 'caffeine', 'ekstrak kopi', 'kopi bubuk', 'guarana'],
-    name: 'Kafein / Ekstrak Kopi',
+    keywords: [
+      'telur',
+      'egg',
+      'putih telur',
+      'kuning telur',
+      'egg white',
+      'egg yolk',
+      'albumin',
+      'ovalbumin',
+      'lisozim',
+      'lysozyme',
+      'e1105'
+    ],
+    name: 'Telur / Albumin',
+    category: 'Alergen Telur',
+    allergyTag: 'telur',
+    level: 'waspada',
+    desc: 'Bahan berasal dari telur unggas yang sering ada pada kue, roti, mayones, dan mi. Berisiko bagi penderita alergi telur.'
+  },
+  {
+    keywords: [
+      'ikan',
+      'fish',
+      'tuna',
+      'salmon',
+      'cod',
+      'anchovy',
+      'teri',
+      'minyak ikan',
+      'fish oil',
+      'kecap ikan',
+      'fish sauce',
+      'ekstrak ikan'
+    ],
+    name: 'Ikan / Ekstrak Ikan',
+    category: 'Alergen Seafood & Ikan',
+    allergyTag: 'seafood',
+    level: 'waspada',
+    desc: 'Bahan dari ikan laut atau tawar, termasuk minyak dan saus ikan. Perlu dihindari penderita alergi ikan/seafood.'
+  },
+  {
+    keywords: [
+      'udang',
+      'shrimp',
+      'prawn',
+      'kepiting',
+      'crab',
+      'lobster',
+      'kerang',
+      'shellfish',
+      'cumi',
+      'squid',
+      'terasi',
+      'petis',
+      'ekstrak udang'
+    ],
+    name: 'Udang / Kerang / Makanan Laut',
+    category: 'Alergen Seafood & Ikan',
+    allergyTag: 'seafood',
+    level: 'waspada',
+    desc: 'Bahan makanan laut (krustasea/moluska) yang sering menjadi bumbu kerupuk atau mi. Pemicu umum alergi seafood.'
+  },
+  {
+    keywords: [
+      'wijen',
+      'sesame',
+      'minyak wijen',
+      'sesame oil',
+      'biji wijen',
+      'tahini'
+    ],
+    name: 'Wijen / Minyak Wijen',
+    category: 'Alergen Wijen',
+    allergyTag: 'wijen',
+    level: 'waspada',
+    desc: 'Biji atau minyak wijen yang sering digunakan pada roti, biskuit, dan bumbu masakan. Perlu dihindari penderita alergi wijen.'
+  },
+  {
+    keywords: [
+      'kafein',
+      'caffeine',
+      'ekstrak kopi',
+      'kopi bubuk',
+      'guarana',
+      'taurin',
+      'taurine'
+    ],
+    name: 'Kafein / Ekstrak Kopi / Guarana',
     category: 'Stimulan',
     allergyTag: 'anak',
     level: 'waspada',
     desc: 'Zat stimulan yang dapat mengganggu tidur dan detak jantung anak jika dikonsumsi berlebihan.'
   },
   {
-    keywords: ['minyak terhidrogenasi', 'hydrogenated', 'lemak trans', 'shortening', 'margarin'],
+    keywords: [
+      'minyak terhidrogenasi',
+      'hydrogenated',
+      'lemak trans',
+      'trans fat',
+      'shortening',
+      'margarin'
+    ],
     name: 'Lemak Terhidrogenasi / Margarin',
     category: 'Lemak Olahan',
     allergyTag: 'none',
@@ -114,23 +389,57 @@ const ingredientsDB = [
     desc: 'Lemak olahan yang berpotensi mengandung lemak trans. Sebaiknya dibatasi untuk menjaga kesehatan jantung.'
   },
   {
-    keywords: ['mononatrium glutamat', 'msg', 'vetsin', 'penguat rasa', 'dinatrium inosinat', 'dinatrium guanilat'],
+    keywords: [
+      'mononatrium glutamat',
+      'monosodium glutamate',
+      'msg',
+      'vetsin',
+      'e621',
+      'penguat rasa',
+      'dinatrium inosinat',
+      'e631',
+      'dinatrium guanilat',
+      'e627'
+    ],
     name: 'MSG / Penguat Rasa',
     category: 'Penyedap Rasa',
     allergyTag: 'none',
     level: 'aman',
-    desc: 'Penyedap rasa gurih. Aman dalam batas wajar, namun batasi untuk balita.'
+    desc: 'Penyedap rasa gurih. Aman dikonsumsi dalam batas wajar, namun sebaiknya dibatasi untuk balita.'
   },
   {
-    keywords: ['gom xanthan', 'xanthan gum', 'pektin', 'pectin', 'karagenan', 'carrageenan', 'guar gum', 'agar-agar'],
+    keywords: [
+      'gom xanthan',
+      'xanthan gum',
+      'e415',
+      'pektin',
+      'pectin',
+      'e440',
+      'karagenan',
+      'carrageenan',
+      'e407',
+      'guar gum',
+      'e412',
+      'agar-agar'
+    ],
     name: 'Pengental & Penstabil Nabati',
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
     level: 'aman',
-    desc: 'Bahan pengental alami dari tumbuhan/rumput laut. Umumnya aman dikonsumsi.'
+    desc: 'Bahan pengental alami dari tumbuhan atau rumput laut. Umumnya aman dikonsumsi.'
   },
   {
-    keywords: ['vitamin c', 'asam askorbat', 'vitamin d', 'kalsium', 'zat besi', 'serat pangan', 'inulin'],
+    keywords: [
+      'vitamin c',
+      'asam askorbat',
+      'ascorbic acid',
+      'e300',
+      'vitamin d',
+      'kalsium',
+      'zat besi',
+      'serat pangan',
+      'inulin'
+    ],
     name: 'Vitamin / Mineral / Serat Pangan',
     category: 'Nutrisi Tambahan',
     allergyTag: 'none',
@@ -141,7 +450,9 @@ const ingredientsDB = [
 
 const sampleProducts = {
   snack: 'Tepung terigu, minyak nabati, kasein, keju bubuk, tartrazin CI 19140, mononatrium glutamat, maltodekstrin.',
-  minuman: 'Air, gula, sirup jagung tinggi fruktosa, pengatur keasaman, natrium benzoat, aspartam, kuning FCF, tartrazin.',
-  biskuit: 'Tepung terigu, gula pasir, margarin, susu bubuk, lesitin kedelai, sirup glukosa, kalsium, garam.',
-  mie: 'Tepung terigu, minyak nabati, tbhq, garam, mononatrium glutamat, isolat protein kedelai, tartrazin.'
+  minuman: 'Air, gula pasir, sirup jagung tinggi fruktosa, pengatur keasaman, natrium benzoat (E211), aspartam, kuning FCF, tartrazin.',
+  biskuit: 'Tepung terigu, gula pasir, margarin, susu bubuk, telur, lesitin kedelai (E322), sirup glukosa, biji wijen, kalsium, garam.',
+  mie: 'Tepung terigu, minyak nabati, TBHQ (E319), garam, mononatrium glutamat (E621), isolat protein kedelai, ekstrak udang, tartrazin.',
+  sosis: 'Daging sapi, air, tepung tapioka, isolat protein kedelai, putih telur, susu skim, natrium nitrit (E250), natrium benzoat, penguat rasa.',
+  esKrim: 'Air, gula tebu, susu full cream, whey, sirup glukosa, minyak nabati, karagenan (E407), pewarna karmoisin (CI 14720), biru berlian (CI 42090).'
 };
