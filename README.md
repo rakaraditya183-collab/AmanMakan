@@ -16,7 +16,7 @@ Sub-Tema: **Keberlanjutan Lingkungan (Eco-Tech)**.
 - **Proposal, Validasi 3 Pengguna, & Video Demo:** Dikerjakan bersama-sama oleh seluruh tim.
 
 ## Cara Menjalankan
-Buka `https://jejakhijau-itc9.netlify.app/#edukasi` langsung di browser, atau gunakan ekstensi **Live Server** di VS Code.
+Buka `https://jejakhijau-itc9.netlify.app/#edukasi` langsung di browser
 
 ## Catatan Penggunaan AI
 Proyek ini menggunakan bantuan AI sebagai alat bantu penulisan struktur awal kode dan telah dimodifikasi serta dipahami oleh seluruh anggota tim.
