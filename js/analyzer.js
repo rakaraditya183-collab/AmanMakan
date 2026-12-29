@@ -7,6 +7,15 @@ const analyzeBtn = document.getElementById('analyze-btn');
 
 let lastShareText = '';
 
+// Kata kunci benda/bahan yang jelas tidak dapat dimakan
+const nonEdibleKeywords = [
+  'besi', 'baja', 'logam', 'metal', 'iron', 'steel', 'aluminium', 'tembaga', 'timah',
+  'plastik', 'plastic', 'kaca', 'glass', 'kayu', 'wood', 'batu', 'stone', 'semen',
+  'tanah', 'pasir', 'karet', 'rubber', 'kertas', 'paper', 'kain', 'paku', 'kawat',
+  'sabun', 'soap', 'detergen', 'deterjen', 'detergent', 'pemutih', 'bleach',
+  'racun', 'poison', 'toxic', 'baterai', 'battery', 'oli', 'bensin', 'cat', 'lem', 'inedible'
+];
+
 // Isi contoh produk 1-klik
 window.loadSample = function (type) {
   if (typeof sampleProducts !== 'undefined' && sampleProducts[type] && ingredientsInput) {
@@ -62,9 +71,11 @@ if (photoInput) {
       const letterCount = (cleanedText.match(/[a-zA-Z]/g) || []).length;
       const confidence = typeof result.data.confidence === 'number' ? result.data.confidence : 100;
 
-      if (!cleanedText || letterCount < 5 || confidence < 35) {
-        ingredientsInput.value = '';
-        ocrStatus.textContent = '⚠️ Foto tidak terbaca sebagai label komposisi makanan. Pastikan foto jelas dan berisi teks komposisi.';
+      if (!cleanedText) {
+        ocrStatus.textContent = '⚠️ Teks tidak terbaca dari foto. Silakan ketik komposisi atau nama makanan secara manual.';
+      } else if (letterCount < 8 || confidence < 50) {
+        ingredientsInput.value = cleanedText;
+        ocrStatus.textContent = '⚠️ Teks kurang jelas (tanpa label lengkap), silakan periksa lalu klik Analisis Keamanan Bahan.';
       } else {
         ingredientsInput.value = cleanedText;
         ocrStatus.textContent = '✅ Teks berhasil dibaca! Silakan klik Analisis Keamanan Bahan.';
@@ -94,6 +105,31 @@ if (analyzeBtn) {
     const summaryDesc = document.getElementById('summary-desc');
 
     resultCards.innerHTML = '';
+
+    // Cek apakah input mengandung kata kunci benda/bahan yang tidak dapat dimakan
+    const matchedNonEdible = nonEdibleKeywords.filter((kw) => matchKeyword(rawText, kw));
+    if (matchedNonEdible.length > 0) {
+      summaryBanner.className = 'p-5 rounded-2xl border bg-rose-100 border-rose-400 text-rose-950 flex flex-col md:flex-row md:items-center justify-between gap-4';
+      summaryTitle.textContent = 'Tidak Dapat Dimakan (Bukan Makanan)';
+      summaryDesc.textContent = `Terdeteksi unsur non-pangan (${matchedNonEdible.join(', ')}). Produk atau benda ini tidak aman untuk dikonsumsi.`;
+      resultCards.innerHTML = `
+        <div class="result-card p-5 rounded-2xl border bg-rose-50 border-rose-300 space-y-2 col-span-full">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase text-rose-600">Non-Pangan / Tidak Dapat Dimakan</span>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white shadow-sm shrink-0">⛔ Dilarang Konsumsi</span>
+          </div>
+          <h4 class="font-bold text-slate-900 text-lg">Bukan Bahan Makanan</h4>
+          <p class="text-sm text-slate-700">Terdeteksi kata kunci non-pangan: <span class="font-semibold">${matchedNonEdible.join(', ')}</span>. Pastikan Anda memindai label komposisi makanan atau minuman.</p>
+        </div>
+      `;
+      lastShareText = encodeURIComponent(
+        `*Hasil Cek AmanMakan*\nStatus: ${summaryTitle.textContent}\n⛔ Terdeteksi unsur non-pangan: ${matchedNonEdible.join(', ')}`
+      );
+      resultSection.classList.remove('hidden');
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return;
+    }
+
     let dangerCount = 0;
     let warnCount = 0;
     const foundItems = [];
@@ -146,7 +182,7 @@ if (analyzeBtn) {
     });
 
     if (foundItems.length === 0) {
-      resultCards.innerHTML = '<p class="text-slate-500 col-span-full">Tidak ditemukan bahan kimia/alergen berisiko tinggi di database kami.</p>';
+      resultCards.innerHTML = '<p class="text-slate-600 col-span-full">Teks tidak dikenali sebagai daftar komposisi makanan. Pastikan foto atau teks yang dimasukkan adalah label komposisi makanan/minuman.</p>';
     }
 
     // Ringkasan Banner
@@ -174,7 +210,9 @@ if (analyzeBtn) {
       `Status: ${summaryTitle.textContent}`,
       dangerNames.length ? `🔴 Pemicu Alergi: ${dangerNames.join(', ')}` : null,
       warnNames.length ? `🟡 Perlu Dibatasi: ${warnNames.join(', ')}` : null,
-      foundNames.length === 0 ? '🟢 Tidak ditemukan bahan berisiko tinggi.' : null
+      foundNames.length === 0
+        ? 'ℹ️ Teks tidak dikenali sebagai komposisi makanan yang valid.'
+        : (dangerNames.length === 0 && warnNames.length === 0 ? '🟢 Tidak ditemukan bahan berisiko tinggi.' : null)
     ].filter(Boolean);
 
     lastShareText = encodeURIComponent(shareLines.join('\n'));
