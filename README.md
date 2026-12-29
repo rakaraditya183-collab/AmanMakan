@@ -1,18 +1,19 @@
-# LaporWarga — Portal Pengaduan & Pantau Fasilitas Publik
+# AmanMakan — Cek Bahan Alergen & Kimia Kemasan Makanan
 
 Karya untuk **IT 9.0 Competition (Dinus Fest 2027)** — Kategori Front-End (SMA/SMK Sederajat).
 Sub-Tema: **Pelayanan Masyarakat (Public Service)**.
 
 ## Fitur Utama
-1. **Form Pengaduan Warga:** Input lokasi, kategori masalah, dan deskripsi untuk mendapatkan kode tiket unik (`LW-XXX`).
-2. **Pantau Status Laporan:** Pencarian berdasarkan kode tiket/lokasi, filter status (*Menunggu*, *Diproses*, *Selesai*), dan ringkasan statistik.
-3. **Alur Layanan Transparan:** Penjelasan tahapan penanganan laporan warga.
+1. **Scan Foto Komposisi (OCR):** Membaca teks label komposisi makanan langsung dari foto menggunakan Tesseract.js di browser.
+2. **Detektor Alergi & Gula Tersembunyi:** Mencocokkan komposisi dengan profil alergi pengguna (Susu, Kacang, Gluten, Anak-Anak) serta mendeteksi gula tersembunyi.
+3. **Indikator Keamanan & Kamus Bahasa Awam:** Penjelasan bahan dengan status 🟢 Aman, 🟡 Waspada, 🔴 Bahaya Alergi.
+4. **Bagikan ke WhatsApp & Riwayat:** Kirim peringatan ke grup keluarga dan simpan riwayat pengecekan di `localStorage`.
 
 ## Pembagian Tugas Tim (4 Orang — Semua Mengerjakan Website)
-- **Anggota 1:** Form Pengaduan & Logika Tiket (`js/lapor.js` & section `#lapor`)
-- **Anggota 2:** UI/UX, Landing Page, Navbar & Footer (`css/style.css` & section `#hero`)
-- **Anggota 3:** Daftar Laporan, Filter & Pelacakan Status (`js/pantau.js` & section `#pantau`)
-- **Anggota 4:** Alur Layanan, Navigasi Mobile & Dokumentasi (`js/main.js`, section `#info`, & `README.md`)
+- **Anggota 1:** Database Kamus Bahan & Contoh Produk (`js/database.js`)
+- **Anggota 2:** UI/UX, Landing Page, Navbar & Footer (`css/style.css` & `#hero` di `index.html`)
+- **Anggota 3:** Logika Scan Foto OCR, Analisis Alergi & Share WhatsApp (`js/analyzer.js` & `#cek`)
+- **Anggota 4:** Kamus Populer, Riwayat Pengecekan, Navigasi Mobile & Dokumentasi (`js/main.js`, `#kamus`, `#riwayat`, & `README.md`)
 - **Proposal, Validasi 3 Pengguna, & Video Demo:** Dikerjakan bersama-sama oleh seluruh tim.
 
 ## Cara Menjalankan

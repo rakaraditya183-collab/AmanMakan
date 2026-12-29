@@ -3,192 +3,193 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LaporWarga — Portal Pengaduan & Pantau Fasilitas Publik</title>
+  <title>AmanMakan — Cek Bahan Alergen & Kimia Kemasan Makanan</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tesseract.js CDN untuk Scan Foto Komposisi -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+<body class="bg-emerald-50/30 text-slate-800 font-sans antialiased">
 
   <!-- Navbar (Anggota 2: UI/UX & Landing) -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-emerald-100">
     <nav class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="#hero" class="flex items-center gap-2 text-xl font-bold text-blue-700">
-        <span>📢</span>
-        <span>LaporWarga</span>
+      <a href="#hero" class="flex items-center gap-2 text-xl font-bold text-emerald-700">
+        <span>🥗</span>
+        <span>AmanMakan</span>
       </a>
       <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-        <a href="#hero" class="hover:text-blue-600 transition">Beranda</a>
-        <a href="#lapor" class="hover:text-blue-600 transition">Buat Laporan</a>
-        <a href="#pantau" class="hover:text-blue-600 transition">Pantau Status</a>
-        <a href="#info" class="hover:text-blue-600 transition">Alur Layanan</a>
+        <a href="#hero" class="hover:text-emerald-600 transition">Beranda</a>
+        <a href="#cek" class="hover:text-emerald-600 transition">Cek Komposisi</a>
+        <a href="#kamus" class="hover:text-emerald-600 transition">Kamus Bahan</a>
+        <a href="#riwayat" class="hover:text-emerald-600 transition">Riwayat</a>
       </div>
-      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-blue-700 hover:bg-blue-50" aria-label="Buka Menu">
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-emerald-700 hover:bg-emerald-50" aria-label="Buka Menu">
         ☰
       </button>
     </nav>
-    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2 text-sm font-medium text-slate-600 bg-white border-b border-slate-200">
-      <a href="#hero" class="block py-1 hover:text-blue-600">Beranda</a>
-      <a href="#lapor" class="block py-1 hover:text-blue-600">Buat Laporan</a>
-      <a href="#pantau" class="block py-1 hover:text-blue-600">Pantau Status</a>
-      <a href="#info" class="block py-1 hover:text-blue-600">Alur Layanan</a>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2 text-sm font-medium text-slate-600 bg-white border-b border-emerald-100">
+      <a href="#hero" class="block py-1 hover:text-emerald-600">Beranda</a>
+      <a href="#cek" class="block py-1 hover:text-emerald-600">Cek Komposisi</a>
+      <a href="#kamus" class="block py-1 hover:text-emerald-600">Kamus Bahan</a>
+      <a href="#riwayat" class="block py-1 hover:text-emerald-600">Riwayat</a>
     </div>
   </header>
 
   <main>
     <!-- Hero Section (Anggota 2: UI/UX & Landing) -->
-    <section id="hero" class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+    <section id="hero" class="max-w-6xl mx-auto px-4 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
       <div class="space-y-6">
-        <span class="inline-block px-3 py-1 text-xs font-semibold bg-blue-100 text-blue-800 rounded-full">
-          Pelayanan Masyarakat Digital
+        <span class="inline-block px-3 py-1 text-xs font-semibold bg-emerald-100 text-emerald-800 rounded-full">
+          Pelayanan Masyarakat — Keamanan Pangan Keluarga
         </span>
         <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight">
-          Laporkan Masalah Fasilitas Umum, Pantau Hingga Tuntas.
+          Pahami Isi Kemasan Makanan Sebelum Dikonsumsi.
         </h1>
         <p class="text-slate-600 text-lg">
-          Sampaikan keluhan jalan rusak, lampu jalan mati, atau sampah menumpuk secara cepat, transparan, dan mudah dilacak dengan kode tiket.
+          Foto atau ketik komposisi makanan kemasan untuk mendeteksi bahan alergen, gula tersembunyi, pengawet, dan pewarna dengan bahasa yang mudah dipahami.
         </p>
         <div class="flex flex-wrap gap-3">
-          <a href="#lapor" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-sm transition">
-            Buat Laporan Sekarang
+          <a href="#cek" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl shadow-sm transition">
+            Cek Makanan Sekarang
           </a>
-          <a href="#pantau" class="px-6 py-3 bg-white hover:bg-slate-100 text-blue-700 font-semibold rounded-xl border border-slate-200 transition">
-            Pantau Laporan
+          <a href="#kamus" class="px-6 py-3 bg-white hover:bg-emerald-50 text-emerald-700 font-semibold rounded-xl border border-emerald-200 transition">
+            Lihat Kamus Bahan
           </a>
         </div>
       </div>
 
-      <!-- Statistik Ringkas -->
-      <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-        <h2 class="text-lg font-bold text-slate-800">Ringkasan Laporan Warga</h2>
-        <div class="grid grid-cols-3 gap-3 text-center">
-          <div class="p-4 bg-slate-50 rounded-xl">
-            <p class="text-xs text-slate-500">Total</p>
-            <p id="stat-total" class="text-2xl font-bold text-slate-800">0</p>
+      <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-emerald-100 space-y-4">
+        <h2 class="text-lg font-bold text-slate-800">Panduan Warna Keamanan</h2>
+        <div class="space-y-3 text-sm">
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+            <span class="text-xl">🟢</span>
+            <div><strong>Aman:</strong> Bahan umum dan aman dikonsumsi.</div>
           </div>
-          <div class="p-4 bg-amber-50 rounded-xl">
-            <p class="text-xs text-amber-700">Diproses</p>
-            <p id="stat-process" class="text-2xl font-bold text-amber-600">0</p>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <span class="text-xl">🟡</span>
+            <div><strong>Waspada / Batasi:</strong> Pengawet, pewarna, atau gula tersembunyi.</div>
           </div>
-          <div class="p-4 bg-emerald-50 rounded-xl">
-            <p class="text-xs text-emerald-700">Selesai</p>
-            <p id="stat-done" class="text-2xl font-bold text-emerald-600">0</p>
+          <div class="flex items-center gap-3 p-3 rounded-xl bg-rose-50 border border-rose-200">
+            <span class="text-xl">🔴</span>
+            <div><strong>Bahaya Alergi:</strong> Memicu alergi sesuai profil yang dipilih.</div>
           </div>
         </div>
-        <p class="text-xs text-slate-400 text-center">Data diperbarui otomatis dari laporan warga.</p>
       </div>
     </section>
 
-    <!-- Form Buat Laporan (Anggota 1: Form & Logika Tiket) -->
-    <section id="lapor" class="bg-white py-16 border-y border-slate-200">
-      <div class="max-w-3xl mx-auto px-4">
-        <div class="text-center mb-10">
-          <h2 class="text-3xl font-bold text-slate-900">Buat Laporan Baru</h2>
-          <p class="text-slate-600 mt-2">Isi detail kejadian di bawah ini untuk mendapatkan kode tiket pelacakan.</p>
+    <!-- Cek & Scan Komposisi (Anggota 1 & 3) -->
+    <section id="cek" class="bg-white py-16 border-y border-emerald-100">
+      <div class="max-w-4xl mx-auto px-4 space-y-8">
+        <div class="text-center">
+          <h2 class="text-3xl font-bold text-slate-900">Cek Komposisi Makanan</h2>
+          <p class="text-slate-600 mt-2">Pilih profil alergi, lalu upload foto label atau ketik daftar bahan.</p>
         </div>
 
-        <form id="report-form" class="bg-slate-50 p-6 md:p-8 rounded-2xl border border-slate-200 space-y-5">
-          <div class="grid md:grid-cols-2 gap-5">
-            <div>
-              <label for="reporter-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Nama Pelapor</label>
-              <input id="reporter-name" type="text" placeholder="Contoh: Budi Santoso" required
-                class="w-full p-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <!-- Profil Alergi -->
+        <div class="bg-emerald-50/60 p-5 rounded-2xl border border-emerald-100">
+          <p class="text-sm font-bold text-slate-700 mb-3">1. Pilih Profil Alergi / Kondisi Khusus (Opsional):</p>
+          <div class="flex flex-wrap gap-3 text-sm">
+            <label class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 cursor-pointer">
+              <input type="checkbox" value="susu" class="allergy-checkbox accent-emerald-600" /> Alergi Susu
+            </label>
+            <label class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 cursor-pointer">
+              <input type="checkbox" value="kacang" class="allergy-checkbox accent-emerald-600" /> Alergi Kacang/Kedelai
+            </label>
+            <label class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 cursor-pointer">
+              <input type="checkbox" value="gluten" class="allergy-checkbox accent-emerald-600" /> Alergi Gluten/Gandum
+            </label>
+            <label class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-slate-200 cursor-pointer">
+              <input type="checkbox" value="anak" class="allergy-checkbox accent-emerald-600" /> Anak-Anak (Sensitif Pewarna)
+            </label>
+          </div>
+        </div>
+
+        <!-- Upload Foto OCR + Input Teks -->
+        <div class="bg-slate-50 p-6 md:p-8 rounded-2xl border border-slate-200 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <label class="text-sm font-bold text-slate-700">2. Scan Foto Label atau Ketik Komposisi:</label>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="loadSample('snack')" class="text-xs px-3 py-1.5 bg-white border border-slate-200 rounded-lg hover:bg-emerald-50">
+                Contoh: Snack Keju
+              </button>
+              <button type="button" onclick="loadSample('minuman')" class="text-xs px-3 py-1.5 bg-white border border-slate-200 rounded-lg hover:bg-emerald-50">
+                Contoh: Minuman Jeruk
+              </button>
             </div>
-            <div>
-              <label for="report-category" class="block text-sm font-semibold text-slate-700 mb-1.5">Kategori Masalah</label>
-              <select id="report-category" class="w-full p-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="Jalan Rusak">Jalan Rusak</option>
-                <option value="Lampu Jalan Mati">Lampu Jalan Mati</option>
-                <option value="Sampah Menumpuk">Sampah Menumpuk</option>
-                <option value="Saluran Air Tersumbat">Saluran Air Tersumbat</option>
-              </select>
-            </div>
           </div>
 
-          <div>
-            <label for="report-location" class="block text-sm font-semibold text-slate-700 mb-1.5">Lokasi Kejadian</label>
-            <input id="report-location" type="text" placeholder="Contoh: Jl. Pemuda No. 12, depan SMPN 1" required
-              class="w-full p-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <!-- Upload Foto -->
+          <div class="flex flex-col sm:flex-row items-center gap-4">
+            <label class="w-full sm:w-auto cursor-pointer px-4 py-2.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-sm font-semibold rounded-xl text-center transition">
+              📷 Foto / Upload Label Komposisi
+              <input id="photo-input" type="file" accept="image/*" class="hidden" />
+            </label>
+            <span id="ocr-status" class="text-xs text-slate-500">Mendukung foto label komposisi (JPG/PNG).</span>
           </div>
 
-          <div>
-            <label for="report-desc" class="block text-sm font-semibold text-slate-700 mb-1.5">Deskripsi Singkat</label>
-            <textarea id="report-desc" rows="3" placeholder="Jelaskan kondisi masalah secara singkat..." required
-              class="w-full p-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-          </div>
+          <textarea id="ingredients-input" rows="4"
+            placeholder="Contoh: Tepung terigu, gula, kasein, tartrazin CI 19140, natrium benzoat, sirup jagung tinggi fruktosa..."
+            class="w-full p-4 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"></textarea>
 
-          <button type="submit" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-sm transition">
-            Kirim Laporan
+          <button id="analyze-btn" type="button"
+            class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition">
+            Analisis Keamanan Bahan
           </button>
-        </form>
+        </div>
 
-        <!-- Notifikasi Tiket Berhasil -->
-        <div id="ticket-alert" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div>
-            <p class="font-bold">Laporan berhasil dikirim!</p>
-            <p class="text-sm">Kode Tiket Anda: <span id="new-ticket-code" class="font-mono font-bold bg-emerald-200 px-2 py-0.5 rounded"></span></p>
+        <!-- Hasil Analisis -->
+        <div id="analysis-result" class="hidden space-y-5">
+          <div id="summary-banner" class="p-5 rounded-2xl border flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wide">Ringkasan Keamanan</p>
+              <h3 id="summary-title" class="text-xl font-bold mt-1"></h3>
+              <p id="summary-desc" class="text-sm mt-1"></p>
+            </div>
+            <button id="share-wa-btn" type="button"
+              class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition shrink-0">
+              📲 Bagikan ke WhatsApp
+            </button>
           </div>
-          <a href="#pantau" class="px-4 py-2 bg-emerald-600 text-white text-sm font-semibold rounded-xl hover:bg-emerald-700 transition">
-            Lihat di Daftar →
-          </a>
+
+          <div id="result-cards" class="grid md:grid-cols-2 gap-4">
+            <!-- Diisi otomatis oleh js/analyzer.js -->
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Pantau Status Laporan (Anggota 3: Daftar, Filter & Pelacakan) -->
-    <section id="pantau" class="max-w-6xl mx-auto px-4 py-16">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-        <div>
-          <h2 class="text-3xl font-bold text-slate-900">Pantau Status Laporan</h2>
-          <p class="text-slate-600 mt-1">Cari berdasarkan kode tiket/lokasi atau filter status laporan.</p>
-        </div>
-        <div class="flex flex-wrap gap-3">
-          <input id="search-input" type="text" placeholder="Cari kode tiket / lokasi..."
-            class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <select id="filter-status" class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="Semua">Semua Status</option>
-            <option value="Menunggu">Menunggu</option>
-            <option value="Diproses">Diproses</option>
-            <option value="Selesai">Selesai</option>
-          </select>
-        </div>
+    <!-- Kamus Bahan Populer (Anggota 4) -->
+    <section id="kamus" class="max-w-6xl mx-auto px-4 py-16">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold text-slate-900">Kamus Istilah Kemasan Populer</h2>
+        <p class="text-slate-600 mt-2">Istilah asing yang paling sering muncul di jajanan anak dan artinya.</p>
       </div>
-
-      <div id="report-list" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Diisi otomatis oleh js/pantau.js -->
+      <div id="dictionary-list" class="grid md:grid-cols-3 gap-5">
+        <!-- Diisi otomatis oleh js/main.js -->
       </div>
     </section>
 
-    <!-- Alur Layanan (Anggota 4: Edukasi & Informasi Layanan) -->
-    <section id="info" class="bg-blue-900 text-white py-16">
-      <div class="max-w-6xl mx-auto px-4">
-        <h2 class="text-3xl font-bold text-center mb-10">Alur Penanganan Laporan</h2>
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="bg-blue-800/70 p-6 rounded-2xl border border-blue-700">
-            <div class="text-3xl mb-3">📝</div>
-            <h3 class="font-bold text-lg mb-2">1. Kirim Laporan</h3>
-            <p class="text-blue-100 text-sm">Warga mengisi form lokasi dan deskripsi masalah untuk mendapatkan kode tiket unik.</p>
-          </div>
-          <div class="bg-blue-800/70 p-6 rounded-2xl border border-blue-700">
-            <div class="text-3xl mb-3">🛠️</div>
-            <h3 class="font-bold text-lg mb-2">2. Verifikasi & Proses</h3>
-            <p class="text-blue-100 text-sm">Petugas memverifikasi laporan dan menugaskan tim lapangan untuk perbaikan.</p>
-          </div>
-          <div class="bg-blue-800/70 p-6 rounded-2xl border border-blue-700">
-            <div class="text-3xl mb-3">✅</div>
-            <h3 class="font-bold text-lg mb-2">3. Selesai & Transparan</h3>
-            <p class="text-blue-100 text-sm">Status laporan diperbarui menjadi Selesai dan dapat dipantau langsung oleh warga.</p>
-          </div>
+    <!-- Riwayat Pengecekan (Anggota 4) -->
+    <section id="riwayat" class="bg-slate-100 py-14 border-t border-slate-200">
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-bold text-slate-900">Riwayat Pengecekan Terakhir</h2>
+          <button id="clear-history-btn" class="text-xs text-rose-600 hover:underline">Hapus Riwayat</button>
+        </div>
+        <div id="history-list" class="space-y-3 text-sm">
+          <!-- Diisi otomatis oleh js/main.js -->
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="bg-white border-t border-slate-200 py-6 text-center text-sm text-slate-500">
-    <p>© 2027 Tim LaporWarga — IT 9.0 Competition (Dinus Fest 2027)</p>
+  <footer class="bg-white border-t border-emerald-100 py-6 text-center text-sm text-slate-500">
+    <p>© 2027 Tim AmanMakan — IT 9.0 Competition (Dinus Fest 2027)</p>
   </footer>
 
+  <script src="js/database.js"></script>
+  <script src="js/analyzer.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/lapor.js"></script>
-  <script src="js/pantau.js"></script>
 </body>
 </html>
