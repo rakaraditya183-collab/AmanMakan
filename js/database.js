@@ -882,6 +882,128 @@ const ingredientsDB = [
     allergyTag: 'none',
     level: 'waspada',
     desc: 'Lemak olahan yang sering digunakan agar makanan lebih renyah dan tahan lama. Konsumsi lemak trans berlebih berdampak buruk bagi kesehatan jantung dan kolesterol.'
+  },
+  {
+    keywords: [
+      'e122',
+      'e 122',
+      'karmoisin',
+      'carmoisine',
+      'ci 14720',
+      'e133',
+      'e 133',
+      'biru berlian',
+      'brilliant blue',
+      'ci 42090',
+      'e142',
+      'e 142',
+      'hijau s',
+      'green s',
+      'e150',
+      'e 150',
+      'e150a',
+      'e150c',
+      'e150d',
+      'pewarna karamel',
+      'caramel color'
+    ],
+    name: 'Pewarna Kode E (Karmoisin E122 / Biru Berlian E133 / Karamel E150)',
+    category: 'Pewarna Buatan',
+    allergyTag: 'anak',
+    level: 'waspada',
+    desc: 'Pewarna pangan dengan kode E-number yang umum dipakai pada minuman berwarna, permen, es krim, dan kecap/soda (E150).'
+  },
+  {
+    keywords: [
+      'e450',
+      'e 450',
+      'e451',
+      'e 451',
+      'e452',
+      'e 452',
+      'polifosfat',
+      'polyphosphate',
+      'natrium tripolifosfat',
+      'e635',
+      'e 635',
+      'ribonukleotida',
+      'e322',
+      'e 322',
+      'e 102',
+      'e 110',
+      'e 129',
+      'e 211',
+      'e 250',
+      'e 319',
+      'e 621',
+      'e 950',
+      'e 951',
+      'e 955'
+    ],
+    name: 'Aditif Kode E Umum (E102–E955 / Polifosfat / E635)',
+    category: 'Bahan Tambahan Pangan',
+    allergyTag: 'none',
+    level: 'waspada',
+    desc: 'Variasi penulisan kode E-number (dengan atau tanpa spasi) untuk pengemulsi, penstabil fosfat (E450–E452), penguat rasa (E635), pengawet, dan pemanis.'
+  },
+  {
+    keywords: [
+      'mustard',
+      'biji mustard',
+      'sawi',
+      'tepung mustard',
+      'mustard seed'
+    ],
+    name: 'Mustard / Biji Sawi',
+    category: 'Alergen Mustard',
+    allergyTag: 'mustard',
+    level: 'waspada',
+    desc: 'Rempah yang termasuk alergen utama di beberapa negara. Sering ditemukan pada saus salad, mayones, acar, dan bumbu daging olahan.'
+  },
+  {
+    keywords: [
+      'seledri',
+      'celery',
+      'garam seledri',
+      'celery salt',
+      'ekstrak seledri',
+      'biji seledri'
+    ],
+    name: 'Seledri & Ekstrak Seledri',
+    category: 'Alergen Seledri',
+    allergyTag: 'seledri',
+    level: 'waspada',
+    desc: 'Dapat memicu reaksi alergi pada individu sensitif. Sering digunakan sebagai penyedap alami pada sup instan, kaldu, dan saus.'
+  },
+  {
+    keywords: [
+      'lupin',
+      'tepung lupin',
+      'lupin flour',
+      'lupine'
+    ],
+    name: 'Lupin / Tepung Lupin',
+    category: 'Alergen Lupin',
+    allergyTag: 'kacang',
+    level: 'waspada',
+    desc: 'Kacang-kacangan yang sering dipakai sebagai pengganti tepung terigu pada roti dan kue bebas gluten. Dapat memicu reaksi silang pada penderita alergi kacang tanah.'
+  },
+  {
+    keywords: [
+      'pati jagung',
+      'maizena',
+      'corn starch',
+      'cornstarch',
+      'tepung jagung',
+      'protein jagung',
+      'minyak jagung',
+      'corn oil'
+    ],
+    name: 'Jagung & Pati Jagung (Maizena)',
+    category: 'Alergen Jagung',
+    allergyTag: 'jagung',
+    level: 'aman',
+    desc: 'Umumnya aman bagi kebanyakan orang dan bebas gluten, namun perlu diperhatikan bagi individu yang memiliki alergi atau sensitivitas khusus terhadap jagung.'
   }
 ];
 
