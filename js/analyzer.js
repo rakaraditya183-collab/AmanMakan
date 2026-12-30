@@ -42,7 +42,46 @@ function matchKeyword(text, keyword) {
   return regex.test(text);
 }
 
-// Fitur Scan Foto Komposisi menggunakan Tesseract.js
+// Jalankan OCR Tesseract.js pada file gambar atau canvas kamera
+async function runOcrOnImage(imageSource) {
+  if (typeof Tesseract === 'undefined') {
+    ocrStatus.textContent = '❌ Pustaka OCR belum siap. Silakan ketik komposisi secara manual.';
+    return;
+  }
+
+  ocrStatus.textContent = '⏳ Sedang membaca teks dari foto...';
+  try {
+    const result = await Tesseract.recognize(imageSource, 'ind+eng', {
+      logger: (m) => {
+        if (m.status === 'recognizing text') {
+          ocrStatus.textContent = `⏳ Membaca teks: ${Math.round(m.progress * 100)}%`;
+        }
+      }
+    });
+
+    const cleanedText = result.data.text
+      .replace(/[\r\n]+/g, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+
+    const letterCount = (cleanedText.match(/[a-zA-Z]/g) || []).length;
+    const confidence = typeof result.data.confidence === 'number' ? result.data.confidence : 100;
+
+    if (!cleanedText) {
+      ocrStatus.textContent = '⚠️ Teks tidak terbaca dari foto. Silakan ketik komposisi atau nama makanan secara manual.';
+    } else if (letterCount < 8 || confidence < 50) {
+      ingredientsInput.value = cleanedText;
+      ocrStatus.textContent = '⚠️ Teks kurang jelas (tanpa label lengkap), silakan periksa lalu klik Analisis Keamanan Bahan.';
+    } else {
+      ingredientsInput.value = cleanedText;
+      ocrStatus.textContent = '✅ Teks berhasil dibaca! Silakan klik Analisis Keamanan Bahan.';
+    }
+  } catch (err) {
+    ocrStatus.textContent = '❌ Gagal membaca foto. Silakan ketik komposisi secara manual.';
+  }
+}
+
+// Fitur Scan Foto Komposisi (Upload File)
 if (photoInput) {
   photoInput.addEventListener('change', async function (e) {
     const file = e.target.files[0];
@@ -54,46 +93,96 @@ if (photoInput) {
       return;
     }
 
-    if (typeof Tesseract === 'undefined') {
-      ocrStatus.textContent = '❌ Pustaka OCR belum siap. Silakan ketik komposisi secara manual.';
-      photoInput.value = '';
+    await runOcrOnImage(file);
+    photoInput.value = '';
+  });
+}
+
+// Fitur Buka Kamera Langsung (tanpa mengubah index.html)
+(function initCameraFeature() {
+  if (!photoInput || !ocrStatus) return;
+  const uploadLabel = photoInput.closest('label');
+  const controlsRow = uploadLabel ? uploadLabel.parentElement : null;
+  if (!controlsRow || !controlsRow.parentElement) return;
+
+  let activeStream = null;
+
+  const openCamBtn = document.createElement('button');
+  openCamBtn.type = 'button';
+  openCamBtn.id = 'open-cam-btn';
+  openCamBtn.className = 'w-full sm:w-auto px-4 py-2.5 bg-sky-100 hover:bg-sky-200 text-sky-800 text-sm font-semibold rounded-xl text-center transition shrink-0 inline-flex items-center justify-center gap-2';
+  openCamBtn.innerHTML = `
+    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+    <span>Buka Kamera</span>
+  `;
+  controlsRow.insertBefore(openCamBtn, ocrStatus);
+
+  const camContainer = document.createElement('div');
+  camContainer.id = 'camera-container';
+  camContainer.className = 'hidden mt-3 p-3 rounded-2xl border border-slate-200 bg-slate-50 space-y-3';
+  camContainer.innerHTML = `
+    <video id="camera-preview" autoplay playsinline muted class="w-full max-h-72 rounded-xl bg-black object-cover"></video>
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" id="capture-cam-btn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition">📸 Ambil Foto &amp; Scan</button>
+      <button type="button" id="close-cam-btn" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold rounded-xl transition">Tutup Kamera</button>
+    </div>
+  `;
+  controlsRow.parentElement.insertBefore(camContainer, controlsRow.nextSibling);
+
+  const videoEl = camContainer.querySelector('#camera-preview');
+  const captureBtn = camContainer.querySelector('#capture-cam-btn');
+  const closeBtn = camContainer.querySelector('#close-cam-btn');
+
+  function stopCamera() {
+    if (activeStream) {
+      activeStream.getTracks().forEach((track) => track.stop());
+      activeStream = null;
+    }
+    videoEl.srcObject = null;
+    camContainer.classList.add('hidden');
+  }
+
+  openCamBtn.addEventListener('click', async () => {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      ocrStatus.textContent = '❌ Browser tidak mendukung akses kamera. Silakan upload foto.';
       return;
     }
 
-    ocrStatus.textContent = '⏳ Sedang membaca teks dari foto...';
+    stopCamera();
+    ocrStatus.textContent = '⏳ Membuka kamera...';
     try {
-      const result = await Tesseract.recognize(file, 'ind+eng', {
-        logger: (m) => {
-          if (m.status === 'recognizing text') {
-            ocrStatus.textContent = `⏳ Membaca teks: ${Math.round(m.progress * 100)}%`;
-          }
-        }
+      activeStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: 'environment' } },
+        audio: false
       });
-
-      const cleanedText = result.data.text
-        .replace(/[\r\n]+/g, ' ')
-        .replace(/\s{2,}/g, ' ')
-        .trim();
-
-      const letterCount = (cleanedText.match(/[a-zA-Z]/g) || []).length;
-      const confidence = typeof result.data.confidence === 'number' ? result.data.confidence : 100;
-
-      if (!cleanedText) {
-        ocrStatus.textContent = '⚠️ Teks tidak terbaca dari foto. Silakan ketik komposisi atau nama makanan secara manual.';
-      } else if (letterCount < 8 || confidence < 50) {
-        ingredientsInput.value = cleanedText;
-        ocrStatus.textContent = '⚠️ Teks kurang jelas (tanpa label lengkap), silakan periksa lalu klik Analisis Keamanan Bahan.';
-      } else {
-        ingredientsInput.value = cleanedText;
-        ocrStatus.textContent = '✅ Teks berhasil dibaca! Silakan klik Analisis Keamanan Bahan.';
-      }
+      videoEl.srcObject = activeStream;
+      camContainer.classList.remove('hidden');
+      ocrStatus.textContent = '📷 Arahkan kamera ke label komposisi, lalu klik Ambil Foto & Scan.';
     } catch (err) {
-      ocrStatus.textContent = '❌ Gagal membaca foto. Silakan ketik komposisi secara manual.';
-    } finally {
-      photoInput.value = '';
+      ocrStatus.textContent = '❌ Gagal mengakses kamera. Pastikan izin kamera diaktifkan.';
     }
   });
-}
+
+  captureBtn.addEventListener('click', async () => {
+    if (!videoEl.videoWidth || !videoEl.videoHeight) {
+      ocrStatus.textContent = '⚠️ Kamera belum siap, coba beberapa saat lagi.';
+      return;
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = videoEl.videoWidth;
+    canvas.height = videoEl.videoHeight;
+    canvas.getContext('2d').drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+
+    stopCamera();
+    await runOcrOnImage(canvas);
+  });
+
+  closeBtn.addEventListener('click', () => {
+    stopCamera();
+    ocrStatus.textContent = 'Kamera ditutup. Anda bisa upload foto atau buka kamera lagi.';
+  });
+})();
 
 // Analisis Komposisi
 if (analyzeBtn) {
