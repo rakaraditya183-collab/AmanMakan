@@ -23,6 +23,13 @@ window.loadSample = function (type) {
   }
 };
 
+// Kata kunci tabel informasi nilai gizi (ketika user memfoto tabel nutrisi, bukan daftar komposisi)
+const nutritionTableKeywords = [
+  'nilai gizi', 'nutrition facts', 'takaran saji', 'serving size', 'energi total',
+  'lemak total', 'lemak jenuh', 'karbohidrat', 'natrium', 'sodium', 'kalori',
+  'kkal', 'kcal', 'akg', 'serat pangan', 'kolesterol', 'protein'
+];
+
 // Escape karakter khusus untuk RegExp
 function escapeRegExp(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -182,7 +189,25 @@ if (analyzeBtn) {
     });
 
     if (foundItems.length === 0) {
+<<<<<<< HEAD
       resultCards.innerHTML = '<p class="text-slate-600 col-span-full">Teks tidak dikenali sebagai daftar komposisi makanan. Pastikan foto atau teks yang dimasukkan adalah label komposisi makanan/minuman.</p>';
+=======
+      const matchedNutrition = nutritionTableKeywords.filter((kw) => matchKeyword(rawText, kw));
+      if (matchedNutrition.length > 0) {
+        resultCards.innerHTML = `
+          <div class="result-card p-5 rounded-2xl border bg-amber-50 border-amber-200 space-y-2 col-span-full">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase text-amber-700">Informasi Nilai Gizi</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white shadow-sm shrink-0">📊 Tabel Nutrisi</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-lg">Terdeteksi Tabel Nilai Gizi (Bukan Daftar Komposisi)</h4>
+            <p class="text-sm text-slate-700">Sistem membaca istilah nutrisi (<span class="font-semibold">${matchedNutrition.join(', ')}</span>). Untuk mendeteksi alergen & bahan tambahan secara akurat, silakan foto bagian <strong>Komposisi / Ingredients</strong> pada kemasan.</p>
+          </div>
+        `;
+      } else {
+        resultCards.innerHTML = '<p class="text-slate-600 col-span-full">Teks tidak dikenali sebagai daftar komposisi makanan. Pastikan foto atau teks yang dimasukkan adalah label komposisi makanan/minuman.</p>';
+      }
+>>>>>>> 31da61ececf34704d0742fb8737fe3aa4260d61f
     }
 
     // Ringkasan Banner
@@ -195,9 +220,16 @@ if (analyzeBtn) {
       summaryTitle.textContent = 'Perlu Dibatasi (Mengandung Bahan Tambahan)';
       summaryDesc.textContent = `Ditemukan ${warnCount} bahan yang sebaiknya dibatasi (pewarna/pengawet/gula tersembunyi).`;
     } else if (foundItems.length === 0) {
-      summaryBanner.className = 'p-5 rounded-2xl border bg-slate-50 border-slate-300 text-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4';
-      summaryTitle.textContent = 'Belum Dapat Dipastikan';
-      summaryDesc.textContent = 'Tidak ada bahan yang cocok di database kami. Pastikan input berupa daftar komposisi makanan yang jelas.';
+      const matchedNutrition = nutritionTableKeywords.filter((kw) => matchKeyword(rawText, kw));
+      if (matchedNutrition.length > 0) {
+        summaryBanner.className = 'p-5 rounded-2xl border bg-amber-50 border-amber-300 text-amber-900 flex flex-col md:flex-row md:items-center justify-between gap-4';
+        summaryTitle.textContent = 'Terdeteksi Tabel Nilai Gizi';
+        summaryDesc.textContent = 'Untuk cek alergen, foto bagian Komposisi/Ingredients pada kemasan.';
+      } else {
+        summaryBanner.className = 'p-5 rounded-2xl border bg-slate-50 border-slate-300 text-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4';
+        summaryTitle.textContent = 'Belum Dapat Dipastikan';
+        summaryDesc.textContent = 'Tidak ada bahan yang cocok di database kami. Pastikan input berupa daftar komposisi makanan yang jelas.';
+      }
     } else {
       summaryBanner.className = 'p-5 rounded-2xl border bg-emerald-50 border-emerald-300 text-emerald-900 flex flex-col md:flex-row md:items-center justify-between gap-4';
       summaryTitle.textContent = 'Relatif Aman Dikonsumsi';

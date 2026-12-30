@@ -68,7 +68,9 @@ const ingredientsDB = [
       'cashew',
       'walnut',
       'pistachio',
-      'pecan'
+      'pecan',
+      'macadamia',
+      'kacang kenari'
     ],
     name: 'Lesitin Kedelai / Kacang-Kacangan',
     category: 'Alergen Kacang & Kedelai',
@@ -85,7 +87,9 @@ const ingredientsDB = [
       'tepung kedelai',
       'susu kedelai',
       'edamame',
-      'kecap'
+      'kecap',
+      'tahu',
+      'tempe'
     ],
     name: 'Protein / Ekstrak Kedelai',
     category: 'Alergen Kacang & Kedelai',
@@ -588,6 +592,245 @@ const ingredientsDB = [
     allergyTag: 'none',
     level: 'aman',
     desc: 'Pewarna yang diekstrak dari tumbuhan alami sehingga relatif aman untuk dikonsumsi.'
+  },
+  {
+    keywords: [
+      'telur',
+      'putih telur',
+      'kuning telur',
+      'tepung telur',
+      'albumin',
+      'ovalbumin',
+      'lisozim',
+      'lysozyme',
+      'egg',
+      'egg white',
+      'egg yolk',
+      'egg powder'
+    ],
+    name: 'Telur & Turunannya (Albumin / Lisozim)',
+    category: 'Alergen Telur',
+    allergyTag: 'telur',
+    level: 'waspada',
+    desc: 'Sumber protein hewani yang sering memicu alergi, terutama pada anak-anak. Sering tersembunyi di balik nama albumin atau lisozim.'
+  },
+  {
+    keywords: [
+      'udang',
+      'kepiting',
+      'rajungan',
+      'lobster',
+      'kerang',
+      'cumi',
+      'ikan',
+      'ekstrak ikan',
+      'minyak ikan',
+      'fish oil',
+      'shrimp',
+      'crab',
+      'shellfish',
+      'krustasea',
+      'terasi',
+      'petis'
+    ],
+    name: 'Makanan Laut (Ikan / Udang / Kerang)',
+    category: 'Alergen Seafood',
+    allergyTag: 'seafood',
+    level: 'waspada',
+    desc: 'Alergen kuat yang dapat memicu reaksi alergi serius (anafilaksis) pada penderita alergi makanan laut atau krustasea.'
+  },
+  {
+    keywords: [
+      'wijen',
+      'biji wijen',
+      'minyak wijen',
+      'sesame',
+      'sesame oil',
+      'tahini'
+    ],
+    name: 'Biji Wijen & Minyak Wijen',
+    category: 'Alergen Wijen',
+    allergyTag: 'kacang',
+    level: 'waspada',
+    desc: 'Biji-bijian yang termasuk alergen utama. Umum digunakan pada roti burger, biskuit, dan masakan Asia.'
+  },
+  {
+    keywords: [
+      'kalium sorbat',
+      'potassium sorbate',
+      'e202',
+      'asam sorbat',
+      'sorbic acid',
+      'e200',
+      'kalsium propionat',
+      'calcium propionate',
+      'e282',
+      'asam propionat',
+      'propionic acid',
+      'e280'
+    ],
+    name: 'Pengawet Sorbat & Propionat (E202 / E282)',
+    category: 'Pengawet',
+    allergyTag: 'none',
+    level: 'waspada',
+    desc: 'Pengawet anti-jamur yang umum digunakan pada roti, kue, keju, dan saus. Relatif aman dalam batas BPOM, namun konsumsi berlebihan perlu dihindari.'
+  },
+  {
+    keywords: [
+      'sulfit',
+      'sulfite',
+      'natrium metabisulfit',
+      'sodium metabisulfite',
+      'e223',
+      'natrium sulfit',
+      'sodium sulfite',
+      'e221',
+      'belerang dioksida',
+      'sulfur dioxide',
+      'e220',
+      'kalium metabisulfit',
+      'e224'
+    ],
+    name: 'Sulfit / Metabisulfit (E220 - E224)',
+    category: 'Pengawet & Alergen',
+    allergyTag: 'anak',
+    level: 'waspada',
+    desc: 'Pengawet yang sering ada pada buah kering, sirup, dan kerupuk. Dapat memicu sesak napas atau serangan asma pada penderita sensitif sulfit.'
+  },
+  {
+    keywords: [
+      'bha',
+      'butylated hydroxyanisole',
+      'e320',
+      'bht',
+      'butylated hydroxytoluene',
+      'e321'
+    ],
+    name: 'Antioksidan Sintetis (BHA / BHT)',
+    category: 'Pengawet & Antioksidan',
+    allergyTag: 'anak',
+    level: 'bahaya',
+    desc: 'Antioksidan sintetis pencegah bau tengik pada minyak/lemak. Beberapa studi mengaitkannya dengan risiko gangguan hormon dan karsinogenik jika dikonsumsi jangka panjang.'
+  },
+  {
+    keywords: [
+      'sakarin',
+      'saccharin',
+      'natrium sakarin',
+      'e954',
+      'siklamat',
+      'cyclamate',
+      'natrium siklamat',
+      'e952',
+      'neotam',
+      'neotame',
+      'e961'
+    ],
+    name: 'Pemanis Buatan (Sakarin / Siklamat / Neotam)',
+    category: 'Pemanis Buatan',
+    allergyTag: 'anak',
+    level: 'waspada',
+    desc: 'Pemanis sintetis berintensitas tinggi tanpa kalori. Tidak disarankan untuk anak-anak dan ibu hamil jika dikonsumsi melebihi batas harian.'
+  },
+  {
+    keywords: [
+      'gom guar',
+      'guar gum',
+      'e412',
+      'gom arab',
+      'gum arabic',
+      'e414',
+      'pektin',
+      'pectin',
+      'e440',
+      'agar',
+      'agar-agar',
+      'e406',
+      'cmc',
+      'karboksimetil selulosa',
+      'carboxymethyl cellulose',
+      'e466',
+      'pati termodifikasi',
+      'modified starch'
+    ],
+    name: 'Pengental & Penstabil (Pektin / Gom / CMC)',
+    category: 'Bahan Tambahan Aman',
+    allergyTag: 'none',
+    level: 'aman',
+    desc: 'Bahan pengental dari serat tumbuhan atau pati untuk menjaga kekentalan dan tekstur makanan/minuman agar tidak terpisah.'
+  },
+  {
+    keywords: [
+      'asam askorbat',
+      'ascorbic acid',
+      'vitamin c',
+      'e300',
+      'tokoferol',
+      'tocopherol',
+      'vitamin e',
+      'e306',
+      'e307',
+      'askorbil palmitat',
+      'ascorbyl palmitate',
+      'e304'
+    ],
+    name: 'Antioksidan Alami (Vitamin C / E)',
+    category: 'Bahan Tambahan Aman',
+    allergyTag: 'none',
+    level: 'aman',
+    desc: 'Antioksidan alami yang berfungsi menjaga kesegaran produk dan mencegah oksidasi lemak.'
+  },
+  {
+    keywords: [
+      'dinatrium inosinat',
+      'disodium inosinate',
+      'e631',
+      'dinatrium guanilat',
+      'disodium guanylate',
+      'e627',
+      'ekstrak ragi',
+      'yeast extract',
+      'hvp',
+      'protein nabati terhidrolisis',
+      'hydrolyzed vegetable protein'
+    ],
+    name: 'Penguat Rasa (Inosinat / Guanilat / Ekstrak Ragi)',
+    category: 'Penguat Rasa',
+    allergyTag: 'none',
+    level: 'waspada',
+    desc: 'Penguat rasa gurih (umami) yang sering dipadukan bersama MSG pada makanan ringan, kaldu bubuk, dan mi instan.'
+  },
+  {
+    keywords: [
+      'silikon dioksida',
+      'silicon dioxide',
+      'e551',
+      'trikalsium fosfat',
+      'tricalcium phosphate',
+      'e341',
+      'kalsium silikat',
+      'e552'
+    ],
+    name: 'Anti-Kempal (Silikon Dioksida / E551)',
+    category: 'Bahan Tambahan Aman',
+    allergyTag: 'none',
+    level: 'aman',
+    desc: 'Zat anti-kempal (anticaking) untuk menjaga bumbu bubuk, garam, atau krimer tetap kering dan tidak menggumpal.'
+  },
+  {
+    keywords: [
+      'kafein',
+      'caffeine',
+      'taurin',
+      'taurine',
+      'ekstrak guarana',
+      'guarana'
+    ],
+    name: 'Kafein / Taurin / Guarana',
+    category: 'Stimulan',
+    allergyTag: 'anak',
+    level: 'waspada',
+    desc: 'Zat stimulan yang meningkatkan kewaspadaan dan energi. Tidak disarankan untuk anak-anak, ibu hamil, serta penderita hipertensi atau gangguan jantung.'
   }
 ];
 
@@ -600,5 +843,6 @@ const sampleProducts = {
   esKrim: 'Air, gula tebu, susu full cream, whey, sirup glukosa, minyak nabati, karagenan (E407), pewarna karmoisin (CI 14720), biru berlian (CI 42090).',
   saus: 'Air, pasta tomat, gula pasir, garam, cuka, pati termodifikasi, gom xanthan (E415), natrium benzoat (E211), mononatrium glutamat.',
   permen: 'Gula, sirup glukosa, gelatin, asam sitrat (E330), perisa stroberi, pewarna merah allura (E129), karmin (E120), sukralosa (E955).',
-  minumanEnergi: 'Air, sukrosa, dekstrosa, asam sitrat, taurin, kafein, ekstrak guarana, natrium benzoat, asesulfam (E950), tartrazin (E102).'
+  minumanEnergi: 'Air, sukrosa, dekstrosa, asam sitrat, taurin, kafein, ekstrak guarana, natrium benzoat, asesulfam (E950), tartrazin (E102).',
+  rotiKacang: 'Tepung terigu, air, gula, kacang tanah, minyak nabati, ragi, garam, kalsium.'
 };
