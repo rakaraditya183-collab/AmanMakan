@@ -124,6 +124,7 @@ window.addEventListener('load', () => {
       else if (/aman/i.test(title) && !/belum/i.test(title)) n.ok++;
     });
     n.unknown = n.total - n.ok - n.warn - n.bad;
+    stats.hidden = n.total === 0;
     cards.forEach(([key, num]) => { num.textContent = n[key]; });
   };
   new MutationObserver(count).observe(history, { childList: true, subtree: true });
@@ -284,4 +285,31 @@ addEventListener('load', () => {
   tip.addEventListener('click', () => { body.textContent = tips[++i % tips.length]; });
   tip.append(head, body, more);
   nav.append(tip);
+})();
+
+// Panduan 3 langkah di Beranda dan tombol ajakan saat Riwayat kosong
+(() => {
+  const hero = document.getElementById('hero');
+  const list = document.getElementById('history-list');
+  if (!hero || !list) return;
+
+  const how = document.createElement('ol');
+  how.className = 'how';
+  how.setAttribute('aria-label', 'Cara pakai');
+  ['Pilih profil alergi', 'Foto atau ketik label', 'Lihat hasilnya'].forEach(text => {
+    const li = document.createElement('li');
+    li.textContent = text;
+    how.append(li);
+  });
+  hero.append(how);
+
+  const cta = document.createElement('a');
+  cta.href = '#cek';
+  cta.className = 'history-cta';
+  cta.textContent = 'Cek sekarang';
+  list.after(cta);
+  const toggle = () => { cta.hidden = /Bahan:/i.test(list.textContent); };
+  new MutationObserver(toggle).observe(list, { childList: true, subtree: true });
+  addEventListener('load', toggle);
+  toggle();
 })();

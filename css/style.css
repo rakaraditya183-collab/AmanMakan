@@ -1293,3 +1293,71 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Tambahan UI/UX ---------- */
+.stats[hidden],
+.history-cta[hidden] { display: none; }
+
+.how {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  width: calc(100% - 2rem);
+  max-width: 70rem;
+  margin: 1rem auto;
+  counter-reset: how;
+}
+
+.how li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: var(--am-surface);
+  border: 1px solid var(--am-line);
+  border-radius: 0.75rem;
+  font-weight: 700;
+  counter-increment: how;
+}
+
+.how li::before {
+  content: counter(how);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--am-lime);
+}
+
+.history-cta {
+  display: flex;
+  width: fit-content;
+  margin: 1rem auto 0;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--am-radius-btn);
+  background: var(--am-forest);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .allergy-pill {
+    flex-direction: row;
+    min-height: 3.5rem;
+    padding-right: 1.8rem;
+  }
+  .pill-icon svg { width: 1.4rem; height: 1.4rem; }
+}
+
+.result-card.bg-rose-50 {
+  grid-column: 1 / -1;
+  border-width: 2px;
+  border-left-width: 8px;
+}
+
+@media (max-width: 640px) {
+  #cek div:has(> .allergy-pill) { grid-template-columns: 1fr; gap: 0.5rem; }
+  .allergy-pill { min-width: 0; padding-left: 0.5rem; justify-content: flex-start; }
+}
