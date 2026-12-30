@@ -119,6 +119,8 @@ const ingredientsDB = [
     name: 'Tepung Terigu / Gluten',
     category: 'Alergen Gluten',
     allergyTag: 'gluten',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Protein alami dari gandum dan serealia sejenis. Aman bagi kebanyakan orang, namun memicu reaksi pada penderita alergi gluten atau celiac.'
   },
@@ -435,6 +437,8 @@ const ingredientsDB = [
     name: 'MSG / Penguat Rasa',
     category: 'Penyedap Rasa',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Penyedap rasa gurih. Aman dikonsumsi dalam batas wajar, namun sebaiknya dibatasi untuk balita.'
   },
@@ -456,6 +460,8 @@ const ingredientsDB = [
     name: 'Pengental & Penstabil Nabati',
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Bahan pengental alami dari tumbuhan atau rumput laut. Umumnya aman dikonsumsi.'
   },
@@ -474,6 +480,8 @@ const ingredientsDB = [
     name: 'Vitamin / Mineral / Serat Pangan',
     category: 'Nutrisi Tambahan',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Tambahan gizi untuk memperkaya nutrisi produk makanan atau minuman.'
   },
@@ -550,6 +558,8 @@ const ingredientsDB = [
     name: 'Pengatur Keasaman (Asam Sitrat / Fosfat)',
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Penjaga rasa segar dan keasaman produk. Aman dalam batas wajar, namun asam fosfat pada soda sebaiknya tidak dikonsumsi berlebihan.'
   },
@@ -569,6 +579,8 @@ const ingredientsDB = [
     name: 'Pengembang & Pengemulsi',
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Membantu adonan mengembang dan mencampurkan bahan air-minyak agar tekstur produk tetap stabil.'
   },
@@ -590,6 +602,8 @@ const ingredientsDB = [
     name: 'Pewarna Alami (Kurkumin / Klorofil / Beta Karoten)',
     category: 'Pewarna Alami',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Pewarna yang diekstrak dari tumbuhan alami sehingga relatif aman untuk dikonsumsi.'
   },
@@ -652,6 +666,8 @@ const ingredientsDB = [
     name: 'Pengental & Penstabil (Gom / CMC / Pati)',
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Bahan pengental dari tumbuhan atau pati agar makanan/minuman tetap kental dan tidak terpisah. Aman dikonsumsi.'
   },
@@ -669,6 +685,8 @@ const ingredientsDB = [
     name: 'Antioksidan Alami (Vitamin E)',
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Vitamin C atau E alami yang dipakai untuk menjaga makanan tetap segar dan tidak cepat rusak. Aman dikonsumsi.'
   },
@@ -700,6 +718,8 @@ const ingredientsDB = [
     name: 'Anti-Kempal (Silikon Dioksida / E551)',
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Bahan agar bumbu bubuk, garam, atau krimer tetap kering dan tidak menggumpal. Aman dalam jumlah wajar.'
   },
@@ -804,6 +824,8 @@ const ingredientsDB = [
     name: 'Jagung & Pati Jagung (Maizena)',
     category: 'Alergen Jagung',
     allergyTag: 'jagung',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Umumnya aman bagi kebanyakan orang dan bebas gluten, namun perlu diperhatikan bagi individu yang memiliki alergi atau sensitivitas khusus terhadap jagung.'
   },
@@ -838,6 +860,8 @@ const ingredientsDB = [
     name: 'Santan & Krimer Nabati',
     category: 'Bahan Nabati',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Pengganti susu sapi yang berasal dari tumbuhan (kelapa, kelapa sawit, almond, atau oat). Aman untuk yang alergi susu sapi, tapi krimer nabati tetap tinggi lemak.'
   },
@@ -852,6 +876,8 @@ const ingredientsDB = [
     name: 'Serat Pangan & Prebiotik (Polidekstrosa / FOS)',
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Tambahan serat yang baik untuk membantu melancarkan pencernaan. Aman dikonsumsi, namun jika terlalu banyak bisa bikin perut agak kembung.'
   },
@@ -869,6 +895,8 @@ const ingredientsDB = [
     name: 'Kakao / Kopi / Ekstrak Teh',
     category: 'Bahan Alami',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Bahan alami dari biji cokelat, kopi, atau daun teh. Umumnya aman, namun mengandung sedikit kafein alami.'
   },
@@ -887,6 +915,8 @@ const ingredientsDB = [
     name: 'Rempah & Bumbu Alami',
     category: 'Bumbu Alami',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Bumbu dapur alami untuk menambah cita rasa masakan. Aman dikonsumsi sehari-hari.'
   },
@@ -906,6 +936,8 @@ const ingredientsDB = [
     name: 'Humectant / Glycerol (Penjaga Kelembapan)',
     category: 'Bahan Tambahan Pangan',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Bahan untuk menjaga roti, kue, atau permen kenyal tetap lembut dan tidak cepat kering. Aman dalam jumlah wajar.'
   },
@@ -923,6 +955,8 @@ const ingredientsDB = [
     name: 'Raising Agent / Baking Powder (Pengembang)',
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Bahan pengembang agar adonan biskuit, wafer, dan kue mengembang serta renyah. Aman dikonsumsi.'
   },
@@ -940,6 +974,8 @@ const ingredientsDB = [
     name: 'Glazing Agent / Beeswax / Shellac (Pelapis Mengkilap)',
     category: 'Bahan Tambahan Pangan',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Lapisan tipis agar permen, cokelat butir, atau jelly tampak mengkilap dan tidak saling menempel. Aman dalam jumlah kecil.'
   },
@@ -959,6 +995,8 @@ const ingredientsDB = [
     name: 'Acidity Regulator / Malic Acid (Pengatur Rasa Asam)',
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Pemberi rasa asam segar pada permen, jelly, dan minuman serbuk anak, sekaligus menjaga produk tetap awet.'
   },
@@ -975,6 +1013,8 @@ const ingredientsDB = [
     name: 'Emulsifier / Stabilizer / PGPR (Penyatuan Adonan)',
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+
     level: 'aman',
     desc: 'Bahan untuk menyatukan air dan minyak/lemak agar cokelat, es krim, atau roti tetap lembut dan tidak terpisah.'
   }
