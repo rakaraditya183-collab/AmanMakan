@@ -29,6 +29,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Protein atau gula yang berasal dari susu sapi. Perlu dihindari oleh penderita alergi susu sapi atau intoleransi laktosa.'
   },
   {
@@ -60,6 +64,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Produk turunan susu sapi yang sering digunakan pada snack gurih, roti, dan minuman instan.'
   },
   {
@@ -87,6 +95,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Ekstrak kedelai atau kacang pohon/tanah. Perlu dihindari oleh penderita alergi kacang atau kedelai.'
   },
   {
@@ -111,6 +123,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Bahan berbasis kedelai yang umum dipakai sebagai sumber protein atau pengisi pada camilan dan makanan olahan.'
   },
   {
@@ -180,6 +196,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Pewarna makanan sintetis. Konsumsi berlebihan sebaiknya dibatasi, terutama untuk anak-anak yang sensitif.'
   },
   {
@@ -209,6 +229,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Pewarna buatan untuk memberikan warna cerah pada permen, jeli, dan minuman. Sebaiknya dibatasi untuk anak-anak.'
   },
   {
@@ -235,6 +259,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Pengawet untuk mencegah pertumbuhan jamur dan bakteri. Aman dalam batas izin edar, namun sebaiknya dibatasi untuk anak-anak.'
   },
   {
@@ -270,6 +298,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Pengawet pada daging olahan, makanan ringan, atau minyak goreng kemasan. Tidak disarankan dikonsumsi terlalu sering.'
   },
   {
@@ -301,6 +333,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Pemanis sintetis rendah atau nol kalori. Tidak disarankan dikonsumsi rutin oleh anak-anak dan ibu hamil.'
   },
   {
@@ -328,6 +364,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Bentuk lain dari gula tambahan pada label kemasan. Perhatikan total asupan gula harian.'
   },
   {
@@ -357,6 +397,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Sumber pemanis berkalori tinggi. Batasi konsumsi harian terutama pada minuman manis dan camilan anak.'
   },
   {
@@ -382,6 +426,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Bahan berasal dari telur unggas yang sering ada pada kue, roti, mayones, dan mi. Berisiko bagi penderita alergi telur.'
   },
   {
@@ -408,6 +456,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Bahan dari ikan laut atau tawar, termasuk minyak dan saus ikan. Perlu dihindari penderita alergi ikan/seafood.'
   },
   {
@@ -438,6 +490,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Bahan makanan laut (krustasea/moluska) yang sering menjadi bumbu kerupuk atau mi. Pemicu umum alergi seafood.'
   },
   {
@@ -458,6 +514,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Biji atau minyak wijen yang sering digunakan pada roti, biskuit, dan bumbu masakan. Perlu dihindari penderita alergi wijen.'
   },
   {
@@ -475,6 +535,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Penambah rasa asin dan pengawet alami. Konsumsi natrium berlebih perlu dibatasi untuk menjaga tekanan darah.'
   },
   {
@@ -496,6 +560,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Zat stimulan yang dapat mengganggu tidur dan detak jantung anak jika dikonsumsi berlebihan.'
   },
   {
@@ -516,6 +584,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Lemak olahan yang berpotensi mengandung lemak trans. Sebaiknya dibatasi untuk menjaga kesehatan jantung.'
   },
   {
@@ -622,6 +694,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Bahan turunan hewani atau serangga (karmin). Perlu diperhatikan bagi vegetarian atau yang menjaga kehalalan produk.'
   },
   {
@@ -647,6 +723,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Kandungan alkohol atau perisa beralkohol pada makanan/minuman. Tidak disarankan untuk anak-anak dan perlu diperhatikan kehalalannya.'
   },
   {
@@ -672,6 +752,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Pemanis rendah kalori. Umumnya aman, namun konsumsi poliol (sorbitol/xilitol) berlebih dapat memicu kembung.'
   },
   {
@@ -771,6 +855,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Pengawet agar roti, kue, atau saus tidak cepat berjamur. Aman secukupnya, tapi sebaiknya tidak dimakan terlalu sering.'
   },
   {
@@ -790,6 +878,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Pengawet yang sering ada di buah kering, sirup, dan kerupuk. Bisa bikin sesak napas atau asma kambuh bagi yang sensitif.'
   },
   {
@@ -807,6 +899,10 @@ const ingredientsDB = [
 
 
     riskScore: 8,
+
+
+
+    bpomNote: 'Sebaiknya dibatasi ketat atau dihindari untuk konsumsi rutin, terutama bagi anak-anak dan ibu hamil.',
     desc: 'Pengawet minyak agar makanan tidak bau tengik. Sebaiknya dihindari jika dikonsumsi terus-menerus dalam jangka panjang.'
   },
   {
@@ -878,6 +974,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Penyedap rasa gurih (mirip MSG) yang sering dipakai di mi instan, camilan, dan kaldu bubuk.'
   },
   {
@@ -929,6 +1029,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Pewarna pangan dengan kode E-number yang umum dipakai pada minuman berwarna, permen, es krim, dan kecap/soda (E150).'
   },
   {
@@ -957,6 +1061,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Variasi penulisan kode E-number (dengan atau tanpa spasi) untuk pengemulsi, penstabil fosfat (E450–E452), penguat rasa (E635), pengawet, dan pemanis.'
   },
   {
@@ -976,6 +1084,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Rempah yang termasuk alergen utama di beberapa negara. Sering ditemukan pada saus salad, mayones, acar, dan bumbu daging olahan.'
   },
   {
@@ -996,6 +1108,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Dapat memicu reaksi alergi pada individu sensitif. Sering digunakan sebagai penyedap alami pada sup instan, kaldu, dan saus.'
   },
   {
@@ -1014,6 +1130,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Kacang-kacangan yang sering dipakai sebagai pengganti tepung terigu pada roti dan kue bebas gluten. Dapat memicu reaksi silang pada penderita alergi kacang tanah.'
   },
   {
@@ -1060,6 +1180,10 @@ const ingredientsDB = [
 
 
     riskScore: 5,
+
+
+
+    bpomNote: 'Aman dikonsumsi dalam batas wajar sesuai takaran saji, hindari konsumsi berlebihan setiap hari.',
     desc: 'Pemberi aroma dan rasa buatan (seperti rasa stroberi, vanila, atau cokelat) agar makanan lebih wangi dan enak. Aman secukupnya, tapi bukan dari buah asli.'
   },
   {
