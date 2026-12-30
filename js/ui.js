@@ -45,3 +45,35 @@
   bubble.addEventListener('click', next);
   mascot.addEventListener('click', next);
 })();
+
+// Reaksi hasil analisis dan kartu muncul saat di-scroll
+window.addEventListener('load', () => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const title = document.getElementById('summary-title');
+  const banner = document.getElementById('summary-banner');
+
+  if (title && banner) {
+    new MutationObserver(() => {
+      const t = title.textContent;
+      // Urutan penting: bahaya dicek lebih dulu agar tidak terbaca "aman"
+      banner.dataset.mood =
+        /bahaya|alergi|hindari|tidak aman/i.test(t) ? 'bad' :
+        /batasi|waspada/i.test(t) ? 'warn' :
+        /belum/i.test(t) ? 'unknown' :
+        /aman/i.test(t) ? 'ok' : 'unknown';
+      setTimeout(() => banner.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }), 100);
+    }).observe(title, { childList: true });
+  }
+
+  if (calm || !('IntersectionObserver' in window)) return;
+  const seen = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting).forEach((e, i) => {
+      e.target.animate(
+        [{ opacity: 0, translate: '0 30px' }, { opacity: 1, translate: '0 0' }],
+        { duration: 450, delay: i * 90, easing: 'ease-out', fill: 'backwards' }
+      );
+      seen.unobserve(e.target);
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('#dictionary-list > div, .guide').forEach(el => seen.observe(el));
+});
