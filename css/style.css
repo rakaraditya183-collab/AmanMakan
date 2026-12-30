@@ -546,3 +546,59 @@ div:has(> label > #photo-input):is(:hover, :focus-within)::after {
 #analyze-btn::before {
   content: '🔍 ';
 }
+
+/* =========================================================
+   Lapisan visual: lembut dan segar
+   ========================================================= */
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: #BFE8D0;
+}
+
+/* Latar hero bertitik halus */
+.hero-bg {
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(52, 190, 130, 0.22), transparent 42%),
+    radial-gradient(circle at 8% 90%, rgba(255, 204, 92, 0.18), transparent 40%),
+    radial-gradient(rgba(31, 122, 77, 0.09) 1px, transparent 1.5px);
+  background-size: auto, auto, 22px 22px;
+}
+
+/* Bayangan bernuansa hijau */
+.bento-card,
+#dictionary-list > div {
+  box-shadow: 0 1px 2px rgba(20, 70, 45, 0.06), 0 12px 30px -12px rgba(20, 70, 45, 0.16);
+}
+
+/* Tombol utama */
+#analyze-btn,
+#share-wa-btn,
+#hero a[href="#cek"] {
+  background-image: linear-gradient(135deg, #24905B, #176241);
+  box-shadow: 0 10px 22px -10px rgba(23, 98, 65, 0.65);
+}
+
+#analyze-btn:hover,
+#share-wa-btn:hover,
+#hero a[href="#cek"]:hover {
+  filter: brightness(1.08);
+}
+
+/* Bagian cek: latar gradasi dan kartu yang menonjol */
+#cek {
+  background: linear-gradient(180deg, #FFFFFF, #F1F8F3);
+}
+
+#cek .rounded-3xl {
+  border-color: #D6E9DD;
+  box-shadow: 0 18px 40px -24px rgba(20, 70, 45, 0.28);
+}
+
+/* Kamus: garis atas sesuai tema */
+#dictionary-list > div {
+  border-top: 4px solid #8FCFAE;
+}
