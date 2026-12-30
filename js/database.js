@@ -844,5 +844,12 @@ const sampleProducts = {
   saus: 'Air, pasta tomat, gula pasir, garam, cuka, pati termodifikasi, gom xanthan (E415), natrium benzoat (E211), mononatrium glutamat.',
   permen: 'Gula, sirup glukosa, gelatin, asam sitrat (E330), perisa stroberi, pewarna merah allura (E129), karmin (E120), sukralosa (E955).',
   minumanEnergi: 'Air, sukrosa, dekstrosa, asam sitrat, taurin, kafein, ekstrak guarana, natrium benzoat, asesulfam (E950), tartrazin (E102).',
-  rotiKacang: 'Tepung terigu, air, gula, kacang tanah, minyak nabati, ragi, garam, kalsium.'
+  rotiKacang: 'Tepung terigu, air, gula, kacang tanah, minyak nabati, ragi, garam, kalsium.',
+  sereal: 'Tepung gandum utuh, jagung, gula, sirup glukosa, ekstrak malt (barley), garam, vitamin C (asam askorbat), zat besi, tokoferol (E306).',
+  kopiKemasan: 'Air, gula, susu skim bubuk, krimer nabati, kopi instan, kafein, pengatur keasaman natrium bikarbonat (E500), pemanis sukralosa (E955), perisa sintetik.',
+  nugget: 'Daging ayam, tepung terigu, air, isolat protein kedelai, tepung roti, bawang putih, garam, dinatrium inosinat (E631), natrium nitrit (E250), BHT (E321).',
+  cokelat: 'Gula, lemak kakao, susu full cream bubuk, pasta kakao, lesitin kedelai, kacang hazelnut, vanilin, lemak mentega.',
+  produkDiet: 'Air, polidekstrosa, pemanis sorbitol (E420), sukralosa (E955), asesulfam (E950), asam sitrat (E330), pewarna alami beta karoten (E160a), kalium sorbat (E202).',
+  keripik: 'Kentang, minyak nabati, bumbu rasa keju (mengandung susu, keju bubuk, mononatrium glutamat E621, dinatrium guanilat E627), garam, silikon dioksida (E551), kuning FCF (E110).',
+  yogurtMinum: 'Air, susu sapi segar, gula, susu skim bubuk, kultur bakteri asam laktat, pektin (E440), perisa stroberi, pewarna ekstrak bit (E162), kalium sorbat (E202).'
 };
