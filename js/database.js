@@ -945,6 +945,65 @@ const ingredientsDB = [
     allergyTag: 'none',
     level: 'waspada',
     desc: 'Variasi penulisan kode E-number (dengan atau tanpa spasi) untuk pengemulsi, penstabil fosfat (E450–E452), penguat rasa (E635), pengawet, dan pemanis.'
+  },
+  {
+    keywords: [
+      'mustard',
+      'biji mustard',
+      'sawi',
+      'tepung mustard',
+      'mustard seed'
+    ],
+    name: 'Mustard / Biji Sawi',
+    category: 'Alergen Mustard',
+    allergyTag: 'mustard',
+    level: 'waspada',
+    desc: 'Rempah yang termasuk alergen utama di beberapa negara. Sering ditemukan pada saus salad, mayones, acar, dan bumbu daging olahan.'
+  },
+  {
+    keywords: [
+      'seledri',
+      'celery',
+      'garam seledri',
+      'celery salt',
+      'ekstrak seledri',
+      'biji seledri'
+    ],
+    name: 'Seledri & Ekstrak Seledri',
+    category: 'Alergen Seledri',
+    allergyTag: 'seledri',
+    level: 'waspada',
+    desc: 'Dapat memicu reaksi alergi pada individu sensitif. Sering digunakan sebagai penyedap alami pada sup instan, kaldu, dan saus.'
+  },
+  {
+    keywords: [
+      'lupin',
+      'tepung lupin',
+      'lupin flour',
+      'lupine'
+    ],
+    name: 'Lupin / Tepung Lupin',
+    category: 'Alergen Lupin',
+    allergyTag: 'kacang',
+    level: 'waspada',
+    desc: 'Kacang-kacangan yang sering dipakai sebagai pengganti tepung terigu pada roti dan kue bebas gluten. Dapat memicu reaksi silang pada penderita alergi kacang tanah.'
+  },
+  {
+    keywords: [
+      'pati jagung',
+      'maizena',
+      'corn starch',
+      'cornstarch',
+      'tepung jagung',
+      'protein jagung',
+      'minyak jagung',
+      'corn oil'
+    ],
+    name: 'Jagung & Pati Jagung (Maizena)',
+    category: 'Alergen Jagung',
+    allergyTag: 'jagung',
+    level: 'aman',
+    desc: 'Umumnya aman bagi kebanyakan orang dan bebas gluten, namun perlu diperhatikan bagi individu yang memiliki alergi atau sensitivitas khusus terhadap jagung.'
   }
 ];
 
