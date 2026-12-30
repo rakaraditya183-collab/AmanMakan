@@ -3,6 +3,104 @@
 const HISTORY_KEY = 'amanmakan_history';
 const MAX_HISTORY = 5;
 
+const ALLERGY_LABELS = {
+  susu: 'Alergi Susu',
+  kacang: 'Alergi Kacang/Kedelai',
+  gluten: 'Alergi Gluten/Gandum',
+  anak: 'Anak-Anak (Sensitif Pewarna)'
+};
+
+const DICT_GROUPS = [
+  {
+    id: 'susu',
+    label: 'Susu',
+    tone: '#2D7FB8',
+    tint: '#E6F3FB',
+    icon: 'M9 3h6M9 3v4l-2 3v11h10V10l-2-3V3M7 13h10',
+    match: /susu/i
+  },
+  {
+    id: 'kacang',
+    label: 'Kacang & Kedelai',
+    tone: '#A8652A',
+    tint: '#FBEFE3',
+    icon: 'M12 3c4 0 5 4 3 7 3 3 3 11-3 11s-6-8-3-11c-2-3-1-7 3-7z',
+    match: /kacang|kedelai|lupin/i
+  },
+  {
+    id: 'gluten',
+    label: 'Gluten',
+    tone: '#9A7A0A',
+    tint: '#FBF4D9',
+    icon: 'M12 22V8M12 8c-3-1-3-4 0-6 3 2 3 5 0 6M12 14c-4 0-6-2-6-5 4 0 6 2 6 5zm0 0c4 0 6-2 6-5-4 0-6 2-6 5z',
+    match: /gluten/i
+  },
+  {
+    id: 'telur-seafood',
+    label: 'Telur & Seafood',
+    tone: '#0E7490',
+    tint: '#E0F2FE',
+    icon: 'M12 3c4.2 0 7 4.8 7 9.5A7 7 0 0 1 5 12.5C5 7.8 7.8 3 12 3z',
+    match: /telur|seafood|ikan/i
+  },
+  {
+    id: 'alergen-lain',
+    label: 'Alergen Lain',
+    tone: '#B45309',
+    tint: '#FEF3C7',
+    icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+    match: /alergen (wijen|mustard|seledri|jagung)/i
+  },
+  {
+    id: 'gula-pemanis',
+    label: 'Gula & Pemanis',
+    tone: '#BE185D',
+    tint: '#FCE7F3',
+    icon: 'M12 2l3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6z',
+    match: /gula|pemanis/i
+  },
+  {
+    id: 'pewarna',
+    label: 'Pewarna',
+    tone: '#7C3AED',
+    tint: '#EDE9FE',
+    icon: 'M12 3a9 9 0 0 0 0 18c1.5 0 2.5-1 2.5-2.3 0-.6-.2-1.1-.6-1.5-.4-.4-.6-.9-.6-1.5 0-1.1.9-2 2-2H17a4 4 0 0 0 4-4c0-3.9-4-6.7-9-6.7z',
+    match: /pewarna/i
+  },
+  {
+    id: 'pengawet',
+    label: 'Pengawet',
+    tone: '#C2410C',
+    tint: '#FFEDD5',
+    icon: 'M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
+    match: /pengawet/i
+  },
+  {
+    id: 'penyedap-lemak',
+    label: 'Penyedap & Lemak',
+    tone: '#047857',
+    tint: '#D1FAE5',
+    icon: 'M4 12h16M7 7h10M9 17h6',
+    match: /penyedap|penguat rasa|garam|lemak/i
+  },
+  {
+    id: 'stimulan-khusus',
+    label: 'Stimulan & Khusus',
+    tone: '#B91C1C',
+    tint: '#FEE2E2',
+    icon: 'M13 2L4 14h7l-1 8 9-12h-7l1-8z',
+    match: /stimulan|hewani|alkohol/i
+  },
+  {
+    id: 'aditif-nutrisi',
+    label: 'Aditif & Nutrisi',
+    tone: '#1F7A4D',
+    tint: '#E6F4EC',
+    icon: 'M12 5v14M5 12h14',
+    match: /./
+  }
+];
+
 function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -31,6 +129,11 @@ function getLevelMeta(level) {
   };
 }
 
+function getDictGroup(category) {
+  const text = String(category || '');
+  return DICT_GROUPS.find((group) => group.match.test(text)) || DICT_GROUPS[DICT_GROUPS.length - 1];
+}
+
 function extractUniqueKeywords(keywords) {
   if (!Array.isArray(keywords)) return [];
   const cleaned = [];
@@ -48,16 +151,28 @@ function extractUniqueKeywords(keywords) {
   return cleaned;
 }
 
-const ALLERGY_LABELS = {
-  susu: 'Alergi Susu',
-  kacang: 'Alergi Kacang/Kedelai',
-  gluten: 'Alergi Gluten/Gandum',
-  anak: 'Anak-Anak (Sensitif Pewarna)'
-};
-
 function formatAllergies(allergies) {
   if (!Array.isArray(allergies) || allergies.length === 0) return '';
   return allergies.map((tag) => ALLERGY_LABELS[tag] || tag).join(', ');
+}
+
+function navigateToChecker(rawText, allergies) {
+  const input = document.getElementById('ingredients-input');
+  if (input && typeof rawText === 'string') {
+    input.value = rawText;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  if (Array.isArray(allergies)) {
+    document.querySelectorAll('.allergy-checkbox').forEach((checkbox) => {
+      checkbox.checked = allergies.includes(checkbox.value);
+    });
+  }
+
+  window.location.hash = '#cek';
+  requestAnimationFrame(() => {
+    setTimeout(() => input?.focus(), 30);
+  });
 }
 
 // 1. Navigasi Menu Mobile (Fallback & Aksesibilitas)
@@ -129,28 +244,46 @@ function renderDictionary() {
 
   ingredientsDB.forEach((item) => {
     const levelMeta = getLevelMeta(item.level);
+    const group = getDictGroup(item.category);
     const allKeywords = extractUniqueKeywords(item.keywords);
     const visibleKeywords = allKeywords.slice(0, 5);
     const hiddenKeywords = allKeywords.slice(5);
+    const sampleToTest = allKeywords[0] || item.name;
 
     const card = document.createElement('div');
     card.className = 'bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm space-y-2.5 flex flex-col';
-    // Elemen pertama wajib badge kategori agar terbaca oleh filter & ikon pada ui.js
+    card.dataset.group = group.id;
+    card.dataset.searchText = [
+      item.category,
+      item.name,
+      item.desc,
+      levelMeta.label,
+      allKeywords.join(' ')
+    ]
+      .join(' ')
+      .toLowerCase();
+    card.style.setProperty('--tone', group.tone);
+    card.style.setProperty('--tint', group.tint);
+
+    // Elemen pertama wajib badge kategori agar terbaca oleh ui.js sebelum diperbarui
     card.innerHTML = `
       <span class="inline-block self-start text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">${escapeHtml(item.category)}</span>
       <h3 class="font-bold text-slate-900">${escapeHtml(item.name)}</h3>
       <p class="text-sm text-slate-600 flex-1">${escapeHtml(item.desc)}</p>
-      <div class="pt-2.5 mt-auto border-t border-slate-100 flex flex-col gap-1.5 text-xs">
+      <div class="pt-2.5 mt-auto border-t border-slate-100 flex flex-col gap-2 text-xs">
         <span class="inline-flex self-start items-center px-2 py-0.5 rounded-md border font-semibold ${levelMeta.badgeClass}">${levelMeta.label}</span>
         ${
           visibleKeywords.length > 0
             ? `<span class="text-slate-500">Sering tertulis: <strong class="font-medium text-slate-700">${escapeHtml(visibleKeywords.join(', '))}</strong>${
                 hiddenKeywords.length > 0
-                  ? ` <span class="text-slate-400">(+${hiddenKeywords.length} istilah lain)</span><span class="sr-only">, ${escapeHtml(hiddenKeywords.join(', '))}</span>`
+                  ? ` <span class="text-slate-400">(+${hiddenKeywords.length} istilah lain)</span>`
                   : ''
               }</span>`
             : ''
         }
+        <button type="button" data-dict-test="${escapeHtml(sampleToTest)}" class="self-start mt-1 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-lg transition">
+          Uji di Cek Komposisi
+        </button>
       </div>
     `;
     dictList.appendChild(card);
@@ -161,33 +294,140 @@ function renderDictionary() {
   }
 }
 
-function setupDictionaryLiveCount() {
+// Perluas filter kamus agar seluruh kategori tersebar merata (tidak menumpuk di "Tambahan")
+function setupDictionaryFiltersAndActions() {
   const kamusSection = document.getElementById('kamus');
   const dictList = document.getElementById('dictionary-list');
   const dictCount = document.getElementById('dictionary-count');
-  if (!kamusSection || !dictList || !dictCount || typeof ingredientsDB === 'undefined') return;
+  if (!kamusSection || !dictList) return;
 
-  const updateCount = () => {
-    const cards = Array.from(dictList.children);
-    if (cards.length === 0) return;
-    const visible = cards.filter((card) => card.style.display !== 'none').length;
-    if (visible === cards.length) {
-      dictCount.textContent = `Tersedia ${cards.length} istilah bahan, alergen, & zat tambahan dalam kamus.`;
-    } else {
-      dictCount.textContent = `Menampilkan ${visible} dari ${cards.length} istilah bahan, alergen, & zat tambahan.`;
-    }
-  };
-
-  kamusSection.addEventListener('input', (event) => {
-    if (event.target.matches('.dict-tools input')) {
-      requestAnimationFrame(updateCount);
-    }
+  dictList.addEventListener('click', (event) => {
+    const testBtn = event.target.closest('button[data-dict-test]');
+    if (!testBtn) return;
+    navigateToChecker(testBtn.dataset.dictTest, null);
   });
 
-  kamusSection.addEventListener('click', (event) => {
-    if (event.target.closest('.dict-tools button')) {
-      requestAnimationFrame(updateCount);
+  const enhanceDictionary = () => {
+    const cards = Array.from(dictList.children).filter((el) => el.dataset.group);
+    if (cards.length === 0) return;
+
+    const existingTools = kamusSection.querySelector('.dict-tools');
+    if (existingTools?.dataset.enhanced === 'true') return;
+
+    // Sesuaikan ikon & warna tiap kartu sesuai kelompok kategori
+    cards.forEach((card) => {
+      const group = DICT_GROUPS.find((g) => g.id === card.dataset.group) || DICT_GROUPS[DICT_GROUPS.length - 1];
+      card.style.setProperty('--tone', group.tone);
+      card.style.setProperty('--tint', group.tint);
+      const iconEl = card.querySelector('.dict-icon');
+      if (iconEl) {
+        iconEl.innerHTML = `<svg viewBox="0 0 24 24"><path d="${group.icon}"/></svg>`;
+      }
+    });
+
+    let emptyEl = kamusSection.querySelector('.dict-empty');
+    if (!emptyEl) {
+      emptyEl = document.createElement('p');
+      emptyEl.className = 'dict-empty';
+      emptyEl.textContent = 'Istilah belum ada di kamus.';
+      emptyEl.hidden = true;
+      dictList.after(emptyEl);
     }
+
+    const oldSearch = existingTools?.querySelector('input');
+    const initialQuery = oldSearch ? oldSearch.value : '';
+
+    const tools = document.createElement('div');
+    tools.className = 'dict-tools';
+    tools.dataset.enhanced = 'true';
+
+    const search = document.createElement('input');
+    search.type = 'search';
+    search.value = initialQuery;
+    search.placeholder = 'Cari istilah atau kode E, misalnya whey, E102, HFCS...';
+    search.setAttribute('aria-label', 'Cari istilah kamus');
+    tools.append(search);
+
+    let activeGroup = 'semua';
+
+    const applyFilter = () => {
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+
+      cards.forEach((card) => {
+        const matchesGroup = activeGroup === 'semua' || card.dataset.group === activeGroup;
+        const searchable = card.dataset.searchText || card.textContent.toLowerCase();
+        const matchesQuery = !q || searchable.includes(q);
+        const visible = matchesGroup && matchesQuery;
+        card.style.display = visible ? '' : 'none';
+        if (visible) shown++;
+      });
+
+      emptyEl.hidden = shown > 0;
+      if (dictCount) {
+        dictCount.textContent =
+          shown === cards.length
+            ? `Tersedia ${cards.length} istilah bahan, alergen, & zat tambahan dalam kamus.`
+            : `Menampilkan ${shown} dari ${cards.length} istilah bahan, alergen, & zat tambahan.`;
+      }
+    };
+
+    const groupCounts = new Map();
+    cards.forEach((card) => {
+      const id = card.dataset.group || 'aditif-nutrisi';
+      groupCounts.set(id, (groupCounts.get(id) || 0) + 1);
+    });
+
+    const filterOptions = [
+      { id: 'semua', label: 'Semua', count: cards.length },
+      ...DICT_GROUPS.filter((g) => (groupCounts.get(g.id) || 0) > 0).map((g) => ({
+        id: g.id,
+        label: g.label,
+        count: groupCounts.get(g.id)
+      }))
+    ];
+
+    filterOptions.forEach((opt) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = `${opt.label} (${opt.count})`;
+      btn.setAttribute('aria-pressed', String(opt.id === activeGroup));
+      btn.addEventListener('click', () => {
+        activeGroup = opt.id;
+        tools.querySelectorAll('button').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        applyFilter();
+      });
+      tools.append(btn);
+    });
+
+    search.addEventListener('input', applyFilter);
+
+    if (existingTools) {
+      existingTools.replaceWith(tools);
+    } else {
+      dictList.before(tools);
+    }
+
+    applyFilter();
+  };
+
+  // Tangkap langsung saat ui.js menyisipkan .dict-tools pada window.load agar tidak berkedip
+  const observer = new MutationObserver(() => {
+    const tools = kamusSection.querySelector('.dict-tools');
+    if (tools && tools.dataset.enhanced !== 'true') {
+      observer.disconnect();
+      enhanceDictionary();
+    }
+  });
+  observer.observe(kamusSection, { childList: true });
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      observer.disconnect();
+      enhanceDictionary();
+    }, 0);
   });
 }
 
@@ -217,9 +457,26 @@ window.saveHistory = function (status, items) {
   const rawInput = document.getElementById('ingredients-input')?.value?.trim() || '';
   const allergies = Array.from(document.querySelectorAll('.allergy-checkbox:checked'))
     .map((el) => el.value);
-  const emptyFallback = /belum|nilai gizi/i.test(status || '')
+  const normalizedStatus = status || 'Hasil Pengecekan';
+  const emptyFallback = /belum|nilai gizi/i.test(normalizedStatus)
     ? 'Tidak ada bahan yang cocok di database'
     : 'Tidak ada bahan berisiko';
+
+  const currentAllergiesKey = [...allergies].sort().join(',');
+  const duplicateIndex = history.findIndex((entry) => {
+    const entryAllergiesKey = Array.isArray(entry.allergies)
+      ? [...entry.allergies].sort().join(',')
+      : '';
+    return (
+      (entry.rawInput || '') === rawInput &&
+      (entry.status || '') === normalizedStatus &&
+      entryAllergiesKey === currentAllergiesKey
+    );
+  });
+
+  if (duplicateIndex !== -1) {
+    history.splice(duplicateIndex, 1);
+  }
 
   history.unshift({
     id: Date.now(),
@@ -227,7 +484,7 @@ window.saveHistory = function (status, items) {
       dateStyle: 'medium',
       timeStyle: 'short'
     }),
-    status: status || 'Hasil Pengecekan',
+    status: normalizedStatus,
     items: itemText || emptyFallback,
     rawInput,
     allergies
@@ -301,22 +558,10 @@ function setupHistoryActions() {
 
     if (button.dataset.action === 'reload' && history[index].rawInput) {
       const entry = history[index];
-      const input = document.getElementById('ingredients-input');
-      if (input) {
-        input.value = entry.rawInput;
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-      }
-
-      if (Array.isArray(entry.allergies)) {
-        document.querySelectorAll('.allergy-checkbox').forEach((checkbox) => {
-          checkbox.checked = entry.allergies.includes(checkbox.value);
-        });
-      }
-
-      window.location.hash = '#cek';
-      requestAnimationFrame(() => {
-        setTimeout(() => input?.focus(), 30);
-      });
+      navigateToChecker(
+        entry.rawInput,
+        Array.isArray(entry.allergies) ? entry.allergies : null
+      );
     }
   });
 
@@ -330,12 +575,18 @@ function setupHistoryActions() {
     }
     renderHistory();
   });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === HISTORY_KEY) {
+      renderHistory();
+    }
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   setupMobileMenu();
   renderDictionary();
-  setupDictionaryLiveCount();
+  setupDictionaryFiltersAndActions();
   renderHistory();
   setupHistoryActions();
 });
