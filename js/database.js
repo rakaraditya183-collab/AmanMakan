@@ -26,6 +26,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Protein atau gula yang berasal dari susu sapi. Perlu dihindari oleh penderita alergi susu sapi atau intoleransi laktosa.'
   },
   {
@@ -54,6 +57,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Produk turunan susu sapi yang sering digunakan pada snack gurih, roti, dan minuman instan.'
   },
   {
@@ -78,6 +84,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Ekstrak kedelai atau kacang pohon/tanah. Perlu dihindari oleh penderita alergi kacang atau kedelai.'
   },
   {
@@ -99,6 +108,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Bahan berbasis kedelai yang umum dipakai sebagai sumber protein atau pengisi pada camilan dan makanan olahan.'
   },
   {
@@ -132,6 +144,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Protein alami dari gandum dan serealia sejenis. Aman bagi kebanyakan orang, namun memicu reaksi pada penderita alergi gluten atau celiac.'
   },
   {
@@ -162,6 +177,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Pewarna makanan sintetis. Konsumsi berlebihan sebaiknya dibatasi, terutama untuk anak-anak yang sensitif.'
   },
   {
@@ -188,6 +206,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Pewarna buatan untuk memberikan warna cerah pada permen, jeli, dan minuman. Sebaiknya dibatasi untuk anak-anak.'
   },
   {
@@ -211,6 +232,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Pengawet untuk mencegah pertumbuhan jamur dan bakteri. Aman dalam batas izin edar, namun sebaiknya dibatasi untuk anak-anak.'
   },
   {
@@ -243,6 +267,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Pengawet pada daging olahan, makanan ringan, atau minyak goreng kemasan. Tidak disarankan dikonsumsi terlalu sering.'
   },
   {
@@ -271,6 +298,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Pemanis sintetis rendah atau nol kalori. Tidak disarankan dikonsumsi rutin oleh anak-anak dan ibu hamil.'
   },
   {
@@ -295,6 +325,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Bentuk lain dari gula tambahan pada label kemasan. Perhatikan total asupan gula harian.'
   },
   {
@@ -321,6 +354,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Sumber pemanis berkalori tinggi. Batasi konsumsi harian terutama pada minuman manis dan camilan anak.'
   },
   {
@@ -343,6 +379,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Bahan berasal dari telur unggas yang sering ada pada kue, roti, mayones, dan mi. Berisiko bagi penderita alergi telur.'
   },
   {
@@ -366,6 +405,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Bahan dari ikan laut atau tawar, termasuk minyak dan saus ikan. Perlu dihindari penderita alergi ikan/seafood.'
   },
   {
@@ -393,6 +435,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Bahan makanan laut (krustasea/moluska) yang sering menjadi bumbu kerupuk atau mi. Pemicu umum alergi seafood.'
   },
   {
@@ -410,6 +455,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Biji atau minyak wijen yang sering digunakan pada roti, biskuit, dan bumbu masakan. Perlu dihindari penderita alergi wijen.'
   },
   {
@@ -424,6 +472,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Penambah rasa asin dan pengawet alami. Konsumsi natrium berlebih perlu dibatasi untuk menjaga tekanan darah.'
   },
   {
@@ -442,6 +493,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Zat stimulan yang dapat mengganggu tidur dan detak jantung anak jika dikonsumsi berlebihan.'
   },
   {
@@ -459,6 +513,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Lemak olahan yang berpotensi mengandung lemak trans. Sebaiknya dibatasi untuk menjaga kesehatan jantung.'
   },
   {
@@ -482,6 +539,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Penyedap rasa gurih. Aman dikonsumsi dalam batas wajar, namun sebaiknya dibatasi untuk balita.'
   },
   {
@@ -507,6 +567,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Bahan pengental alami dari tumbuhan atau rumput laut. Umumnya aman dikonsumsi.'
   },
   {
@@ -529,6 +592,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Tambahan gizi untuk memperkaya nutrisi produk makanan atau minuman.'
   },
   {
@@ -553,6 +619,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Bahan turunan hewani atau serangga (karmin). Perlu diperhatikan bagi vegetarian atau yang menjaga kehalalan produk.'
   },
   {
@@ -575,6 +644,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Kandungan alkohol atau perisa beralkohol pada makanan/minuman. Tidak disarankan untuk anak-anak dan perlu diperhatikan kehalalannya.'
   },
   {
@@ -597,6 +669,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Pemanis rendah kalori. Umumnya aman, namun konsumsi poliol (sorbitol/xilitol) berlebih dapat memicu kembung.'
   },
   {
@@ -619,6 +694,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Penjaga rasa segar dan keasaman produk. Aman dalam batas wajar, namun asam fosfat pada soda sebaiknya tidak dikonsumsi berlebihan.'
   },
   {
@@ -642,6 +720,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Membantu adonan mengembang dan mencampurkan bahan air-minyak agar tekstur produk tetap stabil.'
   },
   {
@@ -667,6 +748,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Pewarna yang diekstrak dari tumbuhan alami sehingga relatif aman untuk dikonsumsi.'
   },
   {
@@ -684,6 +768,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Pengawet agar roti, kue, atau saus tidak cepat berjamur. Aman secukupnya, tapi sebaiknya tidak dimakan terlalu sering.'
   },
   {
@@ -700,6 +787,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Pengawet yang sering ada di buah kering, sirup, dan kerupuk. Bisa bikin sesak napas atau asma kambuh bagi yang sensitif.'
   },
   {
@@ -714,6 +804,9 @@ const ingredientsDB = [
     alt: 'Alternatif: sebaiknya hindari dan pilih produk segar tanpa bahan tambahan berisiko.',
 
     level: 'bahaya',
+
+
+    riskScore: 8,
     desc: 'Pengawet minyak agar makanan tidak bau tengik. Sebaiknya dihindari jika dikonsumsi terus-menerus dalam jangka panjang.'
   },
   {
@@ -739,6 +832,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Bahan pengental dari tumbuhan atau pati agar makanan/minuman tetap kental dan tidak terpisah. Aman dikonsumsi.'
   },
   {
@@ -760,6 +856,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Vitamin C atau E alami yang dipakai untuk menjaga makanan tetap segar dan tidak cepat rusak. Aman dikonsumsi.'
   },
   {
@@ -776,6 +875,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Penyedap rasa gurih (mirip MSG) yang sering dipakai di mi instan, camilan, dan kaldu bubuk.'
   },
   {
@@ -797,6 +899,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Bahan agar bumbu bubuk, garam, atau krimer tetap kering dan tidak menggumpal. Aman dalam jumlah wajar.'
   },
   {
@@ -821,6 +926,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Pewarna pangan dengan kode E-number yang umum dipakai pada minuman berwarna, permen, es krim, dan kecap/soda (E150).'
   },
   {
@@ -846,6 +954,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Variasi penulisan kode E-number (dengan atau tanpa spasi) untuk pengemulsi, penstabil fosfat (E450–E452), penguat rasa (E635), pengawet, dan pemanis.'
   },
   {
@@ -862,6 +973,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Rempah yang termasuk alergen utama di beberapa negara. Sering ditemukan pada saus salad, mayones, acar, dan bumbu daging olahan.'
   },
   {
@@ -879,6 +993,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Dapat memicu reaksi alergi pada individu sensitif. Sering digunakan sebagai penyedap alami pada sup instan, kaldu, dan saus.'
   },
   {
@@ -894,6 +1011,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Kacang-kacangan yang sering dipakai sebagai pengganti tepung terigu pada roti dan kue bebas gluten. Dapat memicu reaksi silang pada penderita alergi kacang tanah.'
   },
   {
@@ -915,6 +1035,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Umumnya aman bagi kebanyakan orang dan bebas gluten, namun perlu diperhatikan bagi individu yang memiliki alergi atau sensitivitas khusus terhadap jagung.'
   },
   {
@@ -934,6 +1057,9 @@ const ingredientsDB = [
     alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
 
     level: 'waspada',
+
+
+    riskScore: 5,
     desc: 'Pemberi aroma dan rasa buatan (seperti rasa stroberi, vanila, atau cokelat) agar makanan lebih wangi dan enak. Aman secukupnya, tapi bukan dari buah asli.'
   },
   {
@@ -955,6 +1081,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Pengganti susu sapi yang berasal dari tumbuhan (kelapa, kelapa sawit, almond, atau oat). Aman untuk yang alergi susu sapi, tapi krimer nabati tetap tinggi lemak.'
   },
   {
@@ -973,6 +1102,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Tambahan serat yang baik untuk membantu melancarkan pencernaan. Aman dikonsumsi, namun jika terlalu banyak bisa bikin perut agak kembung.'
   },
   {
@@ -994,6 +1126,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Bahan alami dari biji cokelat, kopi, atau daun teh. Umumnya aman, namun mengandung sedikit kafein alami.'
   },
   {
@@ -1016,6 +1151,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Bumbu dapur alami untuk menambah cita rasa masakan. Aman dikonsumsi sehari-hari.'
   },
   {
@@ -1039,6 +1177,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Bahan untuk menjaga roti, kue, atau permen kenyal tetap lembut dan tidak cepat kering. Aman dalam jumlah wajar.'
   },
   {
@@ -1060,6 +1201,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Bahan pengembang agar adonan biskuit, wafer, dan kue mengembang serta renyah. Aman dikonsumsi.'
   },
   {
@@ -1081,6 +1225,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Lapisan tipis agar permen, cokelat butir, atau jelly tampak mengkilap dan tidak saling menempel. Aman dalam jumlah kecil.'
   },
   {
@@ -1104,6 +1251,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Pemberi rasa asam segar pada permen, jelly, dan minuman serbuk anak, sekaligus menjaga produk tetap awet.'
   },
   {
@@ -1124,6 +1274,9 @@ const ingredientsDB = [
     badges: ['ramah_anak'],
 
     level: 'aman',
+
+
+    riskScore: 1,
     desc: 'Bahan untuk menyatukan air dan minyak/lemak agar cokelat, es krim, atau roti tetap lembut dan tidak terpisah.'
   }
 ];
@@ -1145,5 +1298,9 @@ const sampleProducts = {
   cokelat: 'Gula, lemak kakao, susu full cream bubuk, pasta kakao, lesitin kedelai, kacang hazelnut, vanilin, lemak mentega.',
   produkDiet: 'Air, polidekstrosa, pemanis sorbitol (E420), sukralosa (E955), asesulfam (E950), asam sitrat (E330), pewarna alami beta karoten (E160a), kalium sorbat (E202).',
   keripik: 'Kentang, minyak nabati, bumbu rasa keju (mengandung susu, keju bubuk, mononatrium glutamat E621, dinatrium guanilat E627), garam, silikon dioksida (E551), kuning FCF (E110).',
-  yogurtMinum: 'Air, susu sapi segar, gula, susu skim bubuk, kultur bakteri asam laktat, pektin (E440), perisa stroberi, pewarna ekstrak bit (E162), kalium sorbat (E202).'
+  yogurtMinum: 'Air, susu sapi segar, gula, susu skim bubuk, kultur bakteri asam laktat, pektin (E440), perisa stroberi, pewarna ekstrak bit (E162), kalium sorbat (E202).',
+  snackAnakBiasa: 'Tepung terigu, minyak nabati, gula, sirup glukosa, keju bubuk, mononatrium glutamat (E621), tartrazin (E102), kuning FCF (E110), TBHQ (E319), perisa sintetik.',
+  snackAnakSehat: 'Tepung gandum utuh, minyak kelapa, kurkumin (E100), ekstrak bit (E162), garam, bawang putih bubuk, vitamin E (tokoferol E306).',
+  minumanManis: 'Air, gula, sirup jagung tinggi fruktosa (HFCS), asam sitrat (E330), natrium benzoat (E211), aspartam (E951), biru berlian (E133), perisa sintetik.',
+  minumanSehat: 'Air, ekstrak teh hijau, madu, vitamin C (asam askorbat E300), pewarna alami klorofil (E140).'
 };
