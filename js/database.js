@@ -143,6 +143,7 @@ const ingredientsDB = [
     name: 'Tartrazin / Pewarna Sintetis',
     category: 'Pewarna Buatan',
     allergyTag: 'anak',
+    specialLabel: 'Batasi untuk Anak',
     level: 'waspada',
     desc: 'Pewarna makanan sintetis. Konsumsi berlebihan sebaiknya dibatasi, terutama untuk anak-anak yang sensitif.'
   },
@@ -490,6 +491,7 @@ const ingredientsDB = [
     name: 'Gelatin / Karmin / Lemak Hewani',
     category: 'Bahan Hewani',
     allergyTag: 'none',
+    specialLabel: 'Perlu Cek Halal',
     level: 'waspada',
     desc: 'Bahan turunan hewani atau serangga (karmin). Perlu diperhatikan bagi vegetarian atau yang menjaga kehalalan produk.'
   },
@@ -506,6 +508,7 @@ const ingredientsDB = [
     name: 'Etanol / Alkohol / Mirin',
     category: 'Alkohol',
     allergyTag: 'none',
+    specialLabel: 'Perlu Cek Halal & Tidak Ramah Anak',
     level: 'waspada',
     desc: 'Kandungan alkohol atau perisa beralkohol pada makanan/minuman. Tidak disarankan untuk anak-anak dan perlu diperhatikan kehalalannya.'
   },
