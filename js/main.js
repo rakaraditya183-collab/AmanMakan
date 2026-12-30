@@ -443,7 +443,7 @@ function getHistory() {
 
 function setHistory(history) {
   try {
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, MAX_HISTORY)));
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
   } catch {
     // Abaikan jika penyimpanan browser penuh atau dibatasi
   }
@@ -503,7 +503,7 @@ function renderHistory() {
   const history = getHistory();
 
   if (historyCount) {
-    historyCount.textContent = history.length > 0 ? `(${history.length}/${MAX_HISTORY} tersimpan)` : '';
+    historyCount.textContent = history.length > 0 ? `(${history.length} tersimpan)` : '';
   }
 
   if (clearBtn) {
