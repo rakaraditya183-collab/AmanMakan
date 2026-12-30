@@ -77,3 +77,113 @@ window.addEventListener('load', () => {
   }, { threshold: 0.2 });
   document.querySelectorAll('#dictionary-list > div, .guide').forEach(el => seen.observe(el));
 });
+
+// Pemilih tema dan teks besar, pilihan disimpan di browser
+(() => {
+  const root = document.documentElement;
+  const load = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+
+  const bar = document.createElement('div');
+  bar.className = 'theme-bar';
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', 'Pengaturan tampilan');
+
+  const themes = [['ceria', '🌞 Ceria'], ['kebun', '🌿 Kebun'], ['senja', '🌸 Senja']];
+  const buttons = themes.map(([id, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.addEventListener('click', () => setTheme(id));
+    bar.append(b);
+    return [id, b];
+  });
+  function setTheme(id) {
+    root.dataset.theme = id;
+    save('am-theme', id);
+    buttons.forEach(([k, b]) => b.setAttribute('aria-pressed', k === id));
+  }
+
+  const big = document.createElement('button');
+  big.type = 'button';
+  big.textContent = '🔠 Teks Besar';
+  const setBig = on => {
+    root.classList.toggle('big-text', on);
+    big.setAttribute('aria-pressed', on);
+    save('am-big', on ? '1' : '0');
+  };
+  big.addEventListener('click', () => setBig(!root.classList.contains('big-text')));
+  bar.append(big);
+
+  document.querySelector('header').after(bar);
+  const stored = load('am-theme');
+  setTheme(themes.some(t => t[0] === stored) ? stored : 'ceria');
+  setBig(load('am-big') === '1');
+})();
+
+// Mode dashboard: menu samping/bawah, satu tampilan per menu, ringkasan riwayat
+(() => {
+  const views = [['hero', '🏠', 'Dashboard'], ['cek', '🔍', 'Cek'], ['kamus', '📖', 'Kamus'], ['riwayat', '🕘', 'Riwayat']];
+  if (!views.every(([id]) => document.getElementById(id))) return;
+  document.body.classList.add('dash');
+
+  const nav = document.createElement('nav');
+  nav.className = 'dash-nav';
+  nav.setAttribute('aria-label', 'Menu dashboard');
+  views.forEach(([id, icon, label]) => {
+    const a = document.createElement('a');
+    a.href = '#' + id;
+    const i = document.createElement('span');
+    i.textContent = icon;
+    a.append(i, label);
+    nav.append(a);
+  });
+  document.body.append(nav);
+
+  const show = () => {
+    const hash = location.hash.slice(1);
+    const current = views.some(v => v[0] === hash) ? hash : 'hero';
+    views.forEach(([id]) => document.getElementById(id).classList.toggle('view-active', id === current));
+    nav.querySelectorAll('a').forEach(a => {
+      if (a.hash === '#' + current) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+  };
+  addEventListener('hashchange', show);
+  show();
+
+  // Kartu ringkasan, dihitung dari daftar riwayat yang tampil
+  const history = document.getElementById('history-list');
+  const stats = document.createElement('div');
+  stats.className = 'stats';
+  const cards = [['total', 'Pengecekan tersimpan'], ['ok', 'Relatif aman'], ['warn', 'Perlu dibatasi'], ['bad', 'Bahaya alergi']].map(([key, label]) => {
+    const card = document.createElement('a');
+    card.href = '#riwayat';
+    card.className = 'stat stat-' + key;
+    const num = document.createElement('b');
+    const text = document.createElement('span');
+    text.textContent = label;
+    card.append(num, text);
+    stats.append(card);
+    return [key, num];
+  });
+  document.getElementById('hero').prepend(stats);
+
+  const count = () => {
+    const n = { total: 0, ok: 0, warn: 0, bad: 0 };
+    [...history.children].forEach(item => {
+      const t = item.textContent;
+      if (!/Bahan:/i.test(t)) return;
+      const title = t.split(/Bahan:/i)[0];
+      n.total++;
+      if (/bahaya|alergi|hindari|tidak aman/i.test(title)) n.bad++;
+      else if (/batasi|waspada/i.test(title)) n.warn++;
+      else if (/aman/i.test(title) && !/belum/i.test(title)) n.ok++;
+    });
+    cards.forEach(([key, num]) => { num.textContent = n[key]; });
+  };
+  new MutationObserver(count).observe(history, { childList: true, subtree: true });
+  addEventListener('load', count);
+  count();
+})();
