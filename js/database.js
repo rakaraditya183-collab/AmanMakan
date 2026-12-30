@@ -831,6 +831,57 @@ const ingredientsDB = [
     allergyTag: 'anak',
     level: 'waspada',
     desc: 'Zat stimulan yang meningkatkan kewaspadaan dan energi. Tidak disarankan untuk anak-anak, ibu hamil, serta penderita hipertensi atau gangguan jantung.'
+  },
+  {
+    keywords: [
+      'sirup jagung tinggi fruktosa',
+      'high fructose corn syrup',
+      'hfcs',
+      'gula invert',
+      'invert sugar',
+      'dekstrosa',
+      'dextrose',
+      'maltosa',
+      'maltose',
+      'fruktosa',
+      'fructose',
+      'sukrosa',
+      'sucrose',
+      'sirup glukosa',
+      'glucose syrup',
+      'sirup agave',
+      'agave',
+      'molases',
+      'molasses',
+      'karamel',
+      'konsentrat sari buah'
+    ],
+    name: 'Gula Tersembunyi (HFCS / Dekstrosa / Sirup Glukosa)',
+    category: 'Gula Tersembunyi',
+    allergyTag: 'gula',
+    level: 'waspada',
+    desc: 'Berbagai bentuk gula tambahan dengan nama lain. Konsumsi berlebih meningkatkan risiko obesitas, diabetes, dan lonjakan gula darah.'
+  },
+  {
+    keywords: [
+      'lemak trans',
+      'trans fat',
+      'minyak terhidrogenasi',
+      'partially hydrogenated',
+      'hydrogenated oil',
+      'hydrogenated vegetable oil',
+      'shortening',
+      'mentega putih',
+      'margarin',
+      'margarine',
+      'minyak inti sawit',
+      'palm kernel oil'
+    ],
+    name: 'Lemak Trans & Minyak Terhidrogenasi (Shortening / Margarin)',
+    category: 'Lemak Olahan',
+    allergyTag: 'none',
+    level: 'waspada',
+    desc: 'Lemak olahan yang sering digunakan agar makanan lebih renyah dan tahan lama. Konsumsi lemak trans berlebih berdampak buruk bagi kesehatan jantung dan kolesterol.'
   }
 ];
 
