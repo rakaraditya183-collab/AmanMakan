@@ -1004,6 +1004,178 @@ const ingredientsDB = [
     allergyTag: 'jagung',
     level: 'aman',
     desc: 'Umumnya aman bagi kebanyakan orang dan bebas gluten, namun perlu diperhatikan bagi individu yang memiliki alergi atau sensitivitas khusus terhadap jagung.'
+  },
+  {
+    keywords: [
+      'perisa sintetik',
+      'perisa artifisial',
+      'artificial flavor',
+      'perisa identik alami',
+      'vanilin',
+      'vanillin',
+      'etil vanilin'
+    ],
+    name: 'Perisa Buatan / Sintetik (Vanilin)',
+    category: 'Perisa Buatan',
+    allergyTag: 'none',
+    level: 'waspada',
+    desc: 'Pemberi aroma dan rasa buatan (seperti rasa stroberi, vanila, atau cokelat) agar makanan lebih wangi dan enak. Aman secukupnya, tapi bukan dari buah asli.'
+  },
+  {
+    keywords: [
+      'santan',
+      'coconut milk',
+      'krimer nabati',
+      'non-dairy creamer',
+      'susu almond',
+      'almond milk',
+      'susu oat',
+      'oat milk'
+    ],
+    name: 'Santan & Krimer Nabati',
+    category: 'Bahan Nabati',
+    allergyTag: 'none',
+    level: 'aman',
+    desc: 'Pengganti susu sapi yang berasal dari tumbuhan (kelapa, kelapa sawit, almond, atau oat). Aman untuk yang alergi susu sapi, tapi krimer nabati tetap tinggi lemak.'
+  },
+  {
+    keywords: [
+      'inulin',
+      'polidekstrosa',
+      'polydextrose',
+      'serat pangan',
+      'dietary fiber',
+      'fruktooligosakarida',
+      'fos'
+    ],
+    name: 'Serat Pangan & Prebiotik (Inulin / Polidekstrosa)',
+    category: 'Bahan Tambahan Aman',
+    allergyTag: 'none',
+    level: 'aman',
+    desc: 'Tambahan serat yang baik untuk membantu melancarkan pencernaan. Aman dikonsumsi, namun jika terlalu banyak bisa bikin perut agak kembung.'
+  },
+  {
+    keywords: [
+      'bubuk kakao',
+      'cocoa powder',
+      'pasta kakao',
+      'lemak kakao',
+      'cocoa butter',
+      'kopi instan',
+      'ekstrak teh',
+      'matcha'
+    ],
+    name: 'Kakao / Kopi / Ekstrak Teh',
+    category: 'Bahan Alami',
+    allergyTag: 'none',
+    level: 'aman',
+    desc: 'Bahan alami dari biji cokelat, kopi, atau daun teh. Umumnya aman, namun mengandung sedikit kafein alami.'
+  },
+  {
+    keywords: [
+      'bawang putih bubuk',
+      'garlic powder',
+      'bawang merah',
+      'lada',
+      'merica',
+      'ketumbar',
+      'kunyit',
+      'jahe',
+      'kayu manis'
+    ],
+    name: 'Rempah & Bumbu Alami',
+    category: 'Bumbu Alami',
+    allergyTag: 'none',
+    level: 'aman',
+    desc: 'Bumbu dapur alami untuk menambah cita rasa masakan. Aman dikonsumsi sehari-hari.'
+  },
+  {
+    keywords: [
+      'humectant',
+      'humektan',
+      'gliserol',
+      'glycerol',
+      'gliserin',
+      'glycerin',
+      'e422',
+      'propilen glikol',
+      'propylene glycol',
+      'e1520'
+    ],
+    name: 'Humectant / Glycerol (Penjaga Kelembapan)',
+    category: 'Bahan Tambahan Pangan',
+    allergyTag: 'none',
+    level: 'aman',
+    desc: 'Bahan untuk menjaga roti, kue, atau permen kenyal tetap lembut dan tidak cepat kering. Aman dalam jumlah wajar.'
+  },
+  {
+    keywords: [
+      'raising agent',
+      'leavening agent',
+      'baking powder',
+      'dinatrium difosfat',
+      'disodium diphosphate',
+      'amonium bikarbonat',
+      'ammonium bicarbonate',
+      'e503'
+    ],
+    name: 'Raising Agent / Baking Powder (Pengembang)',
+    category: 'Bahan Tambahan Aman',
+    allergyTag: 'none',
+    level: 'aman',
+    desc: 'Bahan pengembang agar adonan biskuit, wafer, dan kue mengembang serta renyah. Aman dikonsumsi.'
+  },
+  {
+    keywords: [
+      'glazing agent',
+      'beeswax',
+      'lilin lebah',
+      'e901',
+      'carnauba wax',
+      'e903',
+      'shellac',
+      'e904'
+    ],
+    name: 'Glazing Agent / Beeswax / Shellac (Pelapis Mengkilap)',
+    category: 'Bahan Tambahan Pangan',
+    allergyTag: 'none',
+    level: 'aman',
+    desc: 'Lapisan tipis agar permen, cokelat butir, atau jelly tampak mengkilap dan tidak saling menempel. Aman dalam jumlah kecil.'
+  },
+  {
+    keywords: [
+      'acidity regulator',
+      'asam malat',
+      'malic acid',
+      'e296',
+      'asam fumarat',
+      'fumaric acid',
+      'e297',
+      'asam tartarat',
+      'tartaric acid',
+      'e334'
+    ],
+    name: 'Acidity Regulator / Malic Acid (Pengatur Rasa Asam)',
+    category: 'Bahan Tambahan Aman',
+    allergyTag: 'none',
+    level: 'aman',
+    desc: 'Pemberi rasa asam segar pada permen, jelly, dan minuman serbuk anak, sekaligus menjaga produk tetap awet.'
+  },
+  {
+    keywords: [
+      'emulsifier',
+      'stabilizer',
+      'pgpr',
+      'poligliserol polirisinoleat',
+      'e476',
+      'sodium stearoyl lactylate',
+      'e481'
+    ],
+    name: 'Emulsifier / Stabilizer / PGPR (Penyatuan Adonan)',
+    category: 'Bahan Tambahan Aman',
+    allergyTag: 'none',
+    level: 'aman',
+    desc: 'Bahan untuk menyatukan air dan minyak/lemak agar cokelat, es krim, atau roti tetap lembut dan tidak terpisah.'
   }
 ];
 
