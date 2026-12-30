@@ -265,6 +265,15 @@ if (analyzeBtn) {
     foundItems.forEach(({ item, matchedKeywords, badge, cardStyle }) => {
       const card = document.createElement('div');
       card.className = `result-card p-5 rounded-2xl border ${cardStyle} space-y-2`;
+      const extraNotes = [
+        item.bpomNote
+          ? `<p class="result-note result-bpom"><strong>Batas Aman Harian:</strong> ${item.bpomNote}</p>`
+          : '',
+        item.alt
+          ? `<p class="result-note result-alt"><strong>Saran:</strong> ${item.alt}</p>`
+          : ''
+      ].filter(Boolean).join('');
+
       card.innerHTML = `
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold uppercase text-slate-500">${item.category}</span>
@@ -272,6 +281,7 @@ if (analyzeBtn) {
         </div>
         <h4 class="font-bold text-slate-900 text-lg">${item.name}</h4>
         <p class="text-sm text-slate-700">${item.desc}</p>
+        ${extraNotes ? `<div class="result-notes">${extraNotes}</div>` : ''}
         <p class="text-xs text-slate-500 pt-1">Terdeteksi pada label: <span class="font-semibold text-slate-700">${matchedKeywords.join(', ')}</span></p>
       `;
       resultCards.appendChild(card);

@@ -1102,6 +1102,31 @@ button[onclick^="loadSample"]:active,
   line-height: 1.55;
 }
 
+.result-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed rgba(20, 51, 42, 0.14);
+}
+
+.result-card .result-note {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--am-ink);
+}
+
+.result-card .result-bpom {
+  border-left: 3px solid var(--am-warn);
+}
+
+.result-card .result-alt {
+  border-left: 3px solid var(--am-ok);
+}
+
 /* ---------- Halaman Kamus (#kamus) ---------- */
 body.dash #kamus {
   padding-top: 2rem;
