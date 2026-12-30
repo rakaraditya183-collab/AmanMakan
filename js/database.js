@@ -144,6 +144,7 @@ const ingredientsDB = [
     category: 'Pewarna Buatan',
     allergyTag: 'anak',
     specialLabel: 'Batasi untuk Anak',
+    alt: 'Alternatif: pilih produk tanpa pewarna sintetis atau yang memakai pewarna alami (kurkumin, klorofil, ekstrak bit).',
     level: 'waspada',
     desc: 'Pewarna makanan sintetis. Konsumsi berlebihan sebaiknya dibatasi, terutama untuk anak-anak yang sensitif.'
   },
@@ -492,6 +493,7 @@ const ingredientsDB = [
     category: 'Bahan Hewani',
     allergyTag: 'none',
     specialLabel: 'Perlu Cek Halal',
+    alt: 'Alternatif: pilih produk dengan sertifikat halal resmi atau yang memakai pengental nabati (agar-agar, pektin).',
     level: 'waspada',
     desc: 'Bahan turunan hewani atau serangga (karmin). Perlu diperhatikan bagi vegetarian atau yang menjaga kehalalan produk.'
   },
@@ -509,6 +511,7 @@ const ingredientsDB = [
     category: 'Alkohol',
     allergyTag: 'none',
     specialLabel: 'Perlu Cek Halal & Tidak Ramah Anak',
+    alt: 'Alternatif: pilih produk bebas alkohol/mirin atau yang sudah bersertifikat halal.',
     level: 'waspada',
     desc: 'Kandungan alkohol atau perisa beralkohol pada makanan/minuman. Tidak disarankan untuk anak-anak dan perlu diperhatikan kehalalannya.'
   },
@@ -627,6 +630,7 @@ const ingredientsDB = [
     name: 'Antioksidan Sintetis (BHA / BHT)',
     category: 'Pengawet & Antioksidan',
     allergyTag: 'anak',
+    alt: 'Alternatif: pilih produk dengan antioksidan alami seperti Vitamin E (tokoferol) atau Vitamin C.',
     level: 'bahaya',
     desc: 'Pengawet minyak agar makanan tidak bau tengik. Sebaiknya dihindari jika dikonsumsi terus-menerus dalam jangka panjang.'
   },
@@ -816,6 +820,7 @@ const ingredientsDB = [
     name: 'Perisa Buatan / Sintetik (Vanilin)',
     category: 'Perisa Buatan',
     allergyTag: 'none',
+    alt: 'Alternatif: pilih produk yang menggunakan ekstrak buah, vanila, atau rempah asli.',
     level: 'waspada',
     desc: 'Pemberi aroma dan rasa buatan (seperti rasa stroberi, vanila, atau cokelat) agar makanan lebih wangi dan enak. Aman secukupnya, tapi bukan dari buah asli.'
   },
