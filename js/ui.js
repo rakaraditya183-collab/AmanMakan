@@ -19,31 +19,13 @@
     document.getElementById('analyze-btn').classList.toggle('ready', items.length > 0);
   };
   input.addEventListener('input', render);
+  render();
+  addEventListener('load', render);
   // Contoh produk dan OCR mengisi teks lewat kode, jadi cek berkala
   let last = input.value;
   setInterval(() => {
     if (input.value !== last) { last = input.value; render(); }
   }, 300);
-
-  // Maskot memberi tips saat diketuk
-  const mascot = document.querySelector('.mascot');
-  if (!mascot) return;
-  const tips = [
-    'Halo! Ketuk aku untuk tips.',
-    'Bahan ditulis urut dari yang paling banyak.',
-    'Kasein dan whey berasal dari susu.',
-    'Foto label di tempat terang agar terbaca.',
-    'Tetap baca label asli, ya!'
-  ];
-  const bubble = document.createElement('button');
-  bubble.type = 'button';
-  bubble.className = 'bubble';
-  bubble.textContent = tips[0];
-  mascot.parentElement.append(bubble);
-  let i = 0;
-  const next = () => { bubble.textContent = tips[++i % tips.length]; };
-  bubble.addEventListener('click', next);
-  mascot.addEventListener('click', next);
 })();
 
 // Reaksi hasil analisis dan kartu muncul saat di-scroll
@@ -78,52 +60,9 @@ window.addEventListener('load', () => {
   document.querySelectorAll('#dictionary-list > div, .guide').forEach(el => seen.observe(el));
 });
 
-// Pemilih tema dan teks besar, pilihan disimpan di browser
-(() => {
-  const root = document.documentElement;
-  const load = k => { try { return localStorage.getItem(k); } catch { return null; } };
-  const save = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
-
-  const bar = document.createElement('div');
-  bar.className = 'theme-bar';
-  bar.setAttribute('role', 'group');
-  bar.setAttribute('aria-label', 'Pengaturan tampilan');
-
-  const themes = [['ceria', '🌞 Ceria'], ['kebun', '🌿 Kebun'], ['senja', '🌸 Senja']];
-  const buttons = themes.map(([id, label]) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = label;
-    b.addEventListener('click', () => setTheme(id));
-    bar.append(b);
-    return [id, b];
-  });
-  function setTheme(id) {
-    root.dataset.theme = id;
-    save('am-theme', id);
-    buttons.forEach(([k, b]) => b.setAttribute('aria-pressed', k === id));
-  }
-
-  const big = document.createElement('button');
-  big.type = 'button';
-  big.textContent = '🔠 Teks Besar';
-  const setBig = on => {
-    root.classList.toggle('big-text', on);
-    big.setAttribute('aria-pressed', on);
-    save('am-big', on ? '1' : '0');
-  };
-  big.addEventListener('click', () => setBig(!root.classList.contains('big-text')));
-  bar.append(big);
-
-  document.querySelector('header').after(bar);
-  const stored = load('am-theme');
-  setTheme(themes.some(t => t[0] === stored) ? stored : 'ceria');
-  setBig(load('am-big') === '1');
-})();
-
 // Mode dashboard: menu samping/bawah, satu tampilan per menu, ringkasan riwayat
 (() => {
-  const views = [['hero', '🏠', 'Dashboard'], ['cek', '🔍', 'Cek'], ['kamus', '📖', 'Kamus'], ['riwayat', '🕘', 'Riwayat']];
+  const views = [['hero', 'M3 11l9-8 9 8v10h-6v-6H9v6H3z', 'Beranda'], ['cek', 'M11 4a7 7 0 100 14 7 7 0 000-14zm5 12l5 5', 'Cek'], ['kamus', 'M4 5h6a2 2 0 012 2v13a2 2 0 00-2-2H4zm16 0h-6a2 2 0 00-2 2v13a2 2 0 012-2h6z', 'Kamus'], ['riwayat', 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 4v5l4 2', 'Riwayat']];
   if (!views.every(([id]) => document.getElementById(id))) return;
   document.body.classList.add('dash');
 
@@ -134,7 +73,7 @@ window.addEventListener('load', () => {
     const a = document.createElement('a');
     a.href = '#' + id;
     const i = document.createElement('span');
-    i.textContent = icon;
+    i.innerHTML = `<svg viewBox="0 0 24 24"><path d="${icon}"/></svg>`; // ikon tetap dari daftar di atas
     a.append(i, label);
     nav.append(a);
   });
@@ -157,7 +96,7 @@ window.addEventListener('load', () => {
   const history = document.getElementById('history-list');
   const stats = document.createElement('div');
   stats.className = 'stats';
-  const cards = [['total', 'Pengecekan tersimpan'], ['ok', 'Relatif aman'], ['warn', 'Perlu dibatasi'], ['bad', 'Bahaya alergi']].map(([key, label]) => {
+  const cards = [['total', 'Pengecekan tersimpan'], ['ok', 'Relatif aman'], ['warn', 'Perlu dibatasi'], ['bad', 'Bahaya alergi'], ['unknown', 'Belum pasti']].map(([key, label]) => {
     const card = document.createElement('a');
     card.href = '#riwayat';
     card.className = 'stat stat-' + key;
@@ -168,7 +107,10 @@ window.addEventListener('load', () => {
     stats.append(card);
     return [key, num];
   });
-  document.getElementById('hero').prepend(stats);
+  const hero = document.getElementById('hero');
+  const legend = hero.querySelector('.guide').parentElement;
+  legend.classList.add('legend');
+  hero.append(legend, stats);
 
   const count = () => {
     const n = { total: 0, ok: 0, warn: 0, bad: 0 };
@@ -181,9 +123,165 @@ window.addEventListener('load', () => {
       else if (/batasi|waspada/i.test(title)) n.warn++;
       else if (/aman/i.test(title) && !/belum/i.test(title)) n.ok++;
     });
+    n.unknown = n.total - n.ok - n.warn - n.bad;
     cards.forEach(([key, num]) => { num.textContent = n[key]; });
   };
   new MutationObserver(count).observe(history, { childList: true, subtree: true });
   addEventListener('load', count);
   count();
+})();
+
+// Halaman Cek: langkah, ikon profil, area pindai, label komposisi
+(() => {
+  const cek = document.getElementById('cek');
+  const input = document.getElementById('ingredients-input');
+  const photo = document.getElementById('photo-input');
+  const result = document.getElementById('analysis-result');
+  if (!cek || !input || !photo || !result) return;
+
+  const steps = document.createElement('ol');
+  steps.className = 'steps';
+  const items = ['Profil', 'Komposisi', 'Hasil'].map(text => {
+    const li = document.createElement('li');
+    li.textContent = text;
+    steps.append(li);
+    return li;
+  });
+  cek.querySelector('h2').parentElement.append(steps);
+
+  const icons = {
+    susu: 'M9 3h6M9 3v4l-2 3v11h10V10l-2-3V3M7 13h10',
+    kacang: 'M12 3c4 0 5 4 3 7 3 3 3 11-3 11s-6-8-3-11c-2-3-1-7 3-7z',
+    gluten: 'M12 22V8M12 8c-3-1-3-4 0-6 3 2 3 5 0 6M12 14c-4 0-6-2-6-5 4 0 6 2 6 5zm0 0c4 0 6-2 6-5-4 0-6 2-6 5z',
+    anak: 'M12 3a9 9 0 100 18 9 9 0 000-18zM9 10h.01M15 10h.01M8 14q4 4 8 0'
+  };
+  document.querySelectorAll('.allergy-checkbox').forEach(box => {
+    if (!icons[box.value]) return;
+    const icon = document.createElement('span');
+    icon.className = 'pill-icon';
+    icon.innerHTML = `<svg viewBox="0 0 24 24"><path d="${icons[box.value]}"/></svg>`;
+    box.after(icon);
+  });
+
+  photo.closest('label').parentElement.classList.add('scan-zone');
+
+  const caption = document.createElement('p');
+  caption.className = 'label-head';
+  caption.textContent = 'KOMPOSISI';
+  input.before(caption);
+
+  const update = () => {
+    const done = [
+      !!document.querySelector('.allergy-checkbox:checked'),
+      input.value.trim() !== '',
+      !result.classList.contains('hidden')
+    ];
+    items.forEach((li, i) => li.classList.toggle('done', done[i]));
+  };
+  setInterval(update, 300);
+  update();
+})();
+
+// Halaman Kamus: warna & ikon per jenis, pencarian, filter
+addEventListener('load', () => {
+  const list = document.getElementById('dictionary-list');
+  if (!list || !list.children.length) return;
+
+  const types = [
+    ['susu', /susu/i, 'Susu', 'M9 3h6M9 3v4l-2 3v11h10V10l-2-3V3M7 13h10'],
+    ['kacang', /kacang|kedelai/i, 'Kacang & Kedelai', 'M12 3c4 0 5 4 3 7 3 3 3 11-3 11s-6-8-3-11c-2-3-1-7 3-7z'],
+    ['gluten', /gluten/i, 'Gluten', 'M12 22V8M12 8c-3-1-3-4 0-6 3 2 3 5 0 6M12 14c-4 0-6-2-6-5 4 0 6 2 6 5zm0 0c4 0 6-2 6-5-4 0-6 2-6 5z'],
+    ['lain', /./, 'Tambahan', 'M12 3s6 7 6 11a6 6 0 01-12 0c0-4 6-11 6-11z']
+  ];
+  const cards = [...list.children];
+  cards.forEach(card => {
+    const badge = card.firstElementChild ? card.firstElementChild.textContent : card.textContent;
+    const type = types.find(t => t[1].test(badge));
+    card.dataset.type = type[0];
+    const icon = document.createElement('span');
+    icon.className = 'dict-icon';
+    icon.innerHTML = `<svg viewBox="0 0 24 24"><path d="${type[3]}"/></svg>`;
+    card.prepend(icon);
+  });
+
+  const tools = document.createElement('div');
+  tools.className = 'dict-tools';
+  const search = document.createElement('input');
+  search.type = 'search';
+  search.placeholder = 'Cari istilah, misalnya whey';
+  search.setAttribute('aria-label', 'Cari istilah');
+  const empty = document.createElement('p');
+  empty.className = 'dict-empty';
+  empty.textContent = 'Istilah belum ada di kamus.';
+  empty.hidden = true;
+
+  let active = 'semua';
+  const apply = () => {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(card => {
+      const ok = (active === 'semua' || card.dataset.type === active) && card.textContent.toLowerCase().includes(q);
+      card.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    empty.hidden = shown > 0;
+  };
+
+  tools.append(search);
+  [['semua', null, 'Semua'], ...types].filter(t => t[0] === 'semua' || cards.some(c => c.dataset.type === t[0])).forEach(([id, , label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.setAttribute('aria-pressed', id === active);
+    b.addEventListener('click', () => {
+      active = id;
+      tools.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      apply();
+    });
+    tools.append(b);
+  });
+  search.addEventListener('input', apply);
+  list.before(tools);
+  list.after(empty);
+});
+
+// Status di riwayat dan hiasan sidebar
+(() => {
+  const list = document.getElementById('history-list');
+  if (list) {
+    const mark = () => [...list.children].forEach(item => {
+      if (!/Bahan:/i.test(item.textContent)) return;
+      const t = item.textContent.split(/Bahan:/i)[0];
+      item.dataset.status =
+        /bahaya|alergi|hindari|tidak aman|tidak disarankan/i.test(t) ? 'bad' :
+        /batasi|waspada/i.test(t) ? 'warn' :
+        /belum/i.test(t) ? 'unknown' :
+        /aman/i.test(t) ? 'ok' : 'unknown';
+    });
+    new MutationObserver(mark).observe(list, { childList: true, subtree: true });
+    addEventListener('load', mark);
+    mark();
+  }
+
+  const nav = document.querySelector('.dash-nav');
+  if (!nav) return;
+  const tips = [
+    'Bahan ditulis urut dari yang jumlahnya paling banyak.',
+    'Kasein dan whey berasal dari susu.',
+    'Foto label di tempat terang agar mudah terbaca.',
+    'Selalu periksa lagi label asli pada kemasan.'
+  ];
+  const tip = document.createElement('button');
+  tip.type = 'button';
+  tip.className = 'nav-tip';
+  const head = document.createElement('b');
+  head.textContent = 'Tahukah kamu?';
+  const body = document.createElement('span');
+  const more = document.createElement('small');
+  more.textContent = 'Ketuk untuk tips lain';
+  let i = 0;
+  body.textContent = tips[0];
+  tip.addEventListener('click', () => { body.textContent = tips[++i % tips.length]; });
+  tip.append(head, body, more);
+  nav.append(tip);
 })();
