@@ -1,76 +1,5 @@
 /* =========================================================
    AmanMakan — Stylesheet UI/UX (Anggota 2)
-<<<<<<< HEAD
-   Arah desain: Bersih, hangat, ramah orang tua, mobile-first
-   ========================================================= */
-
-:root {
-  --am-primary: #1F7A4D;
-  --am-primary-dark: #165C3A;
-  --am-primary-soft: #E6F4EC;
-  --am-primary-border: #B7DEC8;
-
-  --am-bg: #F8FAF5;
-  --am-surface: #FFFFFF;
-  --am-surface-soft: #F1F5EE;
-  --am-text: #1E2A24;
-  --am-text-muted: #52635A;
-  --am-border: #DCE5DD;
-
-  --am-warn-bg: #FFF8E6;
-  --am-warn-border: #F2C96B;
-  --am-warn-text: #7A4F01;
-
-  --am-danger-bg: #FFF1F2;
-  --am-danger-border: #F5A3AE;
-  --am-danger-text: #8F1D2C;
-
-  --am-radius-card: 1.5rem;
-  --am-radius-btn: 0.9rem;
-  --am-shadow-soft: 0 4px 16px rgba(30, 42, 36, 0.05);
-  --am-shadow-hover: 0 10px 24px rgba(31, 122, 77, 0.1);
-}
-
-/* ---------- Dasar & Mobile-first ---------- */
-html,
-body {
-  overflow-x: hidden;
-  max-width: 100%;
-  background-color: var(--am-bg);
-  color: var(--am-text);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* Aksesibilitas: fokus keyboard terlihat jelas */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-label:focus-within {
-  outline: 3px solid var(--am-primary);
-  outline-offset: 2px;
-}
-
-/* Target sentuh minimal 44px untuk HP */
-button,
-.allergy-pill,
-#mobile-menu-btn,
-#mobile-menu a,
-#share-wa-btn,
-#analyze-btn,
-#clear-history-btn,
-label:has(#photo-input) {
-  min-height: 44px;
-}
-
-/* ---------- Navbar & Menu Mobile ---------- */
-header {
-  background-color: rgba(255, 255, 255, 0.94) !important;
-  border-bottom-color: var(--am-border) !important;
-=======
    Tema tunggal: Clean Health-Tech Dashboard (Forest + Lime + Paper)
    ========================================================= */
 
@@ -215,7 +144,6 @@ label:has(#photo-input) {
 header {
   background-color: var(--am-paper) !important;
   border-bottom: 1px solid var(--am-line) !important;
->>>>>>> 31da61ececf34704d0742fb8737fe3aa4260d61f
 }
 
 .nav-link {
@@ -243,122 +171,11 @@ header {
   width: 100%;
 }
 
-<<<<<<< HEAD
-/* Tombol menu mobile hanya tampil di bawah 768px */
-=======
->>>>>>> 31da61ececf34704d0742fb8737fe3aa4260d61f
 #mobile-menu-btn {
   align-items: center;
   justify-content: center;
   min-width: 44px;
   color: var(--am-primary);
-<<<<<<< HEAD
-}
-
-@media (max-width: 767px) {
-  #mobile-menu-btn {
-    display: inline-flex;
-  }
-}
-
-@media (min-width: 768px) {
-  #mobile-menu-btn {
-    display: none;
-  }
-}
-
-#mobile-menu a {
-  display: flex;
-  align-items: center;
-  padding: 0.65rem 0.5rem;
-  border-radius: 0.75rem;
-  color: var(--am-text);
-}
-
-#mobile-menu a:hover {
-  background-color: var(--am-primary-soft);
-  color: var(--am-primary);
-}
-
-/* ---------- Hero & Bento Grid ---------- */
-.hero-bg {
-  background-color: var(--am-bg);
-  background-image:
-    radial-gradient(circle at 90% 15%, rgba(31, 122, 77, 0.1), transparent 45%),
-    radial-gradient(circle at 5% 85%, rgba(183, 222, 200, 0.35), transparent 45%);
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.26s ease-out both;
-}
-
-.animate-delay-150 {
-  animation-delay: 120ms;
-}
-
-.bento-card {
-  border-radius: var(--am-radius-card);
-  box-shadow: var(--am-shadow-soft);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.bento-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--am-shadow-hover);
-}
-
-/* Gelapkan teks kecil di Hero & kurangi ruang kosong kartu panduan */
-#hero .text-xs.font-medium.text-slate-500 {
-  color: #3B4C43;
-}
-
-#hero .bento-card p {
-  color: #2E3D35;
-}
-
-#hero .bento-card:not(.col-span-2) {
-  padding: 1rem 1.15rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.3rem;
-}
-
-#hero .bento-card:not(.col-span-2) > * {
-  margin-top: 0 !important;
-}
-
-/* ---------- Alur Cek Komposisi (#cek) ---------- */
-#cek {
-  background-color: var(--am-surface);
-  border-color: var(--am-border);
-}
-
-/* Chip Profil Alergi */
-.allergy-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 1rem;
-  border-radius: 9999px;
-  border: 1.5px solid var(--am-border);
-  background-color: var(--am-surface);
-  color: var(--am-text);
-  cursor: pointer;
-  user-select: none;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
-=======
 }
 
 #mobile-menu a {
@@ -973,7 +790,6 @@ body.dash #cek > div > :first-child > span {
   cursor: pointer;
   user-select: none;
   transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
->>>>>>> 31da61ececf34704d0742fb8737fe3aa4260d61f
 }
 
 .allergy-pill:hover {
@@ -986,147 +802,6 @@ body.dash #cek > div > :first-child > span {
 }
 
 .allergy-pill .allergy-checkbox {
-<<<<<<< HEAD
-  width: 1.1rem;
-  height: 1.1rem;
-  accent-color: var(--am-primary);
-  cursor: pointer;
-}
-
-.allergy-pill:has(.allergy-checkbox:checked) {
-  background-color: var(--am-primary);
-  border-color: var(--am-primary);
-  color: #FFFFFF;
-  font-weight: 600;
-  box-shadow: 0 4px 12px rgba(31, 122, 77, 0.22);
-}
-
-.allergy-pill:has(.allergy-checkbox:checked) .allergy-checkbox {
-  accent-color: #0F5132;
-  outline: 2px solid #FFFFFF;
-  outline-offset: 1px;
-  border-radius: 3px;
-}
-
-/* Upload foto & indikator OCR */
-label:has(#photo-input) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  border-radius: var(--am-radius-btn);
-  background-color: var(--am-primary-soft);
-  color: var(--am-primary-dark);
-  border: 1px solid var(--am-primary-border);
-  transition: background-color 0.18s ease, transform 0.12s ease;
-}
-
-label:has(#photo-input):hover {
-  background-color: #D5ECDF;
-}
-
-label:has(#photo-input):active {
-  transform: scale(0.98);
-}
-
-#ocr-status {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.45rem 0.75rem;
-  border-radius: 0.75rem;
-  background-color: var(--am-surface-soft);
-  color: var(--am-text-muted);
-  font-size: 0.9rem;
-  line-height: 1.4;
-}
-
-/* Input teks komposisi */
-#ingredients-input {
-  width: 100%;
-  min-height: 120px;
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--am-text);
-  background-color: var(--am-surface);
-  border: 1.5px solid var(--am-border);
-  border-radius: 1rem;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-#ingredients-input:focus {
-  border-color: var(--am-primary);
-  box-shadow: 0 0 0 3px rgba(31, 122, 77, 0.16);
-}
-
-/* Tombol utama & sekunder */
-#analyze-btn,
-#share-wa-btn {
-  background-color: var(--am-primary);
-  color: #FFFFFF;
-  border-radius: var(--am-radius-btn);
-  font-weight: 700;
-  transition: background-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
-}
-
-#analyze-btn:hover,
-#share-wa-btn:hover {
-  background-color: var(--am-primary-dark);
-}
-
-#analyze-btn:active,
-#share-wa-btn:active,
-button[onclick^="loadSample"]:active,
-#clear-history-btn:active {
-  transform: scale(0.98);
-}
-
-button[onclick^="loadSample"] {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.5rem 0.9rem;
-  border-radius: 0.75rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--am-primary-dark);
-  background-color: var(--am-surface);
-  border: 1px solid var(--am-primary-border);
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
-}
-
-button[onclick^="loadSample"]:hover {
-  background-color: var(--am-primary-soft);
-  border-color: var(--am-primary);
-}
-
-/* ---------- Hasil Analisis (#analysis-result) ---------- */
-#analysis-result:not(.hidden) {
-  animation: fadeInUp 0.25s ease-out both;
-}
-
-#summary-banner {
-  border-width: 2px;
-  border-radius: var(--am-radius-card);
-  box-shadow: var(--am-shadow-soft);
-}
-
-#summary-title {
-  font-size: 1.3rem;
-  line-height: 1.35;
-}
-
-#summary-desc {
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-#result-cards {
-  gap: 1rem;
-}
-
-.result-card {
-  border-radius: 1.25rem;
-=======
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
@@ -1356,7 +1031,6 @@ button[onclick^="loadSample"]:active,
 
 .result-card {
   border-radius: 0.9rem;
->>>>>>> 31da61ececf34704d0742fb8737fe3aa4260d61f
   border-width: 1.5px;
   box-shadow: var(--am-shadow-soft);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
@@ -1365,72 +1039,6 @@ button[onclick^="loadSample"]:active,
 .result-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--am-shadow-hover);
-<<<<<<< HEAD
-}
-
-.result-card h4 {
-  color: var(--am-text);
-  font-size: 1.1rem;
-}
-
-.result-card p {
-  font-size: 0.97rem;
-  line-height: 1.55;
-}
-
-/* ---------- Kamus Populer (#kamus) ---------- */
-#kamus {
-  background-color: var(--am-bg);
-}
-
-#dictionary-list > div {
-  background-color: var(--am-surface);
-  border: 1px solid var(--am-border);
-  border-radius: 1.25rem;
-  padding: 1.35rem;
-  box-shadow: var(--am-shadow-soft);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-}
-
-#dictionary-list > div:hover {
-  transform: translateY(-2px);
-  border-color: var(--am-primary-border);
-  box-shadow: var(--am-shadow-hover);
-}
-
-#dictionary-list > div h3 {
-  color: var(--am-text);
-  font-size: 1.08rem;
-}
-
-#dictionary-list > div p {
-  color: var(--am-text-muted);
-  font-size: 0.96rem;
-  line-height: 1.55;
-}
-
-/* ---------- Riwayat (#riwayat) ---------- */
-#riwayat {
-  background-color: var(--am-surface-soft);
-  border-top-color: var(--am-border);
-}
-
-#history-list > div {
-  background-color: var(--am-surface);
-  border: 1px solid var(--am-border);
-  border-radius: 1.1rem;
-  padding: 1rem 1.2rem;
-  box-shadow: var(--am-shadow-soft);
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-#history-list > div:hover {
-  transform: translateY(-1px);
-  border-color: var(--am-primary-border);
-  box-shadow: var(--am-shadow-hover);
-}
-
-=======
 }
 
 .result-card h4 {
@@ -1492,7 +1100,13 @@ body.dash #kamus > :first-child > span {
 
 .dict-empty {
   margin-top: 1rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
   color: var(--am-text-muted);
+  font-weight: 500;
+  background: var(--am-surface);
+  border: 1.5px dashed var(--am-line);
+  border-radius: 0.9rem;
 }
 
 #dictionary-list > div {
@@ -1574,6 +1188,16 @@ body.dash #riwayat > div {
   max-width: 72rem;
 }
 
+#history-list > p {
+  padding: 2.25rem 1.25rem;
+  text-align: center;
+  color: var(--am-text-muted);
+  font-weight: 500;
+  background: var(--am-surface);
+  border: 1.5px dashed var(--am-line);
+  border-radius: 0.9rem;
+}
+
 #history-list > div {
   background: var(--am-surface);
   border: 1px solid var(--am-line);
@@ -1633,24 +1257,11 @@ body.dash #riwayat > div {
   font-weight: 700;
 }
 
->>>>>>> 31da61ececf34704d0742fb8737fe3aa4260d61f
 #clear-history-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 0.5rem 0.9rem;
-<<<<<<< HEAD
-  border-radius: 0.75rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--am-danger-text);
-  background-color: var(--am-danger-bg);
-  border: 1px solid var(--am-danger-border);
-}
-
-#clear-history-btn:hover {
-  background-color: #FFE0E3;
-=======
   border-radius: var(--am-radius-btn);
   font-size: 0.875rem;
   font-weight: 600;
@@ -1661,21 +1272,14 @@ body.dash #riwayat > div {
 
 #clear-history-btn:hover {
   background-color: #FBD5DC;
->>>>>>> 31da61ececf34704d0742fb8737fe3aa4260d61f
 }
 
 /* ---------- Footer ---------- */
 footer {
-<<<<<<< HEAD
-  background-color: var(--am-surface);
-  border-top-color: var(--am-border);
-  color: var(--am-text-muted);
-=======
   background: transparent;
   border: 0;
   color: var(--am-text-muted);
   font-size: 0.85rem;
->>>>>>> 31da61ececf34704d0742fb8737fe3aa4260d61f
 }
 
 /* ---------- Hormati preferensi kurangi animasi ---------- */
@@ -1688,88 +1292,4 @@ footer {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-<<<<<<< HEAD
-}
-
-/* =========================================================
-   Polesan UI/UX: tema "cek label makanan"
-   ========================================================= */
-
-html,
-body {
-  overflow-x: clip;
-}
-
-section[id] {
-  scroll-margin-top: 4.75rem;
-}
-
-/* Garis lampu lalu lintas: aman, waspada, bahaya */
-header::after {
-  content: '';
-  display: block;
-  height: 3px;
-  background: linear-gradient(90deg, #1F7A4D 0 33.3%, #F2B530 33.3% 66.6%, #D9435A 66.6%);
-}
-
-/* Ikon makanan di chip alergi */
-.allergy-pill::after {
-  font-size: 1.15rem;
-}
-
-.allergy-pill:has([value="susu"])::after {
-  content: '🥛';
-}
-
-.allergy-pill:has([value="kacang"])::after {
-  content: '🥜';
-}
-
-.allergy-pill:has([value="gluten"])::after {
-  content: '🌾';
-}
-
-.allergy-pill:has([value="anak"])::after {
-  content: '🧒';
-}
-
-.allergy-pill:has(:checked)::after {
-  animation: am-pop 0.25s ease-out;
-}
-
-@keyframes am-pop {
-  50% {
-    transform: scale(1.35);
-  }
-}
-
-/* Area foto label: garis pemindai saat disentuh atau difokus */
-div:has(> label > #photo-input) {
-  position: relative;
-  overflow: hidden;
-}
-
-div:has(> label > #photo-input):is(:hover, :focus-within)::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 2px;
-  background: var(--am-primary);
-  box-shadow: 0 0 10px 2px rgba(31, 122, 77, 0.35);
-  pointer-events: none;
-  animation: am-scan 1.4s ease-in-out infinite alternate;
-}
-
-@keyframes am-scan {
-  to {
-    top: calc(100% - 2px);
-  }
-}
-
-#analyze-btn::before {
-  content: '🔍 ';
-=======
->>>>>>> 31da61ececf34704d0742fb8737fe3aa4260d61f
 }

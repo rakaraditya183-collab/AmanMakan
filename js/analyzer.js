@@ -189,9 +189,6 @@ if (analyzeBtn) {
     });
 
     if (foundItems.length === 0) {
-<<<<<<< HEAD
-      resultCards.innerHTML = '<p class="text-slate-600 col-span-full">Teks tidak dikenali sebagai daftar komposisi makanan. Pastikan foto atau teks yang dimasukkan adalah label komposisi makanan/minuman.</p>';
-=======
       const matchedNutrition = nutritionTableKeywords.filter((kw) => matchKeyword(rawText, kw));
       if (matchedNutrition.length > 0) {
         resultCards.innerHTML = `
@@ -207,7 +204,6 @@ if (analyzeBtn) {
       } else {
         resultCards.innerHTML = '<p class="text-slate-600 col-span-full">Teks tidak dikenali sebagai daftar komposisi makanan. Pastikan foto atau teks yang dimasukkan adalah label komposisi makanan/minuman.</p>';
       }
->>>>>>> 31da61ececf34704d0742fb8737fe3aa4260d61f
     }
 
     // Ringkasan Banner
