@@ -612,7 +612,7 @@ const ingredientsDB = [
     category: 'Alergen Telur',
     allergyTag: 'telur',
     level: 'waspada',
-    desc: 'Sumber protein hewani yang sering memicu alergi, terutama pada anak-anak. Sering tersembunyi di balik nama albumin atau lisozim.'
+    desc: 'Berasal dari telur. Sering bikin alergi (terutama pada anak), dan kadang ditulis dengan nama lain seperti albumin atau lisozim.'
   },
   {
     keywords: [
@@ -637,7 +637,7 @@ const ingredientsDB = [
     category: 'Alergen Seafood',
     allergyTag: 'seafood',
     level: 'waspada',
-    desc: 'Alergen kuat yang dapat memicu reaksi alergi serius (anafilaksis) pada penderita alergi makanan laut atau krustasea.'
+    desc: 'Berasal dari ikan, udang, kepiting, atau kerang. Bisa memicu reaksi alergi berat bagi yang tidak tahan makanan laut.'
   },
   {
     keywords: [
@@ -652,7 +652,7 @@ const ingredientsDB = [
     category: 'Alergen Wijen',
     allergyTag: 'kacang',
     level: 'waspada',
-    desc: 'Biji-bijian yang termasuk alergen utama. Umum digunakan pada roti burger, biskuit, dan masakan Asia.'
+    desc: 'Terbuat dari biji wijen. Sering ada di roti burger, biskuit, dan makanan Asia, serta bisa memicu alergi.'
   },
   {
     keywords: [
@@ -673,7 +673,7 @@ const ingredientsDB = [
     category: 'Pengawet',
     allergyTag: 'none',
     level: 'waspada',
-    desc: 'Pengawet anti-jamur yang umum digunakan pada roti, kue, keju, dan saus. Relatif aman dalam batas BPOM, namun konsumsi berlebihan perlu dihindari.'
+    desc: 'Pengawet agar roti, kue, atau saus tidak cepat berjamur. Aman secukupnya, tapi sebaiknya tidak dimakan terlalu sering.'
   },
   {
     keywords: [
@@ -695,7 +695,7 @@ const ingredientsDB = [
     category: 'Pengawet & Alergen',
     allergyTag: 'anak',
     level: 'waspada',
-    desc: 'Pengawet yang sering ada pada buah kering, sirup, dan kerupuk. Dapat memicu sesak napas atau serangan asma pada penderita sensitif sulfit.'
+    desc: 'Pengawet yang sering ada di buah kering, sirup, dan kerupuk. Bisa bikin sesak napas atau asma kambuh bagi yang sensitif.'
   },
   {
     keywords: [
@@ -710,7 +710,7 @@ const ingredientsDB = [
     category: 'Pengawet & Antioksidan',
     allergyTag: 'anak',
     level: 'bahaya',
-    desc: 'Antioksidan sintetis pencegah bau tengik pada minyak/lemak. Beberapa studi mengaitkannya dengan risiko gangguan hormon dan karsinogenik jika dikonsumsi jangka panjang.'
+    desc: 'Pengawet minyak agar makanan tidak bau tengik. Sebaiknya dihindari jika dikonsumsi terus-menerus dalam jangka panjang.'
   },
   {
     keywords: [
@@ -730,7 +730,7 @@ const ingredientsDB = [
     category: 'Pemanis Buatan',
     allergyTag: 'anak',
     level: 'waspada',
-    desc: 'Pemanis sintetis berintensitas tinggi tanpa kalori. Tidak disarankan untuk anak-anak dan ibu hamil jika dikonsumsi melebihi batas harian.'
+    desc: 'Pemanis buatan tanpa kalori yang rasanya jauh lebih manis dari gula biasa. Tidak disarankan untuk anak-anak dan ibu hamil.'
   },
   {
     keywords: [
@@ -757,7 +757,7 @@ const ingredientsDB = [
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
     level: 'aman',
-    desc: 'Bahan pengental dari serat tumbuhan atau pati untuk menjaga kekentalan dan tekstur makanan/minuman agar tidak terpisah.'
+    desc: 'Bahan pengental dari tumbuhan atau pati agar makanan/minuman tetap kental dan tidak terpisah. Aman dikonsumsi.'
   },
   {
     keywords: [
@@ -778,7 +778,7 @@ const ingredientsDB = [
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
     level: 'aman',
-    desc: 'Antioksidan alami yang berfungsi menjaga kesegaran produk dan mencegah oksidasi lemak.'
+    desc: 'Vitamin C atau E alami yang dipakai untuk menjaga makanan tetap segar dan tidak cepat rusak. Aman dikonsumsi.'
   },
   {
     keywords: [
@@ -798,7 +798,7 @@ const ingredientsDB = [
     category: 'Penguat Rasa',
     allergyTag: 'none',
     level: 'waspada',
-    desc: 'Penguat rasa gurih (umami) yang sering dipadukan bersama MSG pada makanan ringan, kaldu bubuk, dan mi instan.'
+    desc: 'Penyedap rasa gurih (mirip MSG) yang sering dipakai di mi instan, camilan, dan kaldu bubuk.'
   },
   {
     keywords: [
@@ -815,7 +815,7 @@ const ingredientsDB = [
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
     level: 'aman',
-    desc: 'Zat anti-kempal (anticaking) untuk menjaga bumbu bubuk, garam, atau krimer tetap kering dan tidak menggumpal.'
+    desc: 'Bahan agar bumbu bubuk, garam, atau krimer tetap kering dan tidak menggumpal. Aman dalam jumlah wajar.'
   },
   {
     keywords: [
@@ -830,7 +830,7 @@ const ingredientsDB = [
     category: 'Stimulan',
     allergyTag: 'anak',
     level: 'waspada',
-    desc: 'Zat stimulan yang meningkatkan kewaspadaan dan energi. Tidak disarankan untuk anak-anak, ibu hamil, serta penderita hipertensi atau gangguan jantung.'
+    desc: 'Zat pemicu semangat/energi (seperti di kopi atau minuman energi). Tidak cocok untuk anak-anak, ibu hamil, atau penderita darah tinggi.'
   },
   {
     keywords: [
@@ -860,7 +860,7 @@ const ingredientsDB = [
     category: 'Gula Tersembunyi',
     allergyTag: 'gula',
     level: 'waspada',
-    desc: 'Berbagai bentuk gula tambahan dengan nama lain. Konsumsi berlebih meningkatkan risiko obesitas, diabetes, dan lonjakan gula darah.'
+    desc: 'Nama lain dari gula tambahan. Kalau terlalu banyak dikonsumsi bisa bikin berat badan naik dan gula darah melonjak.'
   },
   {
     keywords: [
@@ -881,7 +881,7 @@ const ingredientsDB = [
     category: 'Lemak Olahan',
     allergyTag: 'none',
     level: 'waspada',
-    desc: 'Lemak olahan yang sering digunakan agar makanan lebih renyah dan tahan lama. Konsumsi lemak trans berlebih berdampak buruk bagi kesehatan jantung dan kolesterol.'
+    desc: 'Lemak olahan agar makanan lebih renyah dan awet. Jika terlalu sering dimakan, kurang baik untuk kesehatan jantung dan kolesterol.'
   },
   {
     keywords: [
