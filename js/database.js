@@ -121,6 +121,8 @@ const ingredientsDB = [
     allergyTag: 'gluten',
     specialLabel: 'Ramah Anak',
 
+    badges: ['ramah_anak'],
+
     level: 'aman',
     desc: 'Protein alami dari gandum dan serealia sejenis. Aman bagi kebanyakan orang, namun memicu reaksi pada penderita alergi gluten atau celiac.'
   },
@@ -146,6 +148,8 @@ const ingredientsDB = [
     category: 'Pewarna Buatan',
     allergyTag: 'anak',
     specialLabel: 'Batasi untuk Anak',
+
+    badges: ['batasi_anak'],
     alt: 'Alternatif: pilih produk tanpa pewarna sintetis atau yang memakai pewarna alami (kurkumin, klorofil, ekstrak bit).',
     level: 'waspada',
     desc: 'Pewarna makanan sintetis. Konsumsi berlebihan sebaiknya dibatasi, terutama untuk anak-anak yang sensitif.'
@@ -439,6 +443,8 @@ const ingredientsDB = [
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
 
+    badges: ['ramah_anak'],
+
     level: 'aman',
     desc: 'Penyedap rasa gurih. Aman dikonsumsi dalam batas wajar, namun sebaiknya dibatasi untuk balita.'
   },
@@ -462,6 +468,8 @@ const ingredientsDB = [
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
 
+    badges: ['ramah_anak'],
+
     level: 'aman',
     desc: 'Bahan pengental alami dari tumbuhan atau rumput laut. Umumnya aman dikonsumsi.'
   },
@@ -482,6 +490,8 @@ const ingredientsDB = [
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
 
+    badges: ['ramah_anak'],
+
     level: 'aman',
     desc: 'Tambahan gizi untuk memperkaya nutrisi produk makanan atau minuman.'
   },
@@ -501,6 +511,8 @@ const ingredientsDB = [
     category: 'Bahan Hewani',
     allergyTag: 'none',
     specialLabel: 'Perlu Cek Halal',
+
+    badges: ['cek_halal'],
     alt: 'Alternatif: pilih produk dengan sertifikat halal resmi atau yang memakai pengental nabati (agar-agar, pektin).',
     level: 'waspada',
     desc: 'Bahan turunan hewani atau serangga (karmin). Perlu diperhatikan bagi vegetarian atau yang menjaga kehalalan produk.'
@@ -519,6 +531,8 @@ const ingredientsDB = [
     category: 'Alkohol',
     allergyTag: 'none',
     specialLabel: 'Perlu Cek Halal & Tidak Ramah Anak',
+
+    badges: ['cek_halal', 'batasi_anak'],
     alt: 'Alternatif: pilih produk bebas alkohol/mirin atau yang sudah bersertifikat halal.',
     level: 'waspada',
     desc: 'Kandungan alkohol atau perisa beralkohol pada makanan/minuman. Tidak disarankan untuk anak-anak dan perlu diperhatikan kehalalannya.'
@@ -560,6 +574,8 @@ const ingredientsDB = [
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
 
+    badges: ['ramah_anak'],
+
     level: 'aman',
     desc: 'Penjaga rasa segar dan keasaman produk. Aman dalam batas wajar, namun asam fosfat pada soda sebaiknya tidak dikonsumsi berlebihan.'
   },
@@ -580,6 +596,8 @@ const ingredientsDB = [
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
+
+    badges: ['ramah_anak'],
 
     level: 'aman',
     desc: 'Membantu adonan mengembang dan mencampurkan bahan air-minyak agar tekstur produk tetap stabil.'
@@ -603,6 +621,8 @@ const ingredientsDB = [
     category: 'Pewarna Alami',
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
+
+    badges: ['ramah_anak'],
 
     level: 'aman',
     desc: 'Pewarna yang diekstrak dari tumbuhan alami sehingga relatif aman untuk dikonsumsi.'
@@ -668,6 +688,8 @@ const ingredientsDB = [
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
 
+    badges: ['ramah_anak'],
+
     level: 'aman',
     desc: 'Bahan pengental dari tumbuhan atau pati agar makanan/minuman tetap kental dan tidak terpisah. Aman dikonsumsi.'
   },
@@ -686,6 +708,8 @@ const ingredientsDB = [
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
+
+    badges: ['ramah_anak'],
 
     level: 'aman',
     desc: 'Vitamin C atau E alami yang dipakai untuk menjaga makanan tetap segar dan tidak cepat rusak. Aman dikonsumsi.'
@@ -719,6 +743,8 @@ const ingredientsDB = [
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
+
+    badges: ['ramah_anak'],
 
     level: 'aman',
     desc: 'Bahan agar bumbu bubuk, garam, atau krimer tetap kering dan tidak menggumpal. Aman dalam jumlah wajar.'
@@ -826,6 +852,8 @@ const ingredientsDB = [
     allergyTag: 'jagung',
     specialLabel: 'Ramah Anak',
 
+    badges: ['ramah_anak'],
+
     level: 'aman',
     desc: 'Umumnya aman bagi kebanyakan orang dan bebas gluten, namun perlu diperhatikan bagi individu yang memiliki alergi atau sensitivitas khusus terhadap jagung.'
   },
@@ -862,6 +890,8 @@ const ingredientsDB = [
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
 
+    badges: ['ramah_anak'],
+
     level: 'aman',
     desc: 'Pengganti susu sapi yang berasal dari tumbuhan (kelapa, kelapa sawit, almond, atau oat). Aman untuk yang alergi susu sapi, tapi krimer nabati tetap tinggi lemak.'
   },
@@ -877,6 +907,8 @@ const ingredientsDB = [
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
+
+    badges: ['ramah_anak'],
 
     level: 'aman',
     desc: 'Tambahan serat yang baik untuk membantu melancarkan pencernaan. Aman dikonsumsi, namun jika terlalu banyak bisa bikin perut agak kembung.'
@@ -897,6 +929,8 @@ const ingredientsDB = [
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
 
+    badges: ['ramah_anak'],
+
     level: 'aman',
     desc: 'Bahan alami dari biji cokelat, kopi, atau daun teh. Umumnya aman, namun mengandung sedikit kafein alami.'
   },
@@ -916,6 +950,8 @@ const ingredientsDB = [
     category: 'Bumbu Alami',
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
+
+    badges: ['ramah_anak'],
 
     level: 'aman',
     desc: 'Bumbu dapur alami untuk menambah cita rasa masakan. Aman dikonsumsi sehari-hari.'
@@ -938,6 +974,8 @@ const ingredientsDB = [
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
 
+    badges: ['ramah_anak'],
+
     level: 'aman',
     desc: 'Bahan untuk menjaga roti, kue, atau permen kenyal tetap lembut dan tidak cepat kering. Aman dalam jumlah wajar.'
   },
@@ -957,6 +995,8 @@ const ingredientsDB = [
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
 
+    badges: ['ramah_anak'],
+
     level: 'aman',
     desc: 'Bahan pengembang agar adonan biskuit, wafer, dan kue mengembang serta renyah. Aman dikonsumsi.'
   },
@@ -975,6 +1015,8 @@ const ingredientsDB = [
     category: 'Bahan Tambahan Pangan',
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
+
+    badges: ['ramah_anak'],
 
     level: 'aman',
     desc: 'Lapisan tipis agar permen, cokelat butir, atau jelly tampak mengkilap dan tidak saling menempel. Aman dalam jumlah kecil.'
@@ -997,6 +1039,8 @@ const ingredientsDB = [
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
 
+    badges: ['ramah_anak'],
+
     level: 'aman',
     desc: 'Pemberi rasa asam segar pada permen, jelly, dan minuman serbuk anak, sekaligus menjaga produk tetap awet.'
   },
@@ -1014,6 +1058,8 @@ const ingredientsDB = [
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
     specialLabel: 'Ramah Anak',
+
+    badges: ['ramah_anak'],
 
     level: 'aman',
     desc: 'Bahan untuk menyatukan air dan minyak/lemak agar cokelat, es krim, atau roti tetap lembut dan tidak terpisah.'
