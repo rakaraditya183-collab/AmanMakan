@@ -1,49 +1,53 @@
 # AmanMakan — Cek Bahan Alergen & Kimia Kemasan Makanan
 
-Karya untuk **IT 9.0 Competition (Dinus Fest 2027)** — Kategori Front-End (SMA/SMK Sederajat).
+Karya untuk **IT 9.0 Competition (Dinus Fest 2027)** — Kategori Front-End (SMA/SMK Sederajat).  
 Sub-Tema: **Pelayanan Masyarakat (Public Service)**.
 
 ## Tujuan Website
-**AmanMakan** membantu orang tua, keluarga, dan masyarakat umum memeriksa komposisi makanan maupun minuman kemasan secara cepat sebelum dikonsumsi. Istilah teknis atau kode bahan tambahan pangan (seperti *kasein*, *E102/tartrazin*, *HFCS*, *BHA/BHT*, atau *sulfit*) diterjemahkan menjadi bahasa yang sederhana beserta status keamanannya.
+**AmanMakan** membantu orang tua, keluarga, dan masyarakat umum memeriksa daftar komposisi makanan dan minuman kemasan secara cepat sebelum dikonsumsi. Istilah teknis maupun kode bahan tambahan pangan (seperti *kasein*, *whey*, *E102/tartrazin*, *HFCS*, *BHA/BHT*, atau *sulfit*) diterjemahkan menjadi penjelasan bahasa Indonesia yang sederhana beserta tingkat keamanannya.
 
 ## Fitur Utama
-1. **Scan Foto Komposisi (OCR):** Membaca teks label komposisi makanan langsung dari foto menggunakan **Tesseract.js** (`ind+eng`) langsung di browser tanpa perlu upload ke server.
-2. **Detektor Alergi & Zat Tambahan:** Mencocokkan daftar bahan dengan profil alergi pengguna (**Susu**, **Kacang/Kedelai**, **Gluten/Gandum**, dan **Anak-Anak/Sensitif Pewarna**) sekaligus mendeteksi gula tersembunyi, pengawet, pemanis buatan, lemak trans, serta bahan non-pangan atau tabel nilai gizi.
-3. **17 Contoh Produk 1-Klik:** Pengujian cepat menggunakan contoh komposisi produk populer (snack keju, minuman jeruk, biskuit, mi instan, sosis, es krim, minuman energi, dan lainnya).
-4. **Indikator Keamanan & Dashboard:** Ringkasan status yang jelas (**Relatif Aman**, **Perlu Dibatasi**, **Tidak Disarankan / Pemicu Alergi**) lengkap dengan statistik pengecekan di tampilan dashboard.
-5. **Kamus Istilah Kemasan Populer:** Daftar istilah bahan, alergen, dan kode E-number dari database yang dilengkapi kolom pencarian dan filter kategori.
-6. **Bagikan ke WhatsApp & Riwayat:** Kirim ringkasan hasil pengecekan ke grup keluarga melalui WhatsApp dan simpan hingga 5 riwayat pengecekan terakhir di `localStorage` (mendukung cek ulang & hapus riwayat).
+1. **Scan Foto Komposisi (OCR):** Membaca teks label komposisi makanan langsung dari foto menggunakan **Tesseract.js** (`ind+eng`) di sisi browser tanpa perlu mengunggah foto ke server, lengkap dengan deteksi tabel nilai gizi dan benda non-pangan.
+2. **Detektor Profil Alergi & Zat Tambahan:** Mencocokkan daftar bahan terhadap **48 entri kamus bahan** di database (alergen susu, kacang/kedelai, gluten/gandum, telur, seafood, wijen, mustard, seledri, jagung, gula tersembunyi, pengawet, pewarna sintetis, pemanis buatan, lemak olahan, stimulan, hingga aditif kode E-number) dengan 4 pilihan profil di antarmuka (**Alergi Susu**, **Alergi Kacang/Kedelai**, **Alergi Gluten/Gandum**, dan **Anak-Anak/Sensitif Pewarna**).
+3. **Contoh Produk 1-Klik:** Tersedia tombol cepat **Snack Keju** dan **Minuman Jeruk** pada halaman Cek Komposisi (didukung 17 preset contoh produk di `js/database.js`) untuk mencoba analisis secara instan.
+4. **Indikator Keamanan & Dashboard:** Ringkasan status yang jelas (**Relatif Aman**, **Perlu Dibatasi**, **Tidak Disarankan / Pemicu Alergi**) disertai tampilan dashboard responsif dan statistik ringkas riwayat di Beranda.
+5. **Kamus Istilah Kemasan Populer (`#kamus`):** Menampilkan seluruh daftar bahan, alergen, dan kode E-number dari database lengkap dengan tingkat keamanan, contoh penulisan pada kemasan, kolom pencarian (termasuk kode E-number/alias), dan filter kategori.
+6. **Bagikan ke WhatsApp & Riwayat (`#riwayat`):** Kirim ringkasan hasil pengecekan ke WhatsApp (`wa.me`) dan simpan hingga **5 riwayat pengecekan terakhir** secara otomatis di `localStorage` (`amanmakan_history`), lengkap dengan tombol **Cek Ulang** (memulihkan teks komposisi dan profil alergi) serta **Hapus** satuan maupun semua riwayat.
 
 ## Panduan Indikator Keamanan
 - 🟢 **Aman:** Bahan umum atau bahan tambahan pangan yang relatif aman dikonsumsi dalam batas wajar.
 - 🟡 **Waspada / Batasi:** Mengandung pengawet, pewarna sintetis, pemanis buatan, lemak olahan, atau gula tersembunyi yang sebaiknya dibatasi.
-- 🔴 **Alergi / Bahaya:** Mengandung pemicu alergi sesuai profil yang dipilih atau bahan berisiko tinggi.
+- 🔴 **Alergi / Bahaya:** Mengandung pemicu alergi sesuai profil yang dipilih atau bahan berisiko tinggi (seperti BHA/BHT).
 
 ## Struktur Proyek
 ```text
 AmanMakan/
-├── index.html        # Struktur halaman utama (Hero, Cek Komposisi, Kamus, Riwayat)
+├── index.html        # Struktur halaman utama (Navbar, Hero, Cek Komposisi, Kamus, Riwayat, Footer)
 ├── css/
 │   └── style.css     # Desain tema Clean Health-Tech Dashboard & animasi UI
 ├── js/
-│   ├── database.js   # Database bahan kimia, alergen, gula tersembunyi & contoh produk
-│   ├── analyzer.js   # Logika OCR Tesseract.js, analisis bahan & bagikan WhatsApp
-│   ├── main.js       # Navigasi mobile, render kamus populer & manajemen riwayat
-│   └── ui.js         # Interaksi dashboard, pratinjau chip bahan, filter kamus & statistik
+│   ├── database.js   # Database 48 kelompok bahan/alergen/kode E & 17 contoh produk
+│   ├── analyzer.js   # Logika OCR Tesseract.js, pencocokan komposisi & bagikan WhatsApp
+│   ├── main.js       # Menu mobile, render kamus populer & manajemen riwayat (localStorage)
+│   └── ui.js         # Mode dashboard, pratinjau chip bahan, filter kamus & statistik riwayat
 └── README.md         # Dokumentasi proyek
 ```
 
 ## Pembagian Tugas Tim (4 Orang)
-- **Anggota 1:** Database Kamus Bahan, Alergen & Contoh Produk (`js/database.js`)
-- **Anggota 2:** UI/UX, Dashboard, Navbar, Animasi & Hero (`css/style.css`, `js/ui.js`, & `#hero` di `index.html`)
-- **Anggota 3:** Logika Scan Foto OCR, Analisis Alergi & Share WhatsApp (`js/analyzer.js` & `#cek`)
-- **Anggota 4:** Menu Mobile, Kamus Populer, Riwayat Pengecekan & Dokumentasi (`js/main.js`, `#kamus`, `#riwayat`, & `README.md`)
+- **Anggota 1:** `js/database.js` — Tambah daftar bahan, alergen, dan contoh produk.
+- **Anggota 2:** `css/style.css` + Navbar, `#hero` (serta peningkatan UI/UX di `js/ui.js`) — Rapikan tampilan & animasi.
+- **Anggota 3:** `js/analyzer.js` — Fitur scan OCR, logika analisis komposisi, & share WhatsApp.
+- **Anggota 4:** `js/main.js` + `#kamus`, `#riwayat`, & `README.md` — Menu mobile, kamus populer, riwayat pengecekan, & dokumentasi.
 - **Proposal, Validasi Pengguna, & Video Demo:** Dikerjakan bersama-sama oleh seluruh anggota tim.
 
-## Cara Menjalankan
-1. Unduh atau clone repository ini.
-2. Buka folder proyek di VS Code, lalu jalankan menggunakan ekstensi **Live Server** (atau buka file `index.html` langsung di browser modern).
-3. Pastikan perangkat terhubung ke internet saat pertama kali membuka halaman agar **Tailwind CSS CDN**, **Google Fonts (Plus Jakarta Sans)**, dan pustaka **Tesseract.js** dapat dimuat dengan sempurna.
+## Cara Menjalankan & Menguji
+1. Unduh atau clone repository ini ke perangkat Anda.
+2. Buka folder proyek di VS Code, lalu jalankan dengan ekstensi **Live Server** (atau buka `index.html` di browser modern).
+3. Pastikan perangkat terhubung ke internet saat membuka halaman agar **Tailwind CSS CDN**, **Google Fonts (`Plus Jakarta Sans`)**, dan pustaka **Tesseract.js** termuat dengan baik.
+4. Uji alur utama:
+   - Buka menu **Cek Komposisi**, pilih profil alergi, klik **Contoh: Snack Keju** atau unggah foto label komposisi, lalu klik **Analisis Keamanan Bahan**.
+   - Buka menu **Kamus Bahan**, coba ketik kata kunci (misalnya `whey` atau `E102`) dan filter kategori untuk memverifikasi pencarian kamus.
+   - Buka menu **Riwayat**, pastikan hasil pengecekan tersimpan (maksimal 5), lalu uji tombol **Cek Ulang**, **Hapus**, dan **Hapus Semua Riwayat**.
 
 ## Catatan Penggunaan AI & Disclaimer
 - Proyek ini memanfaatkan bantuan AI sebagai alat bantu pengembangan struktur kode dan telah ditinjau, disesuaikan, serta dipahami oleh seluruh anggota tim.
