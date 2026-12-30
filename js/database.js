@@ -3,9 +3,7 @@
 const ingredientsDB = [
   {
     keywords: [
-      'susu,',
-      'susu.',
-      'susu)',
+      'susu',
       'kasein',
       'casein',
       'whey',
@@ -30,9 +28,7 @@ const ingredientsDB = [
   },
   {
     keywords: [
-      'mentega,',
-      'mentega.',
-      'mentega)',
+      'mentega',
       'keju bubuk',
       'cheese powder',
       'krimer',
@@ -275,9 +271,7 @@ const ingredientsDB = [
   },
   {
     keywords: [
-      'gula,',
-      'gula.',
-      'gula)',
+      'gula',
       'gula pasir',
       'gula tebu',
       'gula rafinasi',
@@ -595,73 +589,6 @@ const ingredientsDB = [
   },
   {
     keywords: [
-      'telur',
-      'putih telur',
-      'kuning telur',
-      'tepung telur',
-      'albumin',
-      'ovalbumin',
-      'lisozim',
-      'lysozyme',
-      'egg',
-      'egg white',
-      'egg yolk',
-      'egg powder'
-    ],
-    name: 'Telur & Turunannya (Albumin / Lisozim)',
-    category: 'Alergen Telur',
-    allergyTag: 'telur',
-    level: 'waspada',
-    desc: 'Berasal dari telur. Sering bikin alergi (terutama pada anak), dan kadang ditulis dengan nama lain seperti albumin atau lisozim.'
-  },
-  {
-    keywords: [
-      'udang',
-      'kepiting',
-      'rajungan',
-      'lobster',
-      'kerang',
-      'cumi',
-      'ikan',
-      'ekstrak ikan',
-      'minyak ikan',
-      'fish oil',
-      'shrimp',
-      'crab',
-      'shellfish',
-      'krustasea',
-      'terasi',
-      'petis'
-    ],
-    name: 'Makanan Laut (Ikan / Udang / Kerang)',
-    category: 'Alergen Seafood',
-    allergyTag: 'seafood',
-    level: 'waspada',
-    desc: 'Berasal dari ikan, udang, kepiting, atau kerang. Bisa memicu reaksi alergi berat bagi yang tidak tahan makanan laut.'
-  },
-  {
-    keywords: [
-      'wijen',
-      'biji wijen',
-      'minyak wijen',
-      'sesame',
-      'sesame oil',
-      'tahini'
-    ],
-    name: 'Biji Wijen & Minyak Wijen',
-    category: 'Alergen Wijen',
-    allergyTag: 'kacang',
-    level: 'waspada',
-    desc: 'Terbuat dari biji wijen. Sering ada di roti burger, biskuit, dan makanan Asia, serta bisa memicu alergi.'
-  },
-  {
-    keywords: [
-      'kalium sorbat',
-      'potassium sorbate',
-      'e202',
-      'asam sorbat',
-      'sorbic acid',
-      'e200',
       'kalsium propionat',
       'calcium propionate',
       'e282',
@@ -669,7 +596,7 @@ const ingredientsDB = [
       'propionic acid',
       'e280'
     ],
-    name: 'Pengawet Sorbat & Propionat (E202 / E282)',
+    name: 'Pengawet Propionat (E280 / E282)',
     category: 'Pengawet',
     allergyTag: 'none',
     level: 'waspada',
@@ -677,21 +604,13 @@ const ingredientsDB = [
   },
   {
     keywords: [
-      'sulfit',
-      'sulfite',
-      'natrium metabisulfit',
-      'sodium metabisulfite',
-      'e223',
       'natrium sulfit',
       'sodium sulfite',
       'e221',
-      'belerang dioksida',
-      'sulfur dioxide',
-      'e220',
       'kalium metabisulfit',
       'e224'
     ],
-    name: 'Sulfit / Metabisulfit (E220 - E224)',
+    name: 'Sulfit / Metabisulfit (E221 / E224)',
     category: 'Pengawet & Alergen',
     allergyTag: 'anak',
     level: 'waspada',
@@ -700,11 +619,7 @@ const ingredientsDB = [
   {
     keywords: [
       'bha',
-      'butylated hydroxyanisole',
-      'e320',
-      'bht',
-      'butylated hydroxytoluene',
-      'e321'
+      'bht'
     ],
     name: 'Antioksidan Sintetis (BHA / BHT)',
     category: 'Pengawet & Antioksidan',
@@ -714,37 +629,11 @@ const ingredientsDB = [
   },
   {
     keywords: [
-      'sakarin',
-      'saccharin',
-      'natrium sakarin',
-      'e954',
-      'siklamat',
-      'cyclamate',
-      'natrium siklamat',
-      'e952',
-      'neotam',
-      'neotame',
-      'e961'
-    ],
-    name: 'Pemanis Buatan (Sakarin / Siklamat / Neotam)',
-    category: 'Pemanis Buatan',
-    allergyTag: 'anak',
-    level: 'waspada',
-    desc: 'Pemanis buatan tanpa kalori yang rasanya jauh lebih manis dari gula biasa. Tidak disarankan untuk anak-anak dan ibu hamil.'
-  },
-  {
-    keywords: [
       'gom guar',
-      'guar gum',
-      'e412',
       'gom arab',
       'gum arabic',
       'e414',
-      'pektin',
-      'pectin',
-      'e440',
       'agar',
-      'agar-agar',
       'e406',
       'cmc',
       'karboksimetil selulosa',
@@ -753,7 +642,7 @@ const ingredientsDB = [
       'pati termodifikasi',
       'modified starch'
     ],
-    name: 'Pengental & Penstabil (Pektin / Gom / CMC)',
+    name: 'Pengental & Penstabil (Gom / CMC / Pati)',
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
     level: 'aman',
@@ -761,10 +650,6 @@ const ingredientsDB = [
   },
   {
     keywords: [
-      'asam askorbat',
-      'ascorbic acid',
-      'vitamin c',
-      'e300',
       'tokoferol',
       'tocopherol',
       'vitamin e',
@@ -774,7 +659,7 @@ const ingredientsDB = [
       'ascorbyl palmitate',
       'e304'
     ],
-    name: 'Antioksidan Alami (Vitamin C / E)',
+    name: 'Antioksidan Alami (Vitamin E)',
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
     level: 'aman',
@@ -782,19 +667,13 @@ const ingredientsDB = [
   },
   {
     keywords: [
-      'dinatrium inosinat',
-      'disodium inosinate',
-      'e631',
-      'dinatrium guanilat',
-      'disodium guanylate',
-      'e627',
       'ekstrak ragi',
       'yeast extract',
       'hvp',
       'protein nabati terhidrolisis',
       'hydrolyzed vegetable protein'
     ],
-    name: 'Penguat Rasa (Inosinat / Guanilat / Ekstrak Ragi)',
+    name: 'Penguat Rasa (Ekstrak Ragi / HVP)',
     category: 'Penguat Rasa',
     allergyTag: 'none',
     level: 'waspada',
@@ -819,82 +698,8 @@ const ingredientsDB = [
   },
   {
     keywords: [
-      'kafein',
-      'caffeine',
-      'taurin',
-      'taurine',
-      'ekstrak guarana',
-      'guarana'
-    ],
-    name: 'Kafein / Taurin / Guarana',
-    category: 'Stimulan',
-    allergyTag: 'anak',
-    level: 'waspada',
-    desc: 'Zat pemicu semangat/energi (seperti di kopi atau minuman energi). Tidak cocok untuk anak-anak, ibu hamil, atau penderita darah tinggi.'
-  },
-  {
-    keywords: [
-      'sirup jagung tinggi fruktosa',
-      'high fructose corn syrup',
-      'hfcs',
-      'gula invert',
-      'invert sugar',
-      'dekstrosa',
-      'dextrose',
-      'maltosa',
-      'maltose',
-      'fruktosa',
-      'fructose',
-      'sukrosa',
-      'sucrose',
-      'sirup glukosa',
-      'glucose syrup',
-      'sirup agave',
-      'agave',
-      'molases',
-      'molasses',
-      'karamel',
-      'konsentrat sari buah'
-    ],
-    name: 'Gula Tersembunyi (HFCS / Dekstrosa / Sirup Glukosa)',
-    category: 'Gula Tersembunyi',
-    allergyTag: 'gula',
-    level: 'waspada',
-    desc: 'Nama lain dari gula tambahan. Kalau terlalu banyak dikonsumsi bisa bikin berat badan naik dan gula darah melonjak.'
-  },
-  {
-    keywords: [
-      'lemak trans',
-      'trans fat',
-      'minyak terhidrogenasi',
-      'partially hydrogenated',
-      'hydrogenated oil',
-      'hydrogenated vegetable oil',
-      'shortening',
-      'mentega putih',
-      'margarin',
-      'margarine',
-      'minyak inti sawit',
-      'palm kernel oil'
-    ],
-    name: 'Lemak Trans & Minyak Terhidrogenasi (Shortening / Margarin)',
-    category: 'Lemak Olahan',
-    allergyTag: 'none',
-    level: 'waspada',
-    desc: 'Lemak olahan agar makanan lebih renyah dan awet. Jika terlalu sering dimakan, kurang baik untuk kesehatan jantung dan kolesterol.'
-  },
-  {
-    keywords: [
-      'e122',
       'e 122',
-      'karmoisin',
-      'carmoisine',
-      'ci 14720',
-      'e133',
       'e 133',
-      'biru berlian',
-      'brilliant blue',
-      'ci 42090',
       'e142',
       'e 142',
       'hijau s',
@@ -907,7 +712,7 @@ const ingredientsDB = [
       'pewarna karamel',
       'caramel color'
     ],
-    name: 'Pewarna Kode E (Karmoisin E122 / Biru Berlian E133 / Karamel E150)',
+    name: 'Pewarna Kode E (Hijau S E142 / Karamel E150)',
     category: 'Pewarna Buatan',
     allergyTag: 'anak',
     level: 'waspada',
@@ -928,19 +733,9 @@ const ingredientsDB = [
       'e 635',
       'ribonukleotida',
       'e322',
-      'e 322',
-      'e 102',
-      'e 110',
-      'e 129',
-      'e 211',
-      'e 250',
-      'e 319',
-      'e 621',
-      'e 950',
-      'e 951',
-      'e 955'
+      'e 322'
     ],
-    name: 'Aditif Kode E Umum (E102–E955 / Polifosfat / E635)',
+    name: 'Aditif Kode E Umum (Polifosfat E450–E452 / E635 / Lesitin E322)',
     category: 'Bahan Tambahan Pangan',
     allergyTag: 'none',
     level: 'waspada',
@@ -1040,15 +835,13 @@ const ingredientsDB = [
   },
   {
     keywords: [
-      'inulin',
       'polidekstrosa',
       'polydextrose',
-      'serat pangan',
       'dietary fiber',
       'fruktooligosakarida',
       'fos'
     ],
-    name: 'Serat Pangan & Prebiotik (Inulin / Polidekstrosa)',
+    name: 'Serat Pangan & Prebiotik (Polidekstrosa / FOS)',
     category: 'Bahan Tambahan Aman',
     allergyTag: 'none',
     level: 'aman',
