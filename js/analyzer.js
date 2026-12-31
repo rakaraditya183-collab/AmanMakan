@@ -213,6 +213,7 @@ if (photoInput) {
   if (!controlsRow || !controlsRow.parentElement) return;
 
   let activeStream = null;
+  let isFlashOn = false;
 
   const openCamBtn = document.createElement('button');
   openCamBtn.type = 'button';
@@ -231,6 +232,7 @@ if (photoInput) {
     <video id="camera-preview" autoplay playsinline muted class="w-full max-h-72 rounded-xl bg-black object-cover"></video>
     <div class="flex flex-wrap items-center gap-2">
       <button type="button" id="capture-cam-btn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition">📸 Ambil Foto &amp; Scan</button>
+      <button type="button" id="toggle-flash-btn" class="hidden px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-800 text-sm font-semibold rounded-xl transition">🔦 Flash: Off</button>
       <button type="button" id="close-cam-btn" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-sm font-semibold rounded-xl transition">Tutup Kamera</button>
     </div>
   `;
@@ -238,9 +240,20 @@ if (photoInput) {
 
   const videoEl = camContainer.querySelector('#camera-preview');
   const captureBtn = camContainer.querySelector('#capture-cam-btn');
+  const flashBtn = camContainer.querySelector('#toggle-flash-btn');
   const closeBtn = camContainer.querySelector('#close-cam-btn');
 
+  function updateFlashUI() {
+    flashBtn.textContent = isFlashOn ? '🔦 Flash: On' : '🔦 Flash: Off';
+    flashBtn.className = isFlashOn
+      ? 'px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white text-sm font-semibold rounded-xl transition'
+      : 'px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-800 text-sm font-semibold rounded-xl transition';
+  }
+
   function stopCamera() {
+    isFlashOn = false;
+    updateFlashUI();
+    flashBtn.classList.add('hidden');
     if (activeStream) {
       activeStream.getTracks().forEach((track) => track.stop());
       activeStream = null;
@@ -264,9 +277,33 @@ if (photoInput) {
       });
       videoEl.srcObject = activeStream;
       camContainer.classList.remove('hidden');
+
+      const videoTrack = activeStream.getVideoTracks()[0];
+      const capabilities = videoTrack && typeof videoTrack.getCapabilities === 'function'
+        ? videoTrack.getCapabilities()
+        : {};
+      if (capabilities.torch) {
+        flashBtn.classList.remove('hidden');
+      }
+
       ocrStatus.textContent = '📷 Arahkan kamera ke label komposisi, lalu klik Ambil Foto & Scan.';
     } catch (err) {
       ocrStatus.textContent = '❌ Gagal mengakses kamera. Pastikan izin kamera diaktifkan.';
+    }
+  });
+
+  flashBtn.addEventListener('click', async () => {
+    if (!activeStream) return;
+    const videoTrack = activeStream.getVideoTracks()[0];
+    if (!videoTrack) return;
+
+    try {
+      const nextState = !isFlashOn;
+      await videoTrack.applyConstraints({ advanced: [{ torch: nextState }] });
+      isFlashOn = nextState;
+      updateFlashUI();
+    } catch (err) {
+      ocrStatus.textContent = '⚠️ Flash tidak didukung pada kamera perangkat ini.';
     }
   });
 
