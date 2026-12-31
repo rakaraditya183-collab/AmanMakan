@@ -37,6 +37,12 @@
   --am-radius-btn: 0.65rem;
   --am-shadow-soft: 0 1px 2px rgba(20, 51, 42, 0.05), 0 14px 34px -22px rgba(20, 51, 42, 0.35);
   --am-shadow-hover: 0 10px 24px rgba(15, 61, 46, 0.12);
+
+  --space-xs: clamp(0.5rem, 2vw, 0.75rem);
+  --space-sm: clamp(0.75rem, 3vw, 1rem);
+  --space-md: clamp(1rem, 4vw, 1.5rem);
+  --space-lg: clamp(1.5rem, 5vw, 2.5rem);
+  --space-xl: clamp(2rem, 6vw, 3.5rem);
 }
 
 /* ---------- Dasar & Aksesibilitas ---------- */
@@ -247,7 +253,9 @@ body.dash main > section.view-active {
   display: flex;
   justify-content: space-around;
   padding: 0.4rem 0.4rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
-  background: var(--am-surface);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
   border-top: 1px solid var(--am-line);
   box-shadow: 0 -4px 20px rgba(20, 51, 42, 0.08);
 }
@@ -256,11 +264,11 @@ body.dash main > section.view-active {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.15rem;
-  min-width: 4.5rem;
-  padding: 0.4rem 0.6rem;
+  gap: clamp(0.1rem, 1vw, 0.25rem);
+  min-width: clamp(4rem, 20vw, 5rem);
+  padding: clamp(0.4rem, 2vw, 0.6rem);
   border-radius: var(--am-radius-btn);
-  font-size: 0.8rem;
+  font-size: clamp(0.7rem, 2.5vw, 0.85rem);
   font-weight: 700;
   color: var(--am-text-muted);
   transition: background-color 0.18s ease, color 0.18s ease;
@@ -416,15 +424,22 @@ body.dash main > section.view-active {
 
 @media (max-width: 360px) {
   .dash-nav a {
-    min-width: 4rem;
-    padding: 0.4rem;
-    font-size: 0.72rem;
+    min-width: 3.6rem;
+    padding: 0.4rem 0.3rem;
+    font-size: 0.7rem;
     gap: 0.1rem;
   }
 
   .dash-nav svg {
     width: 1.2rem;
     height: 1.2rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .dash-nav a {
+    font-size: 0;
+    gap: 0;
   }
 }
 
@@ -831,56 +846,78 @@ body.dash #cek > div > :first-child > span {
 /* Chip profil alergi */
 #cek div:has(> .allergy-pill) {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
 }
 
 .allergy-pill {
   position: relative;
-  display: inline-flex;
-  flex-direction: column;
+  display: flex;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 0.35rem;
-  min-height: 7rem;
-  padding: 0.65rem 0.45rem;
-  border-radius: 0.75rem;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 0.65rem;
+  min-height: 60px;
+  padding: 0.65rem 2.6rem 0.65rem 0.85rem;
+  border-radius: 0.85rem;
   border: 1.5px solid var(--am-line);
   background-color: var(--am-surface);
   color: var(--am-text);
-  font-size: 0.82rem;
-  line-height: 1.3;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.35;
   cursor: pointer;
   user-select: none;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+  transition: background-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease, color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
 }
 
 .allergy-pill:hover {
   border-color: var(--am-primary);
   background-color: var(--am-primary-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(31, 122, 77, 0.08);
 }
 
 .allergy-pill:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 .allergy-pill .allergy-checkbox {
   position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  width: 1.05rem;
-  height: 1.05rem;
-  accent-color: var(--am-primary);
+  top: 50%;
+  right: 0.85rem;
+  transform: translateY(-50%);
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  appearance: none;
+  border: 2px solid var(--am-text-muted);
+  border-radius: 0.3rem;
+  background: transparent;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.pill-icon {
+  flex-shrink: 0;
+  width: 2.15rem;
+  height: 2.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  background: var(--am-primary-soft);
+  color: var(--am-forest);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .pill-icon svg {
-  width: 2rem;
-  height: 2rem;
+  width: 1.35rem;
+  height: 1.35rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -890,13 +927,21 @@ body.dash #cek > div > :first-child > span {
   border-color: var(--am-forest);
   color: #FFFFFF;
   font-weight: 600;
+  box-shadow: 0 4px 14px rgba(15, 61, 46, 0.24);
+}
+
+.allergy-pill:has(.allergy-checkbox:checked) .pill-icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--am-lime);
 }
 
 .allergy-pill:has(.allergy-checkbox:checked) .allergy-checkbox {
-  accent-color: #0F5132;
-  outline: 2px solid #FFFFFF;
-  outline-offset: 1px;
-  border-radius: 3px;
+  background-color: var(--am-lime);
+  border-color: var(--am-lime);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230F3D2E' stroke-width='3'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  background-size: 85% 85%;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 /* Area scan foto OCR */
