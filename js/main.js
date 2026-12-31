@@ -1,13 +1,49 @@
 // Script Navigasi Mobile, Kamus Populer & Riwayat (Anggota 4)
 
 const HISTORY_KEY = 'amanmakan_history';
-const MAX_HISTORY = 5;
 
 const ALLERGY_LABELS = {
   susu: 'Alergi Susu',
   kacang: 'Alergi Kacang/Kedelai',
   gluten: 'Alergi Gluten/Gandum',
-  anak: 'Anak-Anak (Sensitif Pewarna)'
+  telur: 'Alergi Telur',
+  seafood: 'Alergi Seafood / Ikan',
+  wijen: 'Alergi Wijen',
+  anak: 'Anak-Anak (Sensitif Pewarna)',
+  gula: 'Diet Rendah Gula',
+  mustard: 'Alergi Mustard',
+  seledri: 'Alergi Seledri',
+  jagung: 'Alergi Jagung'
+};
+
+const FALLBACK_ALLERGY_ICONS = {
+  telur: 'M12 3c4 0 6.5 5 6.5 9.5a6.5 6.5 0 1 1-13 0C5.5 8 8 3 12 3z',
+  seafood: 'M3 12s3.5-5 9.5-5c4 0 7 3 8.5 5-1.5 2-4.5 5-8.5 5-6 0-9.5-5-9.5-5zm13.5-.5h.01M3 8l2.5 4L3 16',
+  wijen: 'M12 3c2.5 2.5 3.5 5.5 3.5 8.5S14.2 19 12 21c-2.2-2-3.5-6.5-3.5-9.5S9.5 5.5 12 3zm-4.5 9c1.5 1.5 2 3.5 1.5 5.5M16.5 12c-1.5 1.5-2 3.5-1.5 5.5'
+};
+
+const SAMPLE_LABELS = {
+  snack: 'Snack Keju',
+  minuman: 'Minuman Jeruk',
+  biskuit: 'Biskuit Cokelat/Wijen',
+  mie: 'Mi Instan',
+  sosis: 'Sosis Daging',
+  esKrim: 'Es Krim',
+  saus: 'Saus Tomat',
+  permen: 'Permen Stroberi',
+  minumanEnergi: 'Minuman Energi',
+  rotiKacang: 'Roti Kacang',
+  sereal: 'Sereal Sarapan',
+  kopiKemasan: 'Kopi Kemasan',
+  nugget: 'Nugget Ayam',
+  cokelat: 'Cokelat Kacang',
+  produkDiet: 'Minuman Diet',
+  keripik: 'Keripik Keju',
+  yogurtMinum: 'Yogurt Minum',
+  snackAnakBiasa: 'Snack Anak Biasa',
+  snackAnakSehat: 'Snack Anak Sehat',
+  minumanManis: 'Minuman Manis',
+  minumanSehat: 'Minuman Sehat'
 };
 
 const DICT_GROUPS = [
@@ -77,11 +113,11 @@ const DICT_GROUPS = [
   },
   {
     id: 'penyedap-lemak',
-    label: 'Penyedap & Lemak',
+    label: 'Penyedap, Perisa & Lemak',
     tone: '#047857',
     tint: '#D1FAE5',
     icon: 'M4 12h16M7 7h10M9 17h6',
-    match: /penyedap|penguat rasa|garam|lemak/i
+    match: /penyedap|penguat rasa|perisa|garam|lemak/i
   },
   {
     id: 'stimulan-khusus',
@@ -90,6 +126,14 @@ const DICT_GROUPS = [
     tint: '#FEE2E2',
     icon: 'M13 2L4 14h7l-1 8 9-12h-7l1-8z',
     match: /stimulan|hewani|alkohol/i
+  },
+  {
+    id: 'bahan-alami',
+    label: 'Bahan & Bumbu Alami',
+    tone: '#15803D',
+    tint: '#DCFCE7',
+    icon: 'M12 21V9m0 0C12 5 8 3 4 4c0 4 2 7 8 5zm0 0c0-4 4-6 8-5 0 4-2 7-8 5z',
+    match: /bahan alami|bahan nabati|bumbu alami/i
   },
   {
     id: 'aditif-nutrisi',
@@ -173,6 +217,85 @@ function navigateToChecker(rawText, allergies) {
   requestAnimationFrame(() => {
     setTimeout(() => input?.focus(), 30);
   });
+}
+
+function formatSampleName(key) {
+  if (SAMPLE_LABELS[key]) return SAMPLE_LABELS[key];
+  return String(key)
+    .replace(/([A-Z])/g, ' $1')
+    .replace(/^./, (ch) => ch.toUpperCase())
+    .trim();
+}
+
+// Lengkapi ikon untuk profil alergi tambahan bila belum diisi oleh ui.js
+function setupMissingAllergyIcons() {
+  document.querySelectorAll('.allergy-checkbox').forEach((box) => {
+    const label = box.parentElement;
+    if (!label || label.querySelector('.pill-icon')) return;
+    const path = FALLBACK_ALLERGY_ICONS[box.value];
+    if (!path) return;
+
+    const icon = document.createElement('span');
+    icon.className = 'pill-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.innerHTML = `<svg viewBox="0 0 24 24"><path d="${path}"/></svg>`;
+    box.after(icon);
+  });
+}
+
+// Lengkapi pilihan dropdown agar seluruh contoh produk di database.js dapat diuji dari UI
+function setupSampleSelector() {
+  if (typeof sampleProducts === 'undefined' || !sampleProducts) return;
+  const keys = Object.keys(sampleProducts);
+  if (keys.length === 0) return;
+
+  const firstSampleBtn = document.querySelector('#cek button[onclick^="loadSample"]');
+  const btnGroup = firstSampleBtn ? firstSampleBtn.parentElement : null;
+  if (!btnGroup || document.getElementById('sample-select')) return;
+
+  const select = document.createElement('select');
+  select.id = 'sample-select';
+  select.setAttribute('aria-label', 'Pilih contoh produk dari database');
+  select.className =
+    'min-h-[44px] px-3 py-2 bg-white border border-emerald-200 rounded-[0.65rem] text-sm font-semibold text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 cursor-pointer';
+
+  const placeholder = document.createElement('option');
+  placeholder.value = '';
+  placeholder.textContent = `Pilih ${keys.length} Contoh Produk...`;
+  select.append(placeholder);
+
+  keys.forEach((key) => {
+    const option = document.createElement('option');
+    option.value = key;
+    option.textContent = formatSampleName(key);
+    select.append(option);
+  });
+
+  select.addEventListener('change', () => {
+    const key = select.value;
+    if (!key) return;
+    if (typeof window.loadSample === 'function') {
+      window.loadSample(key);
+    } else {
+      const input = document.getElementById('ingredients-input');
+      if (input && sampleProducts[key]) {
+        input.value = sampleProducts[key];
+      }
+    }
+    const input = document.getElementById('ingredients-input');
+    input?.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+
+  btnGroup.addEventListener('click', (event) => {
+    const btn = event.target.closest('button[onclick^="loadSample"]');
+    if (!btn) return;
+    const match = btn.getAttribute('onclick')?.match(/loadSample\(['"]([^'"]+)['"]\)/);
+    if (match && keys.includes(match[1])) {
+      select.value = match[1];
+    }
+  });
+
+  btnGroup.append(select);
 }
 
 // 1. Navigasi Menu Mobile (Fallback & Aksesibilitas)
@@ -567,7 +690,7 @@ function setupHistoryActions() {
 
   clearBtn?.addEventListener('click', () => {
     if (getHistory().length === 0) return;
-    if (!window.confirm('Hapus semua riwayat pengecekan terakhir?')) return;
+    if (!window.confirm('Hapus semua riwayat pengecekan?')) return;
     try {
       localStorage.removeItem(HISTORY_KEY);
     } catch {
@@ -585,6 +708,8 @@ function setupHistoryActions() {
 
 document.addEventListener('DOMContentLoaded', () => {
   setupMobileMenu();
+  setupMissingAllergyIcons();
+  setupSampleSelector();
   renderDictionary();
   setupDictionaryFiltersAndActions();
   renderHistory();
