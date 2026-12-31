@@ -1393,3 +1393,36 @@ const sampleProducts = {
   minumanManis: 'Air, gula, sirup jagung tinggi fruktosa (HFCS), asam sitrat (E330), natrium benzoat (E211), aspartam (E951), biru berlian (E133), perisa sintetik.',
   minumanSehat: 'Air, ekstrak teh hijau, madu, vitamin C (asam askorbat E300), pewarna alami klorofil (E140).'
 };
+
+const familyProfiles = [
+  {
+    id: 'anak_alergi_susu_kacang',
+    name: 'Anak Alergi Susu & Kacang',
+    desc: 'Otomatis mendeteksi susu sapi, keju, krimer, kacang tanah, kacang pohon, dan kedelai.',
+    allergyTags: ['susu', 'kacang', 'anak']
+  },
+  {
+    id: 'diet_rendah_gula',
+    name: 'Diet Rendah Gula / Diabetes',
+    desc: 'Fokus memantau gula tambahan, sirup glukosa, HFCS, dan pemanis buatan.',
+    allergyTags: ['gula']
+  },
+  {
+    id: 'anak_sensitif_aditif',
+    name: 'Anak Sensitif Pewarna & Pengawet',
+    desc: 'Memantau pewarna sintetis, pengawet, pemanis buatan, dan stimulan seperti kafein.',
+    allergyTags: ['anak']
+  },
+  {
+    id: 'bebas_gluten_telur',
+    name: 'Bebas Gluten & Telur',
+    desc: 'Cocok untuk penderita celiac atau alergi gandum dan telur.',
+    allergyTags: ['gluten', 'telur']
+  },
+  {
+    id: 'alergi_seafood_wijen',
+    name: 'Alergi Seafood & Wijen',
+    desc: 'Mendeteksi ikan, udang, kerang, terasi, serta biji dan minyak wijen.',
+    allergyTags: ['seafood', 'wijen']
+  }
+];
