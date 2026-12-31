@@ -93,7 +93,7 @@ const ingredientsDB = [
     level: 'waspada',
 
 
-    riskScore: 5,
+    riskScore: 7,
 
 
 
@@ -478,7 +478,7 @@ const ingredientsDB = [
     level: 'waspada',
 
 
-    riskScore: 5,
+    riskScore: 7,
 
 
 
@@ -878,7 +878,7 @@ const ingredientsDB = [
     level: 'bahaya',
 
 
-    riskScore: 8,
+    riskScore: 9,
 
 
 
@@ -1151,7 +1151,7 @@ const ingredientsDB = [
     level: 'waspada',
 
 
-    riskScore: 5,
+    riskScore: 4,
 
 
 
