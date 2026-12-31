@@ -125,7 +125,10 @@ window.addEventListener('load', () => {
     });
     n.unknown = n.total - n.ok - n.warn - n.bad;
     stats.hidden = n.total === 0;
-    cards.forEach(([key, num]) => { num.textContent = n[key]; });
+    cards.forEach(([key, num]) => {
+      num.textContent = n[key];
+      num.parentElement.hidden = n[key] === 0;
+    });
   };
   new MutationObserver(count).observe(history, { childList: true, subtree: true });
   addEventListener('load', count);
@@ -392,4 +395,14 @@ addEventListener('load', () => {
     watcher.observe(list, { childList: true });
   });
   watcher.observe(list, { childList: true });
+})();
+
+// Urutan Beranda: hero, 3 langkah, keterangan warna, ringkasan riwayat
+(() => {
+  const hero = document.getElementById('hero');
+  if (!hero) return;
+  ['.how', '.legend', '.stats'].forEach(sel => {
+    const el = hero.querySelector(sel);
+    if (el) hero.append(el);
+  });
 })();
