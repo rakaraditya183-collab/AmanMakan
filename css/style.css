@@ -428,58 +428,6 @@ body.dash main > section.view-active {
   }
 }
 
-/* ---------- Dark Mode ---------- */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --am-paper: #0F1F19;
-    --am-surface: #1A2E24;
-    --am-surface-soft: #14261E;
-    --am-text: #E8F5EE;
-    --am-text-muted: #A8BBAF;
-    --am-line: #2A3D34;
-
-    --am-primary-soft: #1A3D2E;
-    --am-ok: #3FBF7A;
-    --am-warn: #F5C847;
-    --am-warn-bg: #332A12;
-    --am-warn-border: #6B5620;
-    --am-warn-text: #FDE68A;
-    --am-bad: #FF6B82;
-    --am-bad-bg: #3B1A22;
-    --am-bad-border: #7A2E3F;
-    --am-bad-text: #FECDD3;
-  }
-
-  html,
-  body,
-  body.dash {
-    background-color: var(--am-paper);
-    color: var(--am-text);
-  }
-
-  .bg-white {
-    background-color: var(--am-surface) !important;
-  }
-
-  .stat b,
-  .guide b,
-  .label-head,
-  .result-card h4,
-  #dictionary-list > div h3 {
-    color: var(--am-text);
-  }
-
-  .guide-ok {
-    background: #173326;
-    border-color: #26523D;
-  }
-
-  .guide-ok > span {
-    background: #224D39;
-    color: #86EFAC;
-  }
-}
-
 /* ---------- Hero / Dashboard ---------- */
 body.dash #hero > div:first-child {
   width: calc(100% - 2rem);
