@@ -8,11 +8,11 @@ Sub-Tema: **Pelayanan Masyarakat (Public Service)**.
 
 ## Fitur Utama
 1. **Scan Foto & Buka Kamera Langsung (OCR):** Membaca teks label komposisi makanan langsung dari unggahan foto maupun kamera perangkat (`Buka Kamera` → `Ambil Foto & Scan`) menggunakan **Tesseract.js** (`ind+eng`) di sisi browser tanpa mengirim gambar ke server, lengkap dengan deteksi tabel nilai gizi dan benda non-pangan.
-2. **Detektor Profil Alergi & Zat Tambahan:** Mencocokkan daftar bahan terhadap **48 entri kamus bahan** di database (alergen susu, kacang/kedelai, gluten/gandum, telur, seafood, wijen, mustard, seledri, jagung, gula tersembunyi, pengawet, pewarna sintetis, pemanis buatan, lemak olahan, stimulan, hingga aditif kode E-number) dengan 4 pilihan profil di antarmuka (**Alergi Susu**, **Alergi Kacang/Kedelai**, **Alergi Gluten/Gandum**, dan **Anak-Anak/Sensitif Pewarna**).
-3. **Contoh Produk 1-Klik:** Tersedia tombol cepat **Snack Keju** dan **Minuman Jeruk** pada halaman Cek Komposisi (didukung 17 preset contoh produk di `js/database.js`) untuk mencoba analisis secara instan.
-4. **Indikator Keamanan & Dashboard:** Ringkasan status yang jelas (**Relatif Aman**, **Perlu Dibatasi**, **Tidak Disarankan / Pemicu Alergi**) disertai tampilan dashboard responsif dan statistik ringkas riwayat di Beranda.
-5. **Kamus Istilah Kemasan Populer (`#kamus`):** Menampilkan seluruh daftar bahan, alergen, dan kode E-number yang tersebar ke dalam **11 kelompok kategori** (Susu, Kacang & Kedelai, Gluten, Telur & Seafood, Alergen Lain, Gula & Pemanis, Pewarna, Pengawet, Penyedap & Lemak, Stimulan & Khusus, serta Aditif & Nutrisi), lengkap dengan pencarian semua alias/kode E-number dan tombol **Uji di Cek Komposisi**.
-6. **Bagikan ke WhatsApp & Riwayat (`#riwayat`):** Kirim ringkasan hasil pengecekan ke WhatsApp (`wa.me`) dan simpan hingga **5 riwayat pengecekan terakhir** secara otomatis di `localStorage` (`amanmakan_history`) tanpa duplikasi berulang, lengkap dengan tombol **Cek Ulang** (memulihkan komposisi beserta profil alergi), **Hapus** satuan, dan **Hapus Semua Riwayat**.
+2. **Detektor Profil Alergi & Zat Tambahan:** Mencocokkan daftar bahan terhadap **56 entri kamus bahan** di database (alergen susu, kacang/kedelai, gluten/gandum, telur, seafood, wijen, mustard, seledri, jagung, gula tersembunyi, pengawet, pewarna sintetis, perisa buatan, pemanis buatan, lemak olahan, stimulan, hingga aditif kode E-number) dengan **7 pilihan profil alergi** di antarmuka (**Alergi Susu**, **Alergi Kacang/Kedelai**, **Alergi Gluten/Gandum**, **Alergi Telur**, **Alergi Seafood / Ikan**, **Alergi Wijen**, dan **Anak-Anak/Sensitif Pewarna**).
+3. **21 Contoh Produk Siap Uji:** Tersedia 2 tombol cepat (**Snack Keju** dan **Minuman Jeruk**) serta menu pilihan lengkap untuk menguji seluruh **21 contoh produk** dari `js/database.js` (termasuk biskuit, mi instan, sosis, es krim, saus, permen, minuman energi, kopi kemasan, nugget, cokelat, produk diet, keripik, yogurt minum, hingga perbandingan produk anak/minuman sehat).
+4. **Indikator Keamanan, Saran Alternatif & Dashboard:** Ringkasan status yang jelas (**Relatif Aman**, **Perlu Dibatasi**, **Tidak Disarankan / Pemicu Alergi**), saran alternatif yang lebih aman, label khusus seperti **Ramah Anak**, serta tampilan dashboard responsif dan statistik ringkas riwayat di Beranda.
+5. **Kamus Istilah Kemasan Populer (`#kamus`):** Menampilkan seluruh **56 istilah bahan, alergen, dan kode E-number** yang tersebar ke dalam **12 kelompok kategori** (Susu, Kacang & Kedelai, Gluten, Telur & Seafood, Alergen Lain, Gula & Pemanis, Pewarna, Pengawet, Penyedap, Perisa & Lemak, Stimulan & Khusus, Bahan & Bumbu Alami, serta Aditif & Nutrisi), lengkap dengan pencarian semua alias/kode E-number dan tombol **Uji di Cek Komposisi**.
+6. **Bagikan ke WhatsApp & Riwayat (`#riwayat`):** Kirim ringkasan hasil pengecekan ke WhatsApp (`wa.me`) dan simpan riwayat pengecekan secara otomatis di `localStorage` (`amanmakan_history`, tanpa batas jumlah dan bebas duplikasi berulang), lengkap dengan tombol **Cek Ulang** (memulihkan komposisi beserta profil alergi), **Hapus** satuan, dan **Hapus Semua Riwayat**.
 
 ## Panduan Indikator Keamanan
 - 🟢 **Aman:** Bahan umum atau bahan tambahan pangan yang relatif aman dikonsumsi dalam batas wajar.
@@ -26,10 +26,10 @@ AmanMakan/
 ├── css/
 │   └── style.css     # Desain tema Clean Health-Tech Dashboard & animasi UI
 ├── js/
-│   ├── database.js   # Database 48 kelompok bahan/alergen/kode E & 17 contoh produk
+│   ├── database.js   # Database 56 kelompok bahan/alergen/kode E, 21 contoh produk & 5 profil keluarga
 │   ├── analyzer.js   # Logika kamera langsung, OCR Tesseract.js, analisis & share WhatsApp
-│   ├── main.js       # Menu mobile, kamus populer terkelompok & manajemen riwayat (localStorage)
-│   └── ui.js         # Mode dashboard, pratinjau chip bahan, tampilan kamus & statistik riwayat
+│   ├── main.js       # Menu mobile, kamus populer 12 kategori, pilihan 21 contoh & riwayat
+│   └── ui.js         # Mode dashboard, pratinjau chip bahan, tampilan ringkas hasil & statistik
 └── README.md         # Dokumentasi proyek
 ```
 
@@ -45,9 +45,9 @@ AmanMakan/
 2. Buka folder proyek di VS Code, lalu jalankan menggunakan ekstensi **Live Server** (`http://127.0.0.1` / `localhost`) agar fitur **Buka Kamera** diizinkan oleh browser (membuka lewat `file://` dapat memblokir akses kamera pada sebagian browser).
 3. Pastikan perangkat terhubung ke internet saat membuka halaman agar **Tailwind CSS CDN**, **Google Fonts (`Plus Jakarta Sans`)**, dan pustaka **Tesseract.js** termuat dengan baik.
 4. Uji alur utama:
-   - Buka menu **Cek Komposisi**, pilih profil alergi, klik **Contoh: Snack Keju**, unggah foto label, atau gunakan **Buka Kamera** → **Ambil Foto & Scan**, lalu klik **Analisis Keamanan Bahan**.
-   - Buka menu **Kamus Bahan**, uji filter kelompok kategori (misalnya *Susu*, *Pewarna*, *Pengawet*, *Gula & Pemanis*), ketik kata kunci (misalnya `whey`, `E102`, `HFCS`), dan uji tombol **Uji di Cek Komposisi**.
-   - Buka menu **Riwayat**, pastikan hasil pengecekan tersimpan (maksimal 5 dan tidak menumpuk duplikat saat klik analisis ulang), lalu uji tombol **Cek Ulang**, **Hapus**, dan **Hapus Semua Riwayat**.
+   - Buka menu **Cek Komposisi**, pilih profil alergi (termasuk **Alergi Telur**, **Alergi Seafood / Ikan**, dan **Alergi Wijen**), klik **Contoh: Snack Keju** atau pilih salah satu dari **21 Contoh Produk** di menu dropdown, unggah foto label, atau gunakan **Buka Kamera** → **Ambil Foto & Scan**, lalu klik **Analisis Keamanan Bahan**.
+   - Buka menu **Kamus Bahan**, uji filter kelompok kategori (misalnya *Susu*, *Pewarna*, *Pengawet*, *Gula & Pemanis*, *Bahan & Bumbu Alami*), ketik kata kunci (misalnya `whey`, `E102`, `HFCS`), dan uji tombol **Uji di Cek Komposisi**.
+   - Buka menu **Riwayat**, pastikan hasil pengecekan tersimpan tanpa duplikat saat klik analisis ulang, lalu uji tombol **Cek Ulang**, **Hapus**, dan **Hapus Semua Riwayat**.
 
 ## Catatan Penggunaan AI & Disclaimer
 - Proyek ini memanfaatkan bantuan AI sebagai alat bantu pengembangan struktur kode dan telah ditinjau, disesuaikan, serta dipahami oleh seluruh anggota tim.

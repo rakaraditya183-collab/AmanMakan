@@ -135,9 +135,31 @@
               <input type="checkbox" value="gluten" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> Alergi Gluten/Gandum
             </label>
             <label class="allergy-pill flex items-center gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 hover:border-emerald-300 cursor-pointer shadow-sm">
+              <input type="checkbox" value="telur" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> Alergi Telur
+            </label>
+            <label class="allergy-pill flex items-center gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 hover:border-emerald-300 cursor-pointer shadow-sm">
+              <input type="checkbox" value="seafood" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> Alergi Seafood / Ikan
+            </label>
+            <label class="allergy-pill flex items-center gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 hover:border-emerald-300 cursor-pointer shadow-sm">
+              <input type="checkbox" value="wijen" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> Alergi Wijen
+            </label>
+            <label class="allergy-pill flex items-center gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 hover:border-emerald-300 cursor-pointer shadow-sm">
               <input type="checkbox" value="anak" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> Anak-Anak (Sensitif Pewarna)
             </label>
           </div>
+        </div>
+
+        <!-- Nama Produk (Opsional) -->
+        <div class="bg-white p-4 rounded-xl border border-slate-200">
+          <label for="product-name" class="text-sm font-semibold text-slate-700">
+            Nama Produk (Opsional):
+          </label>
+          <input
+            id="product-name"
+            type="text"
+            placeholder="Contoh: Biskuit Oreo, Indomie Goreng, dll."
+            class="w-full mt-2 px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+          />
         </div>
 
         <!-- Upload Foto OCR + Input Teks -->
@@ -246,11 +268,9 @@
     </div>
   </footer>
 
-  <!-- Tesseract.js CDN untuk Scan Foto Komposisi -->
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
   <script src="js/database.js"></script>
   <script src="js/analyzer.js?v=2"></script>
-  <script src="js/main.js?v=2"></script>
+  <script src="js/main.js?v=3"></script>
   <script src="js/ui.js?v=18"></script>
 </body>
 </html>
