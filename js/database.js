@@ -23,7 +23,7 @@ const ingredientsDB = [
     name: 'Kasein / Whey / Susu Sapi',
     category: 'Alergen Susu',
     allergyTag: 'susu',
-    alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
+    alt: 'Alternatif: pilih susu nabati seperti susu kedelai, susu almond, atau susu oat.',
 
     level: 'waspada',
 
@@ -319,7 +319,7 @@ const ingredientsDB = [
     name: 'Aspartam / Pemanis Buatan',
     category: 'Pemanis Buatan',
     allergyTag: 'anak',
-    alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
+    alt: 'Alternatif: pilih produk dengan pemanis alami seperti stevia, madu, atau tanpa pemanis tambahan.',
 
     level: 'waspada',
 
@@ -349,7 +349,7 @@ const ingredientsDB = [
     name: 'Gula Tersembunyi (HFCS / Dekstrosa / Maltodekstrin)',
     category: 'Gula Tersembunyi',
     allergyTag: 'none',
-    alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
+    alt: 'Alternatif: pilih produk berlabel tanpa gula tambahan (unsweetened) atau air mineral.',
 
     level: 'waspada',
 
@@ -538,7 +538,7 @@ const ingredientsDB = [
     name: 'Kafein / Ekstrak Kopi / Guarana',
     category: 'Stimulan',
     allergyTag: 'anak',
-    alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
+    alt: 'Alternatif: pilih air putih, susu, atau teh herbal bebas kafein (terutama untuk anak).',
 
     level: 'waspada',
 
@@ -561,7 +561,7 @@ const ingredientsDB = [
     name: 'Lemak Terhidrogenasi / Margarin',
     category: 'Lemak Olahan',
     allergyTag: 'none',
-    alt: 'Alternatif: pilih produk dengan bahan alami atau konsumsi dalam jumlah wajar.',
+    alt: 'Alternatif: pilih makanan yang dipanggang/kukus atau menggunakan minyak zaitun/kelapa.',
 
     level: 'waspada',
 
