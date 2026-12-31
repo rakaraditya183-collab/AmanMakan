@@ -313,3 +313,83 @@ addEventListener('load', () => {
   addEventListener('load', toggle);
   toggle();
 })();
+
+// Hasil analisis ringkas: satu baris per bahan, detail dibuka saat diklik (tampilan saja)
+(() => {
+  const list = document.getElementById('result-cards');
+  const desc = document.getElementById('summary-desc');
+  if (!list || !desc) return;
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  };
+  const info = make('div', 'sum-info');
+  desc.after(info);
+
+  const build = () => {
+    info.replaceChildren();
+    const cards = [...list.querySelectorAll(':scope > .result-card')].filter(c => !c.classList.contains('col-span-full'));
+    list.classList.toggle('compact', cards.length > 0);
+    if (!cards.length) return;
+
+    const allergens = new Set();
+    const safe = [];
+    const attention = [];
+    const notes = new Map();
+    cards.forEach(card => {
+      const [head, name, ...rest] = card.children;
+      const category = head.firstElementChild.textContent;
+      if (/^alergen/i.test(category)) allergens.add(category.replace(/^alergen\s*/i, ''));
+      card.querySelectorAll('.result-note').forEach(p => {
+        notes.set(p.textContent, [...(notes.get(p.textContent) || []), p]);
+      });
+      const badge = head.lastElementChild;
+      (badge.textContent.includes('Aman') ? safe : attention).push(card);
+
+      const details = make('details', 'row');
+      const summary = make('summary');
+      const title = make('span', 'row-title');
+      title.append(name, make('small', '', category));
+      summary.append(title, badge);
+      details.append(summary, ...rest);
+      // bahan pemicu alergi langsung terbuka
+      details.open = card.classList.contains('bg-rose-50');
+      card.replaceChildren(details);
+    });
+
+    // catatan yang sama di banyak kartu cukup ditampilkan sekali
+    const shared = [...notes.values()].filter(ps => ps.length > 1).map(ps => {
+      const first = ps[0].cloneNode(true);
+      ps.forEach(p => p.remove());
+      return first;
+    });
+
+    if (attention.length) list.prepend(make('h4', 'group-title', 'Perlu diperhatikan'));
+    if (safe.length) {
+      const group = make('details', 'safe-group');
+      group.append(make('summary', '', `${safe.length} bahan berstatus aman`), ...safe);
+      list.append(group);
+    }
+    if (shared.length) {
+      const box = make('div', 'shared-notes');
+      box.append(make('b', '', 'Catatan umum'), ...shared);
+      list.append(box);
+    }
+
+    if (allergens.size) {
+      const line = make('p', 'allergens', 'Mengandung alergen:');
+      allergens.forEach(a => line.append(make('span', '', a)));
+      info.append(line);
+    }
+    info.append(make('p', '', `${attention.length} perlu diperhatikan · ${safe.length} aman`));
+  };
+
+  const watcher = new MutationObserver(() => {
+    watcher.disconnect();
+    build();
+    watcher.observe(list, { childList: true });
+  });
+  watcher.observe(list, { childList: true });
+})();
