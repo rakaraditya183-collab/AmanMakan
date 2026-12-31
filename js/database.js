@@ -319,6 +319,8 @@ const ingredientsDB = [
     name: 'Aspartam / Pemanis Buatan',
     category: 'Pemanis Buatan',
     allergyTag: 'anak',
+    specialLabel: 'Batasi untuk Anak & Ibu Hamil',
+    badges: ['batasi_anak', 'ibu_hamil'],
     alt: 'Alternatif: pilih produk dengan pemanis alami seperti stevia, madu, atau tanpa pemanis tambahan.',
 
     level: 'waspada',
@@ -538,6 +540,8 @@ const ingredientsDB = [
     name: 'Kafein / Ekstrak Kopi / Guarana',
     category: 'Stimulan',
     allergyTag: 'anak',
+    specialLabel: 'Tidak Ramah Anak & Ibu Hamil',
+    badges: ['batasi_anak', 'ibu_hamil'],
     alt: 'Alternatif: pilih air putih, susu, atau teh herbal bebas kafein (terutama untuk anak).',
 
     level: 'waspada',
@@ -867,6 +871,8 @@ const ingredientsDB = [
     name: 'Antioksidan Sintetis (BHA / BHT)',
     category: 'Pengawet & Antioksidan',
     allergyTag: 'anak',
+    specialLabel: 'Hindari untuk Anak & Ibu Hamil',
+    badges: ['batasi_anak', 'ibu_hamil'],
     alt: 'Alternatif: pilih produk dengan antioksidan alami seperti Vitamin E (tokoferol) atau Vitamin C.',
 
     level: 'bahaya',
