@@ -369,16 +369,14 @@ if (analyzeBtn) {
       Menganalisis...
     `;
 
-    setTimeout(() => {
-      try {
-        const selectedAllergies = Array.from(document.querySelectorAll('.allergy-checkbox:checked')).map((el) => el.value);
-        const resultSection = document.getElementById('analysis-result');
-        const resultCards = document.getElementById('result-cards');
-        const summaryBanner = document.getElementById('summary-banner');
-        const summaryTitle = document.getElementById('summary-title');
-        const summaryDesc = document.getElementById('summary-desc');
+    const runLocalDatabaseAnalysis = (rawTextVal, selectedAllergies) => {
+      const resultSection = document.getElementById('analysis-result');
+      const resultCards = document.getElementById('result-cards');
+      const summaryBanner = document.getElementById('summary-banner');
+      const summaryTitle = document.getElementById('summary-title');
+      const summaryDesc = document.getElementById('summary-desc');
 
-        resultCards.innerHTML = '';
+      resultCards.innerHTML = '';
 
         // Cek apakah input mengandung kata kunci benda/bahan yang tidak dapat dimakan
         const matchedNonEdible = nonEdibleKeywords.filter((kw) => matchKeyword(rawText, kw));
@@ -531,6 +529,52 @@ if (analyzeBtn) {
 
         if (typeof window.saveHistory === 'function') {
           window.saveHistory(summaryTitle.textContent, foundNames);
+        }
+    };
+
+    setTimeout(async () => {
+      try {
+        const selectedAllergies = Array.from(document.querySelectorAll('.allergy-checkbox:checked')).map((el) => el.value);
+        const resultSection = document.getElementById('analysis-result');
+        const resultCards = document.getElementById('result-cards');
+        const summaryBanner = document.getElementById('summary-banner');
+        const summaryTitle = document.getElementById('summary-title');
+        const summaryDesc = document.getElementById('summary-desc');
+
+        resultCards.innerHTML = '';
+
+        // Cek apakah input mengandung kata kunci benda/bahan yang tidak dapat dimakan
+        const matchedNonEdible = nonEdibleKeywords.filter((kw) => matchKeyword(rawText, kw));
+        if (matchedNonEdible.length > 0) {
+          summaryBanner.className = 'p-5 rounded-2xl border bg-rose-100 border-rose-400 text-rose-950 flex flex-col md:flex-row md:items-center justify-between gap-4';
+          summaryTitle.textContent = 'Tidak Dapat Dimakan (Bukan Makanan)';
+          summaryDesc.textContent = `Terdeteksi unsur non-pangan (${matchedNonEdible.join(', ')}). Produk atau benda ini tidak aman untuk dikonsumsi.`;
+          resultCards.innerHTML = `
+            <div class="result-card p-5 rounded-2xl border bg-rose-50 border-rose-300 space-y-2 col-span-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase text-rose-600">Non-Pangan / Tidak Dapat Dimakan</span>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white shadow-sm shrink-0">⛔ Dilarang Konsumsi</span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-lg">Bukan Bahan Makanan</h4>
+              <p class="text-sm text-slate-700">Terdeteksi kata kunci non-pangan: <span class="font-semibold">${escapeHtml(matchedNonEdible.join(', '))}</span>. Pastikan Anda memindai label komposisi makanan atau minuman.</p>
+            </div>
+          `;
+          lastShareText = encodeURIComponent(
+            `*Hasil Cek AmanMakan*\nStatus: ${summaryTitle.textContent}\n⛔ Terdeteksi unsur non-pangan: ${matchedNonEdible.join(', ')}`
+          );
+          resultSection.classList.remove('hidden');
+          resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          return;
+        }
+
+        if (typeof window.runPrimaryAiAnalysis === 'function') {
+          await window.runPrimaryAiAnalysis(
+            ingredientsInput.value.trim(),
+            selectedAllergies,
+            () => runLocalDatabaseAnalysis(rawText, selectedAllergies)
+          );
+        } else {
+          runLocalDatabaseAnalysis(rawText, selectedAllergies);
         }
       } catch (err) {
         console.error('Error saat analisis:', err);

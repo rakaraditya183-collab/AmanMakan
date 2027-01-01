@@ -267,6 +267,234 @@
     }
   }
 
+  function matchLocalDatabase(namaBahan, selectedAllergies) {
+    const db = Array.isArray(window.ingredientsDatabase) ? window.ingredientsDatabase : [];
+    const lowerNama = String(namaBahan || '').toLowerCase();
+    if (!lowerNama || db.length === 0) return null;
+
+    for (const entry of db) {
+      const keywords = Array.isArray(entry.keywords) ? entry.keywords : [entry.name];
+      const matched = keywords.some((kw) => {
+        const lowerKw = String(kw || '').toLowerCase().trim();
+        return lowerKw && (lowerNama.includes(lowerKw) || lowerKw.includes(lowerNama));
+      });
+      if (matched) {
+        const isAllergyMatch =
+          entry.allergyType &&
+          selectedAllergies.includes(String(entry.allergyType).toLowerCase());
+        return { entry, isAllergyMatch };
+      }
+    }
+    return null;
+  }
+
+  function renderPrimaryAiResults(data, selectedAllergies) {
+    const resultSection = document.getElementById('analysis-result');
+    const resultCards = document.getElementById('result-cards');
+    const summaryBanner = document.getElementById('summary-banner');
+    const summaryTitle = document.getElementById('summary-title');
+    const summaryDesc = document.getElementById('summary-desc');
+
+    const bahanList = Array.isArray(data?.bahan) ? data.bahan : [];
+    const sinyalGulaList = Array.isArray(data?.sinyal_gula_tersembunyi)
+      ? data.sinyal_gula_tersembunyi
+      : [];
+
+    let hasAllergy = false;
+    let hasWarning = false;
+    const foundNames = [];
+
+    if (resultCards) {
+      resultCards.replaceChildren();
+    }
+
+    bahanList.forEach((item) => {
+      const nama = item.nama || 'Bahan tidak diketahui';
+      foundNames.push(nama);
+
+      const localMatch = matchLocalDatabase(nama, selectedAllergies);
+      const aiAllergyMatch = matchesUserAllergy(item.alergen, selectedAllergies);
+      const hiddenSugar = isHiddenSugar(nama, sinyalGulaList);
+
+      let statusLevel = 'aman'; // 'alergi' | 'bahaya' | 'aman'
+      if (aiAllergyMatch || localMatch?.isAllergyMatch || localMatch?.entry?.level === 'danger') {
+        statusLevel = 'alergi';
+        hasAllergy = true;
+      } else if (
+        localMatch?.entry?.level === 'warning' ||
+        hiddenSugar ||
+        item.kategori === 'gula' ||
+        item.kategori === 'pengawet' ||
+        item.kategori === 'pewarna'
+      ) {
+        statusLevel = 'bahaya';
+        hasWarning = true;
+      }
+
+      if (resultCards) {
+        const card = document.createElement('div');
+        if (statusLevel === 'alergi') {
+          card.className = 'result-card p-5 rounded-2xl border bg-rose-50 border-rose-300 space-y-2';
+        } else if (statusLevel === 'bahaya') {
+          card.className = 'result-card p-5 rounded-2xl border bg-amber-50 border-amber-300 space-y-2';
+        } else {
+          card.className = 'result-card p-5 rounded-2xl border bg-emerald-50/70 border-emerald-200 space-y-2';
+        }
+
+        const header = document.createElement('div');
+        header.className = 'flex flex-wrap items-center justify-between gap-2';
+
+        const title = document.createElement('h4');
+        title.className = 'font-bold text-slate-900 text-base';
+        title.textContent = nama;
+
+        const badges = document.createElement('div');
+        badges.className = 'flex flex-wrap gap-1.5';
+
+        const statusBadge = document.createElement('span');
+        if (statusLevel === 'alergi') {
+          statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white';
+          statusBadge.textContent = 'Alergi';
+        } else if (statusLevel === 'bahaya') {
+          statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-white';
+          statusBadge.textContent = 'Perlu Diwaspadai';
+        } else {
+          statusBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white';
+          statusBadge.textContent = 'Aman';
+        }
+        badges.appendChild(statusBadge);
+
+        const catBadge = document.createElement('span');
+        catBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white text-slate-700 border border-slate-200';
+        catBadge.textContent = CATEGORY_LABELS[item.kategori] || 'Tidak Diketahui';
+        badges.appendChild(catBadge);
+
+        if (hiddenSugar) {
+          const sugarBadge = document.createElement('span');
+          sugarBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pink-100 text-pink-800';
+          sugarBadge.textContent = 'Gula Tersembunyi';
+          badges.appendChild(sugarBadge);
+        }
+
+        if (item.alergen) {
+          const allergenBadge = document.createElement('span');
+          allergenBadge.className = aiAllergyMatch
+            ? 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800'
+            : 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800';
+          allergenBadge.textContent = `Alergen: ${item.alergen}`;
+          badges.appendChild(allergenBadge);
+        }
+
+        header.appendChild(title);
+        header.appendChild(badges);
+
+        const desc = document.createElement('p');
+        desc.className = 'text-sm text-slate-700 leading-relaxed';
+        desc.textContent = item.penjelasan || '';
+
+        card.appendChild(header);
+        card.appendChild(desc);
+        resultCards.appendChild(card);
+      }
+    });
+
+    if (summaryBanner && summaryTitle && summaryDesc) {
+      if (hasAllergy) {
+        summaryBanner.className = 'p-5 rounded-2xl border bg-rose-50 border-rose-300 text-rose-900 flex flex-col md:flex-row md:items-center justify-between gap-4';
+        summaryTitle.textContent = 'Alergi / Perlu Dihindari';
+      } else if (hasWarning) {
+        summaryBanner.className = 'p-5 rounded-2xl border bg-amber-50 border-amber-300 text-amber-900 flex flex-col md:flex-row md:items-center justify-between gap-4';
+        summaryTitle.textContent = 'Perlu Diwaspadai / Batasi';
+      } else {
+        summaryBanner.className = 'p-5 rounded-2xl border bg-emerald-50 border-emerald-300 text-emerald-900 flex flex-col md:flex-row md:items-center justify-between gap-4';
+        summaryTitle.textContent = 'Aman (Berdasarkan Database Lokal)';
+      }
+
+      const ringkasan = data?.ringkasan_temuan || 'Analisis AI selesai.';
+      summaryDesc.textContent = `${ringkasan} (Indikator status dicocokkan dengan database lokal & profil alergi, bukan klaim medis mutlak.)`;
+    }
+
+    if (aiNote) {
+      aiNote.textContent =
+        data?.catatan ||
+        'Penjelasan ini bersifat edukasi awal dan bukan pengganti label asli kemasan atau saran medis.';
+    }
+
+    if (resultSection) {
+      resultSection.classList.remove('hidden');
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    if (typeof window.saveHistory === 'function' && summaryTitle) {
+      window.saveHistory(summaryTitle.textContent, foundNames);
+    }
+  }
+
+  window.runPrimaryAiAnalysis = async function (komposisi, selectedAllergies, localFallbackFn) {
+    if (isRequesting) return;
+
+    const text = String(komposisi || '').trim();
+    if (!text) return;
+
+    if (text.length > 3000) {
+      setAiStatus('Komposisi terlalu panjang untuk AI (>3000 karakter). Menampilkan analisis database lokal.', 'error');
+      if (typeof localFallbackFn === 'function') localFallbackFn();
+      return;
+    }
+
+    const resultSection = document.getElementById('analysis-result');
+    const summaryTitle = document.getElementById('summary-title');
+    const summaryDesc = document.getElementById('summary-desc');
+    const summaryBanner = document.getElementById('summary-banner');
+
+    if (summaryBanner && summaryTitle && summaryDesc && resultSection) {
+      summaryBanner.className = 'p-5 rounded-2xl border bg-slate-50 border-slate-300 text-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4';
+      summaryTitle.textContent = 'Menganalisis dengan AI...';
+      summaryDesc.textContent = 'Mohon tunggu, sedang memproses penjelasan bahan dan mencocokkan indikator database lokal.';
+      resultSection.classList.remove('hidden');
+    }
+
+    isRequesting = true;
+    aiBtn.disabled = true;
+    aiBtn.classList.add('opacity-60', 'cursor-not-allowed');
+    setAiStatus('Memuat penjelasan AI... (maksimal 20 detik)', 'loading');
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), AI_TIMEOUT_MS);
+
+    try {
+      const response = await fetch(AI_WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ komposisi: text }),
+        signal: controller.signal
+      });
+
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result || !Array.isArray(result.bahan) || result.bahan.length === 0) {
+        const errMsg = result?.error || 'Penjelasan AI tidak tersedia atau kosong.';
+        throw new Error(errMsg);
+      }
+
+      renderPrimaryAiResults(result, selectedAllergies || getSelectedAllergies());
+      setAiStatus('Penjelasan AI berhasil dimuat.', 'idle');
+    } catch (err) {
+      const reason =
+        err?.name === 'AbortError'
+          ? 'Permintaan AI melebihi batas waktu 20 detik.'
+          : (err?.message || 'Gagal memuat penjelasan AI.');
+      setAiStatus(`${reason} Menampilkan analisis cadangan dari database lokal.`, 'error');
+      if (typeof localFallbackFn === 'function') {
+        localFallbackFn();
+      }
+    } finally {
+      clearTimeout(timeoutId);
+      isRequesting = false;
+      aiBtn.disabled = false;
+      aiBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+    }
+  };
+
   aiBtn.addEventListener('click', handleAiExplain);
 
   if (ingredientsInput) {
