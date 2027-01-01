@@ -68,9 +68,9 @@
             </a>
           </div>
           <div class="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs font-medium text-slate-500">
-            <span>✓ Scan Foto OCR</span>
+            <span>✓ Scan Barcode Kemasan</span>
+            <span>✓ Data Open Food Facts</span>
             <span>✓ Deteksi Profil Alergi</span>
-            <span>✓ Bahasa Mudah Dipahami</span>
           </div>
         </div>
 
@@ -118,7 +118,7 @@
             Fitur Utama
           </span>
           <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Cek Komposisi Makanan</h2>
-          <p class="text-slate-600">Pilih profil alergi, lalu upload foto label atau ketik daftar bahan.</p>
+          <p class="text-slate-600">Pilih profil alergi, lalu scan barcode kemasan (Open Food Facts) atau ketik daftar bahan.</p>
         </div>
 
         <!-- Profil Alergi -->
@@ -162,10 +162,70 @@
           />
         </div>
 
+        <!-- Scan Barcode Kemasan (Open Food Facts API) -->
+        <div class="bg-emerald-50/50 p-6 md:p-8 rounded-3xl border border-emerald-200 shadow-sm space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <p class="text-sm font-bold text-slate-800">2. Scan Barcode Kemasan (Open Food Facts):</p>
+              <p class="text-xs text-slate-500 mt-0.5">Scan lewat kamera, upload foto barcode, atau ketik nomor barcode kemasan.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="lookupBarcode('3017620422003')" class="text-xs font-medium px-3 py-1.5 bg-white border border-emerald-200 rounded-lg hover:bg-emerald-100 text-emerald-800 transition">
+                Contoh: Nutella (3017620422003)
+              </button>
+              <button type="button" onclick="lookupBarcode('5449000000996')" class="text-xs font-medium px-3 py-1.5 bg-white border border-emerald-200 rounded-lg hover:bg-emerald-100 text-emerald-800 transition">
+                Contoh: Coca-Cola (5449000000996)
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button id="start-scan-btn" type="button"
+              class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition inline-flex items-center justify-center gap-2 shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+              <span>Scan Kamera</span>
+            </button>
+            <button id="stop-scan-btn" type="button"
+              class="hidden px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold rounded-xl shadow-sm transition inline-flex items-center justify-center gap-2 shrink-0">
+              <span>Hentikan Kamera</span>
+            </button>
+            <label class="cursor-pointer px-4 py-2.5 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 text-sm font-semibold rounded-xl text-center transition shrink-0 inline-flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              <span>Upload Foto Barcode</span>
+              <input id="barcode-file-input" type="file" accept="image/*" class="hidden" />
+            </label>
+            <div class="flex flex-1 gap-2">
+              <input id="barcode-input" type="text" inputmode="numeric"
+                placeholder="Ketik nomor barcode (misal: 8992761111014)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
+              <button id="barcode-search-btn" type="button"
+                class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl transition shrink-0">
+                Cari
+              </button>
+            </div>
+          </div>
+
+          <div id="scanner-wrapper" class="hidden rounded-2xl overflow-hidden border border-emerald-300 bg-black/90 p-2">
+            <div id="barcode-reader" class="w-full max-w-md mx-auto"></div>
+          </div>
+
+          <p id="barcode-status" class="text-xs text-slate-500">Siap memindai barcode dari Open Food Facts.</p>
+
+          <!-- Preview Produk Open Food Facts -->
+          <div id="off-product-card" class="hidden flex items-center gap-4 p-4 rounded-2xl bg-white border border-emerald-200 shadow-sm">
+            <img id="off-product-img" src="" alt="" class="w-16 h-16 object-contain rounded-xl bg-slate-50 border border-slate-100 shrink-0 hidden" />
+            <div class="min-w-0 flex-1 space-y-1">
+              <h3 id="off-product-title" class="text-sm font-bold text-slate-900 truncate"></h3>
+              <p id="off-product-meta" class="text-xs text-slate-500"></p>
+              <div id="off-product-badges" class="flex flex-wrap gap-1.5 pt-1"></div>
+            </div>
+          </div>
+        </div>
+
         <!-- Upload Foto OCR + Input Teks -->
         <div class="bg-slate-50/80 p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <label for="ingredients-input" class="text-sm font-bold text-slate-800">2. Scan Foto Label atau Ketik Komposisi:</label>
+            <label for="ingredients-input" class="text-sm font-bold text-slate-800">3. Komposisi Bahan (Otomatis dari Barcode atau Ketik Manual):</label>
             <div class="flex flex-wrap gap-2">
               <button type="button" onclick="loadSample('snack')" class="text-xs font-medium px-3.5 py-1.5 bg-white border border-slate-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-700 transition">
                 Contoh: Snack Keju
@@ -268,9 +328,11 @@
     </div>
   </footer>
 
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <script src="js/database.js"></script>
   <script src="js/analyzer.js?v=3"></script>
   <script src="js/main.js?v=3"></script>
   <script src="js/ui.js?v=18"></script>
+  <script src="js/barcode.js?v=1"></script>
 </body>
 </html>

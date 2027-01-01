@@ -1296,6 +1296,351 @@ const ingredientsDB = [
 
 
     desc: 'Bahan untuk menyatukan air dan minyak/lemak agar cokelat, es krim, atau roti tetap lembut dan tidak terpisah.'
+  },
+  {
+    keywords: [
+      'tapioka',
+      'tepung tapioka',
+      'pati tapioka',
+      'tapioca starch',
+      'boba',
+      'mutiara tapioka'
+    ],
+    name: 'Tepung Tapioka / Boba',
+    category: 'Bahan Alami',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Pati dari singkong yang membuat tekstur kenyal (seperti pada boba, bakso, atau kerupuk). Aman dan bebas gluten.'
+  },
+  {
+    keywords: [
+      'sagu',
+      'tepung sagu',
+      'sago',
+      'pati sagu'
+    ],
+    name: 'Tepung Sagu',
+    category: 'Bahan Alami',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Tepung alami dari pohon sagu yang bebas gluten. Aman untuk anak dan penderita alergi gandum.'
+  },
+  {
+    keywords: [
+      'tepung beras',
+      'rice flour',
+      'tepung ketan',
+      'glutinous rice flour',
+      'beras'
+    ],
+    name: 'Tepung Beras & Ketan',
+    category: 'Bahan Alami',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Tepung dari beras atau ketan yang bebas gluten. Aman dikonsumsi sehari-hari.'
+  },
+  {
+    keywords: [
+      'kentang',
+      'pati kentang',
+      'potato starch',
+      'tepung kentang',
+      'serpihan kentang'
+    ],
+    name: 'Kentang & Pati Kentang',
+    category: 'Bahan Alami',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Bahan dasar keripik atau pengental alami dari kentang. Aman dikonsumsi.'
+  },
+  {
+    keywords: [
+      'minyak zaitun',
+      'olive oil',
+      'minyak kelapa',
+      'coconut oil',
+      'vco',
+      'virgin coconut oil'
+    ],
+    name: 'Minyak Zaitun & Minyak Kelapa',
+    category: 'Lemak Sehat',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Minyak nabati alami yang lebih baik untuk kesehatan jantung dibanding lemak trans.'
+  },
+  {
+    keywords: [
+      'minyak canola',
+      'canola oil',
+      'minyak bunga matahari',
+      'sunflower oil',
+      'minyak kedelai',
+      'soybean oil'
+    ],
+    name: 'Minyak Canola & Bunga Matahari',
+    category: 'Bahan Alami',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Minyak nabati dari biji-bijian yang umum dipakai untuk memasak atau menggoreng.'
+  },
+  {
+    keywords: [
+      'cuka',
+      'vinegar',
+      'asam asetat',
+      'acetic acid',
+      'e260',
+      'cuka apel'
+    ],
+    name: 'Cuka / Asam Asetat (E260)',
+    category: 'Bahan Tambahan Aman',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Pengatur rasa asam alami pada saus, acar, dan bumbu masakan. Aman dalam jumlah wajar.'
+  },
+  {
+    keywords: [
+      'asam laktat',
+      'lactic acid',
+      'e270'
+    ],
+    name: 'Asam Laktat (E270)',
+    category: 'Bahan Tambahan Aman',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Zat alami hasil fermentasi untuk menjaga keasaman dan kesegaran makanan/minuman.'
+  },
+  {
+    keywords: [
+      'ragi',
+      'yeast',
+      'saccharomyces',
+      'kultur bakteri',
+      'probiotik',
+      'lactobacillus',
+      'bifidobacterium'
+    ],
+    name: 'Ragi & Probiotik (Bakteri Baik)',
+    category: 'Bahan Alami',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Mikroorganisme baik untuk mengembangkan roti (ragi) atau menyehatkan pencernaan (probiotik pada yogurt).'
+  },
+  {
+    keywords: [
+      'madu',
+      'honey',
+      'madu murni'
+    ],
+    name: 'Madu Alami',
+    category: 'Pemanis Alami',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Pemanis alami dari nektar bunga. Baik untuk energi, namun tidak disarankan untuk bayi di bawah 1 tahun.'
+  },
+  {
+    keywords: [
+      'kacang hijau',
+      'mung bean',
+      'kacang merah',
+      'red bean',
+      'azuki'
+    ],
+    name: 'Kacang Hijau & Kacang Merah',
+    category: 'Bahan Nabati',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Sumber protein nabati dan serat yang baik. Umumnya aman dan jarang memicu alergi berat seperti kacang tanah.'
+  },
+  {
+    keywords: [
+      'biji chia',
+      'chia seed',
+      'flaxseed',
+      'biji rami',
+      'quinoa'
+    ],
+    name: 'Biji Chia / Flaxseed / Quinoa',
+    category: 'Bahan Alami',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Biji-bijian kaya serat dan omega-3 yang bagus untuk kesehatan pencernaan dan jantung.'
+  },
+  {
+    keywords: [
+      'kelapa parut',
+      'desiccated coconut',
+      'nata de coco',
+      'air kelapa',
+      'coconut water'
+    ],
+    name: 'Kelapa & Nata de Coco',
+    category: 'Bahan Alami',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Olahan buah dan air kelapa yang kaya serat serta elektrolit alami. Aman dikonsumsi.'
+  },
+  {
+    keywords: [
+      'lidah buaya',
+      'aloe vera',
+      'cincau',
+      'grass jelly'
+    ],
+    name: 'Lidah Buaya & Cincau',
+    category: 'Bahan Alami',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Isian minuman segar dari tumbuhan alami yang membantu menyegarkan tubuh.'
+  },
+  {
+    keywords: [
+      'kismis',
+      'raisin',
+      'kurma',
+      'dates',
+      'ekstrak kurma'
+    ],
+    name: 'Kismis & Kurma',
+    category: 'Bahan Alami',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Buah kering alami yang memberikan rasa manis sekaligus serat dan mineral.'
+  },
+  {
+    keywords: [
+      'sari buah',
+      'fruit juice',
+      'puree buah',
+      'ekstrak apel',
+      'ekstrak mangga',
+      'ekstrak jeruk'
+    ],
+    name: 'Sari Buah & Puree Buah',
+    category: 'Bahan Alami',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Ekstrak atau lumatan buah asli untuk memberi rasa dan aroma alami pada makanan/minuman.'
+  },
+  {
+    keywords: [
+      'pasta tomat',
+      'tomato paste',
+      'bubuk tomat',
+      'tomat'
+    ],
+    name: 'Tomat & Pasta Tomat',
+    category: 'Bahan Alami',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Bahan utama saus tomat yang kaya likopen dan vitamin alami. Aman dikonsumsi.'
+  },
+  {
+    keywords: [
+      'cabai',
+      'chili',
+      'ekstrak cabai',
+      'paprika',
+      'oleoresin paprika',
+      'e160c'
+    ],
+    name: 'Cabai & Ekstrak Paprika (E160c)',
+    category: 'Bumbu Alami',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Pemberi rasa pedas dan warna merah alami dari cabai atau paprika.'
+  },
+  {
+    keywords: [
+      'kalsium karbonat',
+      'e170',
+      'zat besi',
+      'ferrous sulfate',
+      'zinc',
+      'seng'
+    ],
+    name: 'Mineral Tambahan (Kalsium / Zat Besi / Zinc)',
+    category: 'Nutrisi Tambahan',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Tambahan mineral penting untuk membantu pertumbuhan tulang, darah, dan daya tahan tubuh.'
+  },
+  {
+    keywords: [
+      'niasin',
+      'vitamin b3',
+      'asam folat',
+      'folic acid',
+      'vitamin b9',
+      'vitamin b12',
+      'riboflavin',
+      'e101'
+    ],
+    name: 'Vitamin B Kompleks (Niasin / Asam Folat / B12)',
+    category: 'Nutrisi Tambahan',
+    allergyTag: 'none',
+    specialLabel: 'Ramah Anak',
+    badges: ['ramah_anak'],
+    level: 'aman',
+    riskScore: 1,
+    desc: 'Tambahan vitamin untuk membantu metabolisme energi dan perkembangan sel tubuh.'
   }
   {
     keywords: ['minyak sawit', 'palm oil', 'minyak kelapa sawit', 'olein', 'stearin', 'rbdpo', 'refined palm oil'],
