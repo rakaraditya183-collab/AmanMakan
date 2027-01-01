@@ -1641,7 +1641,7 @@ const ingredientsDB = [
     level: 'aman',
     riskScore: 1,
     desc: 'Tambahan vitamin untuk membantu metabolisme energi dan perkembangan sel tubuh.'
-  }
+  },
   {
     keywords: ['minyak sawit', 'palm oil', 'minyak kelapa sawit', 'olein', 'stearin', 'rbdpo', 'refined palm oil'],
     name: 'Minyak Sawit / Palm Oil',
