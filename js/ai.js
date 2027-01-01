@@ -44,6 +44,8 @@
 
   function clearAiResult() {
     aiSection.classList.add('hidden');
+    const existingSummary = document.getElementById('ai-summary-card');
+    if (existingSummary) existingSummary.remove();
     aiList.replaceChildren();
     if (aiNote) aiNote.textContent = '';
     if (aiAlertBox) {
@@ -67,10 +69,61 @@
     return false;
   }
 
+  function isHiddenSugar(nama, sinyalGulaList) {
+    if (!nama || !Array.isArray(sinyalGulaList) || sinyalGulaList.length === 0) return false;
+    const lowerNama = String(nama).toLowerCase();
+    return sinyalGulaList.some((s) => {
+      const lowerS = String(s).toLowerCase();
+      return lowerNama.includes(lowerS) || lowerS.includes(lowerNama);
+    });
+  }
+
   function renderAiResult(data) {
     const bahanList = Array.isArray(data?.bahan) ? data.bahan : [];
+    const sinyalGulaList = Array.isArray(data?.sinyal_gula_tersembunyi)
+      ? data.sinyal_gula_tersembunyi
+      : [];
     const selectedAllergies = getSelectedAllergies();
     const matchedAllergens = [];
+
+    const existingSummary = document.getElementById('ai-summary-card');
+    if (existingSummary) existingSummary.remove();
+
+    const allergenCount = bahanList.filter((b) => Boolean(b.alergen)).length;
+    const pengawetCount = bahanList.filter((b) => b.kategori === 'pengawet').length;
+    const pewarnaCount = bahanList.filter((b) => b.kategori === 'pewarna').length;
+    const gulaTersembunyiCount = sinyalGulaList.length;
+
+    const summaryCard = document.createElement('div');
+    summaryCard.id = 'ai-summary-card';
+    summaryCard.className = 'p-4 rounded-xl border border-emerald-200 bg-white space-y-2';
+
+    const summaryTitle = document.createElement('p');
+    summaryTitle.className = 'text-xs font-bold uppercase tracking-wide text-emerald-800';
+    summaryTitle.textContent = 'Ringkasan Temuan AI';
+
+    const summaryText = document.createElement('p');
+    summaryText.className = 'text-sm text-slate-700 leading-relaxed';
+    summaryText.textContent =
+      data?.ringkasan_temuan || 'Ringkasan temuan belum tersedia.';
+
+    const summaryStats = document.createElement('p');
+    summaryStats.className = 'text-xs font-medium text-slate-600';
+    summaryStats.textContent =
+      `Alergen: ${allergenCount} • Gula tersembunyi: ${gulaTersembunyiCount} • Pengawet: ${pengawetCount} • Pewarna: ${pewarnaCount}`;
+
+    summaryCard.appendChild(summaryTitle);
+    summaryCard.appendChild(summaryText);
+    summaryCard.appendChild(summaryStats);
+
+    if (sinyalGulaList.length > 0) {
+      const sugarListText = document.createElement('p');
+      sugarListText.className = 'text-xs text-amber-800 font-medium';
+      sugarListText.textContent = `Sinyal gula tersembunyi: ${sinyalGulaList.join(', ')}`;
+      summaryCard.appendChild(sugarListText);
+    }
+
+    aiSection.insertBefore(summaryCard, aiList);
 
     aiList.replaceChildren();
 
@@ -83,6 +136,7 @@
       bahanList.forEach((item) => {
         const card = document.createElement('div');
         const isMatch = matchesUserAllergy(item.alergen, selectedAllergies);
+        const hiddenSugar = isHiddenSugar(item.nama, sinyalGulaList);
         if (isMatch && item.alergen && !matchedAllergens.includes(item.alergen)) {
           matchedAllergens.push(item.alergen);
         }
@@ -106,6 +160,14 @@
           'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700';
         catBadge.textContent = CATEGORY_LABELS[item.kategori] || 'Tidak Diketahui';
         badges.appendChild(catBadge);
+
+        if (hiddenSugar) {
+          const sugarBadge = document.createElement('span');
+          sugarBadge.className =
+            'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-pink-100 text-pink-800';
+          sugarBadge.textContent = 'Gula Tersembunyi';
+          badges.appendChild(sugarBadge);
+        }
 
         if (item.alergen) {
           const allergenBadge = document.createElement('span');
