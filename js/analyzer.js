@@ -1,3 +1,4 @@
+(function () {
 // ========== ESCAPE HTML FUNCTION ==========
 function escapeHtml(unsafe) {
   if (typeof unsafe !== 'string') return unsafe;
@@ -551,3 +552,4 @@ document.getElementById('share-wa-btn')?.addEventListener('click', () => {
   }
   window.open(`https://wa.me/?text=${lastShareText}`, '_blank');
 });
+})();
