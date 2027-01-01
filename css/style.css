@@ -787,6 +787,9 @@ body.dash #cek > div > :first-child > span {
 }
 
 .input-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 40px;
   padding: 0.45rem 0.95rem;
   border-radius: 0.55rem;
@@ -797,6 +800,7 @@ body.dash #cek > div > :first-child > span {
   border: 0;
   cursor: pointer;
   white-space: nowrap;
+  text-align: center;
   transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 
@@ -850,7 +854,7 @@ body.dash #cek > div > :first-child > span {
   display: none;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 639px) {
   .input-tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -858,7 +862,7 @@ body.dash #cek > div > :first-child > span {
   }
 
   .input-tab {
-    text-align: center;
+    width: 100%;
     padding: 0.5rem 0.5rem;
     font-size: 0.8rem;
   }
