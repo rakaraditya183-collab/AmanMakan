@@ -129,6 +129,11 @@
 
     resultSection.classList.remove('hidden');
     resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    if (typeof window.saveHistory === 'function') {
+      const itemNames = bahanList.map((b) => b.nama).filter(Boolean);
+      window.saveHistory(summaryTitle.textContent, itemNames);
+    }
   }
 
   let isAiBusy = false;
