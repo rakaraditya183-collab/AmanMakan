@@ -1707,3 +1707,27 @@ body.dash #hero > div:first-child { padding-block: 1.75rem; }
 #hero .stat::before, #hero .stat::after { position: static; }
 #hero .stat::before, #hero .stat::after { order: -1; align-self: center; margin: 0; }
 #hero .stat { flex-direction: row; justify-content: flex-start; min-height: 0; }
+
+/* ---------- Kartu profil di Beranda ---------- */
+.home-card { width: calc(100% - 2rem); max-width: 70rem; margin: 1rem auto; padding: 1.25rem; display: grid; gap: .75rem; background: var(--am-surface); border: 1px solid var(--am-line); border-radius: var(--am-radius-card); }
+.home-card h2 { font-weight: 800; color: var(--am-ink); }
+.home-card h3 { font-weight: 700; font-size: .85rem; }
+.home-card small { color: var(--am-text-muted); }
+.home-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.home-chips button { min-height: 44px; padding: .5rem 1rem; border: 1px solid var(--am-line); border-radius: 999px; font-size: .85rem; font-weight: 600; }
+.home-chips button[aria-pressed="true"] { background: var(--am-forest); border-color: var(--am-forest); color: #fff; }
+.home-chips button[aria-pressed="true"]::before { content: "✓ "; }
+.home-photo { min-height: 48px; border-radius: var(--am-radius-btn); background: var(--am-lime); color: var(--am-forest); font-weight: 800; }
+.home-recent { display: grid; gap: .5rem; }
+.home-recent button { min-width: 0; text-align: left; padding: .6rem .8rem; border-left: 4px solid #94a3b8; background: #f8fafc; border-radius: .5rem; }
+.home-recent b, .home-recent span { display: block; font-size: .85rem; }
+.home-recent span { color: var(--am-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home-recent .tone-ok { border-color: #22a06b; }
+.home-recent .tone-warn { border-color: #eab308; }
+.home-recent .tone-bad { border-color: #e11d48; }
+body.returning #hero > div:first-child { grid-template-columns: 1fr; padding-block: 1.25rem; }
+body.returning #hero > div:first-child > div:last-child,
+body.returning #hero p.text-lg,
+body.returning #hero .how { display: none; }
+body.returning #hero .space-y-6 > span,
+body.returning #hero .space-y-6 > .flex-wrap { display: none; }

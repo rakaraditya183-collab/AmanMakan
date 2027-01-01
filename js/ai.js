@@ -44,6 +44,7 @@
     let dangerCount = 0;
     let warnCount = 0;
     let nonEdibleCount = 0;
+    let unknownCount = 0;
     resultCards.innerHTML = '';
 
     if (isEstimate) {
@@ -69,7 +70,7 @@
     }
 
     bahanList.forEach((b) => {
-      let status = String(b.status || 'aman').toLowerCase();
+      let status = String(b.status || '').toLowerCase();
       if (status === 'alergi' && selectedAllergies.length === 0) {
         status = 'waspada';
       }
@@ -88,6 +89,10 @@
         badge = '🟡 Bahaya / Perlu Diwaspadai';
         cardStyle = 'bg-amber-50 border-amber-200';
         warnCount++;
+      } else if (status !== 'aman') {
+        badge = '⚪ Belum Pasti';
+        cardStyle = 'bg-slate-50 border-slate-300';
+        unknownCount++;
       }
 
       const card = document.createElement('div');
@@ -122,6 +127,11 @@
       summaryDesc.textContent = isEstimate
         ? 'Wajib cek fisik kemasan sebelum dikonsumsi, terutama bagi pemilik alergi.'
         : `Ditemukan ${warnCount} bahan yang perlu diwaspadai.`;
+    } else if (unknownCount > 0) {
+      summaryBanner.className =
+        'p-5 rounded-2xl border bg-slate-50 border-slate-300 text-slate-900 flex flex-col md:flex-row md:items-center justify-between gap-4';
+      summaryTitle.textContent = 'Belum Bisa Dipastikan';
+      summaryDesc.textContent = 'Ada bahan yang belum bisa dinilai. Cek label kemasan.';
     } else {
       summaryBanner.className =
         'p-5 rounded-2xl border bg-emerald-50 border-emerald-300 text-emerald-900 flex flex-col md:flex-row md:items-center justify-between gap-4';
@@ -212,7 +222,8 @@
       const res = await fetch(AI_WORKER_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(bodyPayload)
+        body: JSON.stringify(bodyPayload),
+        signal: AbortSignal.timeout(20000)
       });
       if (!res.ok) {
         let errDetail = `Worker AI error (${res.status})`;
@@ -223,8 +234,16 @@
         throw new Error(errDetail);
       }
       const data = await res.json();
+      if (!data.bukan_makanan && !data.bahan?.length) {
+        throw new Error('Bahan tidak terbaca. Cek label kemasan.');
+      }
       renderAIResult(data);
       return data;
+    } catch (err) {
+      document.getElementById('summary-title').textContent = 'Belum Bisa Dipastikan';
+      document.getElementById('summary-desc').textContent = 'Analisis gagal. Jangan anggap aman.';
+      document.getElementById('result-cards').innerHTML = '';
+      throw err;
     } finally {
       isAiBusy = false;
       setAiLoading(false);
