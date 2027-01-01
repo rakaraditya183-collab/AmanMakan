@@ -166,16 +166,8 @@
         <div class="bg-emerald-50/50 p-6 md:p-8 rounded-3xl border border-emerald-200 shadow-sm space-y-4">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
-              <p class="text-sm font-bold text-slate-800">2. Scan Barcode Kemasan (Open Food Facts):</p>
-              <p class="text-xs text-slate-500 mt-0.5">Scan lewat kamera, upload foto barcode, atau ketik nomor barcode kemasan.</p>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="lookupBarcode('3017620422003')" class="text-xs font-medium px-3 py-1.5 bg-white border border-emerald-200 rounded-lg hover:bg-emerald-100 text-emerald-800 transition">
-                Contoh: Nutella (3017620422003)
-              </button>
-              <button type="button" onclick="lookupBarcode('5449000000996')" class="text-xs font-medium px-3 py-1.5 bg-white border border-emerald-200 rounded-lg hover:bg-emerald-100 text-emerald-800 transition">
-                Contoh: Coca-Cola (5449000000996)
-              </button>
+              <p class="text-sm font-bold text-slate-800">2. Scan Barcode Kemasan</p>
+              <p class="text-xs text-slate-500 mt-0.5">Scan kamera, upload foto, atau ketik nomor barcode.</p>
             </div>
           </div>
 
@@ -225,15 +217,7 @@
         <!-- Upload Foto OCR + Input Teks -->
         <div class="bg-slate-50/80 p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <label for="ingredients-input" class="text-sm font-bold text-slate-800">3. Komposisi Bahan (Otomatis dari Barcode atau Ketik Manual):</label>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="loadSample('snack')" class="text-xs font-medium px-3.5 py-1.5 bg-white border border-slate-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-700 transition">
-                Contoh: Snack Keju
-              </button>
-              <button type="button" onclick="loadSample('minuman')" class="text-xs font-medium px-3.5 py-1.5 bg-white border border-slate-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 hover:text-emerald-700 transition">
-                Contoh: Minuman Jeruk
-              </button>
-            </div>
+            <label for="ingredients-input" class="text-sm font-bold text-slate-800">3. Komposisi Bahan:</label>
           </div>
 
           <!-- Upload Foto -->
@@ -342,9 +326,9 @@
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           <span>AmanMakan</span>
         </p>
-        <p>© 2027 Tim AmanMakan — IT 9.0 Competition (Dinus Fest 2027)</p>
+        <p>© 2027 Tim Node &amp; Code — IT 9.0 Competition (Dinus Fest 2027)</p>
       </div>
-      <p class="text-xs text-center sm:text-left text-slate-500">Catatan: Informasi ini bersifat edukasi awal dan bukan pengganti label asli kemasan atau saran medis.</p>
+      <p class="text-xs text-center sm:text-left text-slate-500">Edukasi awal, bukan pengganti label asli atau saran medis.</p>
     </div>
   </footer>
 
@@ -352,8 +336,8 @@
   <script src="js/database.js"></script>
   <script src="js/analyzer.js?v=5"></script>
   <script src="js/main.js?v=3"></script>
-  <script src="js/ui.js?v=18"></script>
-  <script src="js/ai.js?v=3"></script>
+  <script src="js/ui.js?v=19"></script>
+  <script src="js/ai.js?v=4"></script>
   <script src="js/barcode.js?v=1"></script>
 </body>
 </html>

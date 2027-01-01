@@ -131,25 +131,91 @@
     resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  window.analyzeWithAI = async function (payload) {
-    const bodyPayload =
-      payload && typeof payload === 'object' ? { ...payload } : { komposisi: String(payload || '') };
+  let isAiBusy = false;
 
-    const res = await fetch(AI_WORKER_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(bodyPayload)
+  function setAiLoading(loading) {
+    const analyzeBtn = document.getElementById('analyze-btn');
+    const barcodeSearchBtn = document.getElementById('barcode-search-btn');
+    const startScanBtn = document.getElementById('start-scan-btn');
+    const resultSection = document.getElementById('analysis-result');
+    const resultCards = document.getElementById('result-cards');
+    const summaryBanner = document.getElementById('summary-banner');
+    const summaryTitle = document.getElementById('summary-title');
+    const summaryDesc = document.getElementById('summary-desc');
+
+    [analyzeBtn, barcodeSearchBtn, startScanBtn].forEach((btn) => {
+      if (!btn) return;
+      btn.disabled = loading;
+      btn.classList.toggle('opacity-60', loading);
+      btn.classList.toggle('cursor-not-allowed', loading);
     });
-    if (!res.ok) {
-      let errDetail = `Worker AI error (${res.status})`;
-      try {
-        const errJson = await res.json();
-        if (errJson?.error) errDetail = `${errDetail}: ${errJson.error}`;
-      } catch (_) {}
-      throw new Error(errDetail);
+
+    if (analyzeBtn) {
+      if (loading) {
+        if (!analyzeBtn.dataset.defaultLabel) {
+          analyzeBtn.dataset.defaultLabel = analyzeBtn.textContent.trim() || 'Analisis Keamanan Bahan';
+        }
+        analyzeBtn.innerHTML = `
+          <svg class="animate-spin h-5 w-5 inline mr-2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
+          </svg>
+          Menganalisis dengan AI...
+        `;
+      } else {
+        analyzeBtn.textContent = analyzeBtn.dataset.defaultLabel || 'Analisis Keamanan Bahan';
+      }
     }
-    const data = await res.json();
-    renderAIResult(data);
-    return data;
+
+    if (loading && resultSection && summaryBanner && summaryTitle && summaryDesc && resultCards) {
+      summaryBanner.className =
+        'p-5 rounded-2xl border bg-emerald-50 border-emerald-200 text-emerald-900 flex flex-col md:flex-row md:items-center justify-between gap-4';
+      summaryTitle.textContent = 'Sedang Menganalisis dengan AI...';
+      summaryDesc.textContent = 'Mohon tunggu sebentar hingga hasil analisis selesai. Tombol dikunci sementara agar tidak terjadi spam.';
+      resultCards.innerHTML = `
+        <div class="col-span-full p-6 rounded-2xl border border-emerald-100 bg-white flex items-center justify-center gap-3 text-emerald-800 text-sm font-semibold">
+          <svg class="animate-spin h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
+          </svg>
+          <span>Memproses komposisi dan profil alergi...</span>
+        </div>
+      `;
+      resultSection.classList.remove('hidden');
+      resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  window.analyzeWithAI = async function (payload) {
+    if (isAiBusy) {
+      throw new Error('Analisis AI masih berlangsung, mohon tunggu sebentar.');
+    }
+    isAiBusy = true;
+    setAiLoading(true);
+
+    try {
+      const bodyPayload =
+        payload && typeof payload === 'object' ? { ...payload } : { komposisi: String(payload || '') };
+
+      const res = await fetch(AI_WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bodyPayload)
+      });
+      if (!res.ok) {
+        let errDetail = `Worker AI error (${res.status})`;
+        try {
+          const errJson = await res.json();
+          if (errJson?.error) errDetail = `${errDetail}: ${errJson.error}`;
+        } catch (_) {}
+        throw new Error(errDetail);
+      }
+      const data = await res.json();
+      renderAIResult(data);
+      return data;
+    } finally {
+      isAiBusy = false;
+      setAiLoading(false);
+    }
   };
 })();
