@@ -52,7 +52,7 @@
         'col-span-full p-4 rounded-2xl border-2 border-amber-400 bg-amber-50 text-amber-950 space-y-1';
       warnBanner.innerHTML = `
         <div class="font-bold text-sm">⚠️ Perkiraan dari Data — Belum Terverifikasi Label Kemasan</div>
-        <p class="text-xs text-amber-900">Komposisi resmi tidak tersedia di Open Food Facts. Pengguna <strong>wajib mengecek fisik kemasan</strong> sebelum dikonsumsi (terutama jika memiliki alergi).</p>
+        <p class="text-xs text-amber-900">Komposisi resmi belum tersedia. Pengguna <strong>wajib mengecek fisik kemasan</strong> sebelum dikonsumsi, terutama jika memiliki alergi.</p>
       `;
       resultCards.appendChild(warnBanner);
     }
@@ -62,7 +62,7 @@
       aiSummaryCard.className =
         'col-span-full p-5 rounded-2xl border border-slate-200 bg-white shadow-sm space-y-2';
       aiSummaryCard.innerHTML = `
-        <div class="text-xs font-bold uppercase text-emerald-700">Analisis AI AmanMakan</div>
+        <div class="text-xs font-bold uppercase text-emerald-700">Ringkasan Analisis</div>
         ${aiData.ringkasan_temuan ? `<p class="text-sm text-slate-800">${escapeHtml(aiData.ringkasan_temuan)}</p>` : ''}
         ${aiData.catatan ? `<p class="text-xs text-slate-600 border-t border-slate-100 pt-2"><strong>Catatan:</strong> ${escapeHtml(aiData.catatan)}</p>` : ''}
       `;
@@ -176,7 +176,7 @@
       summaryBanner.className =
         'p-5 rounded-2xl border bg-emerald-50 border-emerald-200 text-emerald-900 flex flex-col md:flex-row md:items-center justify-between gap-4';
       summaryTitle.textContent = 'Sedang Menganalisis dengan AI...';
-      summaryDesc.textContent = 'Mohon tunggu sebentar hingga hasil analisis selesai. Tombol dikunci sementara agar tidak terjadi spam.';
+      summaryDesc.textContent = 'Mohon tunggu sebentar hingga hasil analisis selesai.';
       resultCards.innerHTML = `
         <div class="col-span-full p-6 rounded-2xl border border-emerald-100 bg-white flex items-center justify-center gap-3 text-emerald-800 text-sm font-semibold">
           <svg class="animate-spin h-5 w-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">

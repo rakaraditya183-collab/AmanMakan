@@ -105,7 +105,7 @@
     }
 
     if (barcodeInput) barcodeInput.value = barcode;
-    setStatus(`Mencari produk ${barcode} di Open Food Facts...`, 'loading');
+    setStatus(`Mencari data produk ${barcode}...`, 'loading');
     if (offProductCard) offProductCard.classList.add('hidden');
 
     try {
@@ -161,7 +161,7 @@
           ingredientsInput.value = ingredients;
         }
         setStatus(
-          `Berhasil memuat komposisi resmi "${fullProductName || barcode}" dari Open Food Facts.`,
+          `Berhasil memuat komposisi resmi "${fullProductName || barcode}".`,
           'success'
         );
 
@@ -254,7 +254,7 @@
       if (ingredientsInput) ingredientsInput.focus();
     } catch (err) {
       setStatus(
-        `Gagal menghubungi Open Food Facts (${err.message}). Periksa koneksi internet Anda.`,
+        `Gagal menghubungi layanan data produk (${err.message}). Periksa koneksi internet Anda.`,
         'error'
       );
     }
