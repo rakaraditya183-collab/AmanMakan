@@ -508,6 +508,9 @@ if (analyzeBtn) {
         if (typeof window.saveHistory === 'function') {
           window.saveHistory(summaryTitle.textContent, foundNames);
         }
+      } catch (err) {
+        console.error('Error saat analisis:', err);
+        alert('Terjadi kesalahan saat menganalisis komposisi: ' + (err.message || err));
       } finally {
         analyzeBtn.disabled = false;
         analyzeBtn.classList.remove('opacity-75', 'cursor-not-allowed');
