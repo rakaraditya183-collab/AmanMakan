@@ -64,9 +64,7 @@
     }
 
     bahanList.forEach((b) => {
-      const localMatch = matchLocalIngredient(b.nama);
-      const isAllergy = localMatch && selectedAllergies.includes(localMatch.allergyTag);
-      const status = isAllergy ? 'alergi' : b.status || (localMatch ? localMatch.level : 'aman');
+      const status = String(b.status || 'aman').toLowerCase();
 
       let badge = '🟢 Aman';
       let cardStyle = 'bg-emerald-50 border-emerald-200';
@@ -84,11 +82,11 @@
       card.className = `result-card p-5 rounded-2xl border ${cardStyle} space-y-2`;
       card.innerHTML = `
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold uppercase text-slate-500">${escapeHtml(b.fungsi || localMatch?.category || 'Bahan')}</span>
+          <span class="text-xs font-bold uppercase text-slate-500">${escapeHtml(b.fungsi || 'Bahan')}</span>
           <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white shadow-sm shrink-0">${badge}</span>
         </div>
         <h4 class="font-bold text-slate-900 text-lg">${escapeHtml(b.nama)}</h4>
-        <p class="text-sm text-slate-700">${escapeHtml(b.penjelasan || localMatch?.desc || '')}</p>
+        <p class="text-sm text-slate-700">${escapeHtml(b.penjelasan || '')}</p>
       `;
       resultCards.appendChild(card);
     });

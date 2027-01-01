@@ -569,18 +569,14 @@ if (analyzeBtn) {
 
         const productName = document.getElementById('product-name')?.value.trim() || '';
         if (typeof window.analyzeWithAI === 'function') {
-          try {
-            await window.analyzeWithAI({
-              sumber_data: 'label_resmi',
-              komposisi: ingredientsInput.value.trim(),
-              product_name: productName
-            });
-          } catch (aiErr) {
-            console.warn('AI Worker gagal, fallback ke analisis lokal:', aiErr);
-            runLocalDatabaseAnalysis(rawText, selectedAllergies);
-          }
+          await window.analyzeWithAI({
+            sumber_data: 'label_resmi',
+            komposisi: ingredientsInput.value.trim(),
+            product_name: productName,
+            profil_alergi: selectedAllergies
+          });
         } else {
-          runLocalDatabaseAnalysis(rawText, selectedAllergies);
+          throw new Error('Layanan AI belum siap. Muat ulang halaman lalu coba lagi.');
         }
       } catch (err) {
         console.error('Error saat analisis:', err);
