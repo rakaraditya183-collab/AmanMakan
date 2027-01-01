@@ -1,6 +1,6 @@
 (() => {
   // Ganti URL ini dengan URL Cloudflare Worker Anda setelah deploy
-  const AI_WORKER_URL = 'https://amanmakan-ai.your-subdomain.workers.dev';
+  const AI_WORKER_URL = 'https://amanmakan.rakaraditya183.workers.dev';
   const AI_TIMEOUT_MS = 20000;
 
   const aiBtn = document.getElementById('ai-explain-btn');
