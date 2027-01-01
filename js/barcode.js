@@ -124,9 +124,39 @@
 
       const data = await response.json();
       if (!data || data.status !== 1 || !data.product) {
-        // Kondisi C: tidak ada data produk maupun komposisi sama sekali -> sumber_data: 'kosong'
+        // Kondisi C: tidak ada data di Open Food Facts -> minta AI menganalisis nomor barcode (perkiraan_data)
+        const manualName = productNameInput ? productNameInput.value.trim() : '';
+        if (typeof window.analyzeWithAI === 'function') {
+          setStatus(
+            `Data barcode ${barcode} belum ada di katalog produk. Meminta AI menganalisis nomor barcode...`,
+            'loading'
+          );
+          try {
+            await window.analyzeWithAI({
+              sumber_data: 'perkiraan_data',
+              komposisi: manualName
+                ? `Barcode: ${barcode} | Nama Produk: ${manualName}`
+                : `Barcode: ${barcode}`,
+              product_name: manualName || `Barcode ${barcode}`,
+              metadata_off: { barcode }
+            });
+            setStatus(
+              `Perkiraan AI untuk barcode ${barcode} selesai. Wajib cek fisik kemasan!`,
+              'success'
+            );
+            return;
+          } catch (aiErr) {
+            setStatus(
+              `Barcode ${barcode} tidak ditemukan dan analisis AI gagal (${aiErr.message}). Silakan foto kemasan (OCR) atau ketik manual.`,
+              'error'
+            );
+            if (ingredientsInput) ingredientsInput.focus();
+            return;
+          }
+        }
+
         setStatus(
-          `Produk dengan barcode ${barcode} tidak ditemukan (sumber_data: kosong). Silakan foto kemasan (OCR) atau ketik komposisi manual.`,
+          `Produk dengan barcode ${barcode} tidak ditemukan. Silakan foto kemasan (OCR) atau ketik komposisi manual.`,
           'error'
         );
         if (ingredientsInput) ingredientsInput.focus();
