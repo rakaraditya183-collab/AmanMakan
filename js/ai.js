@@ -70,7 +70,10 @@
     }
 
     bahanList.forEach((b) => {
-      const status = String(b.status || 'aman').toLowerCase();
+      let status = String(b.status || 'aman').toLowerCase();
+      if (status === 'alergi' && selectedAllergies.length === 0) {
+        status = 'waspada';
+      }
 
       let badge = '🟢 Aman';
       let cardStyle = 'bg-emerald-50 border-emerald-200';
