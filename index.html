@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=25" />
+  <link rel="stylesheet" href="css/style.css?v=26" />
 </head>
 <body class="bg-emerald-50/30 text-slate-800 font-sans antialiased">
 
@@ -69,7 +69,7 @@
           </div>
           <div class="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-xs font-medium text-slate-500">
             <span>✓ Scan Barcode Kemasan</span>
-            <span>✓ Scan Barcode Kemasan</span>
+            <span>✓ Scan Foto Label (OCR)</span>
             <span>✓ Deteksi Profil Alergi</span>
           </div>
         </div>
@@ -112,100 +112,135 @@
 
     <!-- Cek & Scan Komposisi (Anggota 1 & 3) -->
     <section id="cek" class="bg-white py-20 border-y border-emerald-100">
-      <div class="max-w-4xl mx-auto px-4 space-y-8">
+      <div class="max-w-4xl mx-auto px-4 space-y-6">
         <div class="text-center space-y-2">
           <span class="inline-block px-3 py-1 text-xs font-semibold bg-emerald-50 text-emerald-700 rounded-full border border-emerald-100">
             Fitur Utama
           </span>
           <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Cek Komposisi Makanan</h2>
-          <p class="text-slate-600">Pilih profil alergi, lalu scan barcode kemasan atau ketik daftar bahan.</p>
+          <p class="text-slate-600">Pilih profil alergi bila perlu, lalu scan barcode atau foto/ketik komposisi label.</p>
         </div>
 
-        <!-- Profil Alergi -->
-        <div class="bg-emerald-50/70 p-6 rounded-3xl border border-emerald-100 shadow-sm">
-          <p class="text-sm font-bold text-slate-800 mb-3.5">1. Pilih Profil Alergi / Kondisi Khusus (Opsional):</p>
-          <div class="flex flex-wrap gap-3 text-sm">
+        <!-- Langkah 1: Profil Alergi -->
+        <div class="cek-card bg-emerald-50/70 p-6 rounded-3xl border border-emerald-100 shadow-sm">
+          <p class="text-sm font-bold text-slate-800 mb-3.5">1. Pilih Profil Alergi / Kondisi Khusus <span class="font-normal text-slate-500">(Opsional)</span></p>
+          <div class="allergy-grid">
             <label class="allergy-pill flex items-center gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 hover:border-emerald-300 cursor-pointer shadow-sm">
-              <input type="checkbox" value="susu" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> Alergi Susu
+              <input type="checkbox" value="susu" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> <span>Alergi Susu</span>
             </label>
             <label class="allergy-pill flex items-center gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 hover:border-emerald-300 cursor-pointer shadow-sm">
-              <input type="checkbox" value="kacang" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> Alergi Kacang/Kedelai
+              <input type="checkbox" value="kacang" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> <span>Alergi Kacang/Kedelai</span>
             </label>
             <label class="allergy-pill flex items-center gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 hover:border-emerald-300 cursor-pointer shadow-sm">
-              <input type="checkbox" value="gluten" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> Alergi Gluten/Gandum
+              <input type="checkbox" value="gluten" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> <span>Alergi Gluten/Gandum</span>
             </label>
             <label class="allergy-pill flex items-center gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 hover:border-emerald-300 cursor-pointer shadow-sm">
-              <input type="checkbox" value="telur" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> Alergi Telur
+              <input type="checkbox" value="telur" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> <span>Alergi Telur</span>
             </label>
             <label class="allergy-pill flex items-center gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 hover:border-emerald-300 cursor-pointer shadow-sm">
-              <input type="checkbox" value="seafood" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> Alergi Seafood / Ikan
+              <input type="checkbox" value="seafood" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> <span>Alergi Seafood / Ikan</span>
             </label>
             <label class="allergy-pill flex items-center gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 hover:border-emerald-300 cursor-pointer shadow-sm">
-              <input type="checkbox" value="wijen" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> Alergi Wijen
+              <input type="checkbox" value="wijen" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> <span>Alergi Wijen</span>
             </label>
             <label class="allergy-pill flex items-center gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 hover:border-emerald-300 cursor-pointer shadow-sm">
-              <input type="checkbox" value="anak" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> Anak-Anak (Sensitif Pewarna)
+              <input type="checkbox" value="anak" class="allergy-checkbox accent-emerald-600 w-4 h-4" /> <span>Anak-Anak (Sensitif Pewarna)</span>
             </label>
           </div>
         </div>
 
-        <!-- Nama Produk (Opsional) -->
-        <div class="bg-white p-4 rounded-xl border border-slate-200">
-          <label for="product-name" class="text-sm font-semibold text-slate-700">
-            Nama Produk (Opsional):
-          </label>
-          <input
-            id="product-name"
-            type="text"
-            placeholder="Contoh: Biskuit Oreo, Indomie Goreng, dll."
-            class="w-full mt-2 px-3 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
-          />
-        </div>
-
-        <!-- Scan Barcode Kemasan (Open Food Facts API) -->
-        <div class="bg-emerald-50/50 p-6 md:p-8 rounded-3xl border border-emerald-200 shadow-sm space-y-4">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div>
-              <p class="text-sm font-bold text-slate-800">2. Scan Barcode Kemasan</p>
-              <p class="text-xs text-slate-500 mt-0.5">Scan kamera, upload foto, atau ketik nomor barcode.</p>
-            </div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row gap-3">
-            <button id="start-scan-btn" type="button"
-              class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition inline-flex items-center justify-center gap-2 shrink-0">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
-              <span>Scan Kamera</span>
-            </button>
-            <button id="stop-scan-btn" type="button"
-              class="hidden px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold rounded-xl shadow-sm transition inline-flex items-center justify-center gap-2 shrink-0">
-              <span>Hentikan Kamera</span>
-            </button>
-            <label class="cursor-pointer px-4 py-2.5 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 text-sm font-semibold rounded-xl text-center transition shrink-0 inline-flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-              <span>Upload Foto Barcode</span>
-              <input id="barcode-file-input" type="file" accept="image/*" class="hidden" />
-            </label>
-            <div class="flex flex-1 gap-2">
-              <input id="barcode-input" type="text" inputmode="numeric"
-                placeholder="Ketik nomor barcode (misal: 8992761111014)"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
-              <button id="barcode-search-btn" type="button"
-                class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl transition shrink-0">
-                Cari
+        <!-- Langkah 2: Masukkan Produk (1 kartu terpadu dengan tab agar tidak dobel tombol kamera) -->
+        <div class="cek-card bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-sm font-bold text-slate-800">2. Masukkan Produk</p>
+            <div class="input-tabs" role="tablist" aria-label="Pilih metode input produk">
+              <button type="button" role="tab" id="tab-manual" class="input-tab" data-input-tab="manual" aria-selected="true" aria-controls="panel-manual">
+                Foto / Ketik Label
+              </button>
+              <button type="button" role="tab" id="tab-barcode" class="input-tab" data-input-tab="barcode" aria-selected="false" aria-controls="panel-barcode">
+                Scan Barcode
               </button>
             </div>
           </div>
 
-          <div id="scanner-wrapper" class="hidden rounded-2xl overflow-hidden border border-emerald-300 bg-black/90 p-2">
-            <div id="barcode-reader" class="w-full max-w-md mx-auto"></div>
+          <!-- Input Nama Produk ringkas (opsional, dipakai kedua tab) -->
+          <div class="product-name-row">
+            <label for="product-name" class="text-xs font-semibold text-slate-600">
+              Nama Produk <span class="font-normal text-slate-500">(opsional)</span>
+            </label>
+            <input
+              id="product-name"
+              type="text"
+              placeholder="Misal: Biskuit Kelapa, Snack Keju, dll."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
+            />
           </div>
 
-          <p id="barcode-status" class="text-xs text-slate-500">Siap memindai barcode kemasan.</p>
+          <!-- Tab A: Foto Label (OCR) / Ketik Manual -->
+          <div id="panel-manual" role="tabpanel" aria-labelledby="tab-manual" class="space-y-4">
+            <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl bg-white border border-dashed border-emerald-300">
+              <label class="w-full sm:w-auto cursor-pointer px-4 py-2.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-sm font-semibold rounded-xl text-center transition shrink-0 inline-flex items-center justify-center gap-2">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                <span>Foto / Upload Label Komposisi</span>
+                <input id="photo-input" type="file" accept="image/*" class="hidden" />
+              </label>
+              <span id="ocr-status" class="text-xs text-slate-500">Mendukung foto label komposisi (JPG/PNG).</span>
+            </div>
 
-          <!-- Preview Produk Open Food Facts -->
-          <div id="off-product-card" class="hidden flex items-center gap-4 p-4 rounded-2xl bg-white border border-emerald-200 shadow-sm">
-            <img id="off-product-img" src="" alt="" class="w-16 h-16 object-contain rounded-xl bg-slate-50 border border-slate-100 shrink-0 hidden" />
+            <div>
+              <label for="ingredients-input" class="sr-only">Daftar komposisi bahan</label>
+              <textarea id="ingredients-input" rows="4"
+                placeholder="Ketik atau tempel daftar komposisi, misal: Tepung terigu, gula, kasein, tartrazin CI 19140, natrium benzoat..."
+                class="w-full p-4 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-400 text-sm shadow-sm transition"></textarea>
+            </div>
+
+            <button id="analyze-btn" type="button"
+              class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 hover:-translate-y-0.5 text-white font-bold rounded-xl shadow-md shadow-emerald-600/20 transition">
+              Analisis Keamanan Bahan
+            </button>
+          </div>
+
+          <!-- Tab B: Scan Barcode Kemasan -->
+          <div id="panel-barcode" role="tabpanel" aria-labelledby="tab-barcode" class="hidden space-y-4">
+            <p class="text-xs text-slate-500">Arahkan kamera ke garis barcode kemasan, upload foto barcode, atau ketik angkanya.</p>
+
+            <div class="barcode-controls">
+              <button id="start-scan-btn" type="button"
+                class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-sm transition inline-flex items-center justify-center gap-2 shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+                <span>Scan Kamera</span>
+              </button>
+              <button id="stop-scan-btn" type="button"
+                class="hidden px-4 py-2.5 bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold rounded-xl shadow-sm transition inline-flex items-center justify-center gap-2 shrink-0">
+                <span>Hentikan Kamera</span>
+              </button>
+              <label class="cursor-pointer px-4 py-2.5 bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 text-sm font-semibold rounded-xl text-center transition shrink-0 inline-flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span>Upload Foto Barcode</span>
+                <input id="barcode-file-input" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+
+            <div class="flex gap-2">
+              <input id="barcode-input" type="text" inputmode="numeric"
+                placeholder="Ketik nomor barcode (misal: 8992761111014)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm" />
+              <button id="barcode-search-btn" type="button"
+                class="px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl transition shrink-0">
+                Cari
+              </button>
+            </div>
+
+            <div id="scanner-wrapper" class="hidden rounded-2xl overflow-hidden border border-emerald-300 bg-black/90 p-2">
+              <div id="barcode-reader" class="w-full max-w-md mx-auto"></div>
+            </div>
+
+            <p id="barcode-status" class="text-xs text-slate-500">Siap memindai barcode kemasan.</p>
+          </div>
+
+          <!-- Preview Produk (muncul setelah scan barcode berhasil) -->
+          <div id="off-product-card" class="hidden flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <img id="off-product-img" src="" alt="" class="w-16 h-16 object-contain rounded-xl bg-white border border-slate-100 shrink-0 hidden" />
             <div class="min-w-0 flex-1 space-y-1">
               <h3 id="off-product-title" class="text-sm font-bold text-slate-900 truncate"></h3>
               <p id="off-product-meta" class="text-xs text-slate-500"></p>
@@ -214,33 +249,7 @@
           </div>
         </div>
 
-        <!-- Upload Foto OCR + Input Teks -->
-        <div class="bg-slate-50/80 p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <label for="ingredients-input" class="text-sm font-bold text-slate-800">3. Komposisi Bahan:</label>
-          </div>
-
-          <!-- Upload Foto -->
-          <div class="flex flex-col sm:flex-row items-center gap-4 p-4 rounded-xl bg-white border border-dashed border-emerald-300">
-            <label class="w-full sm:w-auto cursor-pointer px-4 py-2.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 text-sm font-semibold rounded-xl text-center transition shrink-0 inline-flex items-center justify-center gap-2">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-              <span>Foto / Upload Label Komposisi</span>
-              <input id="photo-input" type="file" accept="image/*" class="hidden" />
-            </label>
-            <span id="ocr-status" class="text-xs text-slate-500">Mendukung foto label komposisi (JPG/PNG).</span>
-          </div>
-
-          <textarea id="ingredients-input" rows="4"
-            placeholder="Contoh: Tepung terigu, gula, kasein, tartrazin CI 19140, natrium benzoat, sirup jagung tinggi fruktosa..."
-            class="w-full p-4 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-400 text-sm shadow-sm transition"></textarea>
-
-          <button id="analyze-btn" type="button"
-            class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 hover:-translate-y-0.5 text-white font-bold rounded-xl shadow-md shadow-emerald-600/20 transition">
-            Analisis Keamanan Bahan
-          </button>
-        </div>
-
-        <!-- Hasil Analisis -->
+        <!-- Langkah 3: Hasil Analisis -->
         <div id="analysis-result" class="hidden space-y-5 animate-fade-in-up">
           <div id="summary-banner" class="p-6 rounded-2xl border shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
@@ -256,27 +265,7 @@
           </div>
 
           <div id="result-cards" class="grid md:grid-cols-2 gap-4">
-            <!-- Diisi otomatis oleh js/analyzer.js -->
-          </div>
-
-          <!-- Tombol & Hasil Penjelasan AI -->
-          <div class="pt-2 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <button id="ai-explain-btn" type="button"
-                class="px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold rounded-xl shadow-sm transition inline-flex items-center justify-center gap-2">
-                <span>Penjelasan AI</span>
-              </button>
-              <p id="ai-status" class="text-xs text-slate-500" aria-live="polite"></p>
-            </div>
-
-            <div id="ai-result-section" class="hidden p-5 rounded-2xl border border-slate-200 bg-slate-50/80 space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-base font-bold text-slate-900">Penjelasan AI, bisa salah</h3>
-              </div>
-              <div id="ai-allergy-alert" class="hidden p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-800 text-xs font-semibold"></div>
-              <div id="ai-result-list" class="grid md:grid-cols-2 gap-3"></div>
-              <p id="ai-result-note" class="text-xs text-slate-500"></p>
-            </div>
+            <!-- Diisi otomatis oleh js/ai.js -->
           </div>
         </div>
       </div>
@@ -336,8 +325,8 @@
   <script src="js/database.js"></script>
   <script src="js/analyzer.js?v=5"></script>
   <script src="js/main.js?v=3"></script>
-  <script src="js/ui.js?v=19"></script>
-  <script src="js/ai.js?v=7"></script>
+  <script src="js/ui.js?v=20"></script>
+  <script src="js/ai.js?v=8"></script>
   <script src="js/barcode.js?v=2"></script>
 </body>
 </html>

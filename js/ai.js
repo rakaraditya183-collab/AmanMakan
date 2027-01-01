@@ -58,15 +58,14 @@
     }
 
     if (aiData.ringkasan_temuan || aiData.catatan) {
-      const aiSummaryCard = document.createElement('div');
-      aiSummaryCard.className =
-        'col-span-full p-5 rounded-2xl border border-slate-200 bg-white shadow-sm space-y-2';
-      aiSummaryCard.innerHTML = `
-        <div class="text-xs font-bold uppercase text-emerald-700">Ringkasan Analisis</div>
-        ${aiData.ringkasan_temuan ? `<p class="text-sm text-slate-800">${escapeHtml(aiData.ringkasan_temuan)}</p>` : ''}
-        ${aiData.catatan ? `<p class="text-xs text-slate-600 border-t border-slate-100 pt-2"><strong>Catatan:</strong> ${escapeHtml(aiData.catatan)}</p>` : ''}
+      const noteCard = document.createElement('div');
+      noteCard.className =
+        'col-span-full p-4 rounded-2xl border border-slate-200 bg-white text-sm text-slate-700 space-y-1.5';
+      noteCard.innerHTML = `
+        ${aiData.ringkasan_temuan ? `<p>${escapeHtml(aiData.ringkasan_temuan)}</p>` : ''}
+        ${aiData.catatan ? `<p class="text-xs text-slate-500"><strong>Catatan:</strong> ${escapeHtml(aiData.catatan)}</p>` : ''}
       `;
-      resultCards.appendChild(aiSummaryCard);
+      resultCards.appendChild(noteCard);
     }
 
     bahanList.forEach((b) => {
@@ -204,6 +203,11 @@
     try {
       const bodyPayload =
         payload && typeof payload === 'object' ? { ...payload } : { komposisi: String(payload || '') };
+      if (!Array.isArray(bodyPayload.profil_alergi)) {
+        bodyPayload.profil_alergi = Array.from(document.querySelectorAll('.allergy-checkbox:checked')).map(
+          (el) => el.value
+        );
+      }
 
       const res = await fetch(AI_WORKER_URL, {
         method: 'POST',

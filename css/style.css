@@ -765,40 +765,106 @@ body.dash #cek > div > :first-child > span {
 
 @media (min-width: 900px) {
   #cek > div {
-    display: grid;
-    grid-template-columns: 19rem 1fr;
-    gap: 1.25rem 2rem;
-    max-width: 68rem;
-    align-items: start;
+    max-width: 56rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
   }
 
   #cek > div > * {
     margin: 0 !important;
   }
+}
 
-  #cek > div > :first-child,
-  #analysis-result {
-    grid-column: 1 / -1;
+/* Tab metode input di halaman Cek */
+.input-tabs {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  background: var(--am-surface-soft);
+  border: 1px solid var(--am-line);
+  gap: 0.25rem;
+}
+
+.input-tab {
+  min-height: 40px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--am-text-muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.input-tab:hover {
+  color: var(--am-ink);
+}
+
+.input-tab[aria-selected="true"] {
+  background: var(--am-forest);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(15, 61, 46, 0.22);
+}
+
+.product-name-row {
+  display: grid;
+  gap: 0.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--am-line);
+}
+
+.barcode-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+#start-scan-btn {
+  background: var(--am-forest);
+  color: #FFFFFF;
+  border-radius: var(--am-radius-btn);
+}
+
+#start-scan-btn:hover {
+  filter: brightness(1.1);
+}
+
+#barcode-search-btn {
+  background: var(--am-forest);
+  color: #FFFFFF;
+  border-radius: var(--am-radius-btn);
+}
+
+#barcode-search-btn:hover {
+  filter: brightness(1.1);
+}
+
+#scanner-wrapper.hidden,
+#off-product-card.hidden,
+#panel-manual.hidden,
+#panel-barcode.hidden {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  .input-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
   }
 
-  #cek > div > :nth-child(2) {
-    grid-column: 1;
-    grid-row: 2 / span 3;
+  .input-tab {
+    text-align: center;
+    padding: 0.5rem 0.5rem;
+    font-size: 0.8rem;
   }
 
-  #cek > div > :nth-child(3) {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
-  #cek > div > :nth-child(4) {
-    grid-column: 2;
-    grid-row: 3;
-  }
-
-  #cek > div > :nth-child(5) {
-    grid-column: 2;
-    grid-row: 4;
+  .barcode-controls > * {
+    flex: 1 1 100%;
   }
 }
 
@@ -849,10 +915,25 @@ body.dash #cek > div > :first-child > span {
 }
 
 /* Chip profil alergi */
+#cek .allergy-grid,
 #cek div:has(> .allergy-pill) {
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.65rem;
+}
+
+@media (min-width: 560px) {
+  #cek .allergy-grid,
+  #cek div:has(> .allergy-pill) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 820px) {
+  #cek .allergy-grid,
+  #cek div:has(> .allergy-pill) {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .allergy-pill {
@@ -1532,24 +1613,10 @@ footer {
   font-weight: 700;
 }
 
-@media (max-width: 640px) {
-  .allergy-pill {
-    flex-direction: row;
-    min-height: 3.5rem;
-    padding-right: 1.8rem;
-  }
-  .pill-icon svg { width: 1.4rem; height: 1.4rem; }
-}
-
 .result-card.bg-rose-50 {
   grid-column: 1 / -1;
   border-width: 2px;
   border-left-width: 8px;
-}
-
-@media (max-width: 640px) {
-  #cek div:has(> .allergy-pill) { grid-template-columns: 1fr; gap: 0.5rem; }
-  .allergy-pill { min-width: 0; padding-left: 0.5rem; justify-content: flex-start; }
 }
 
 /* ---------- Hasil analisis ringkas ---------- */

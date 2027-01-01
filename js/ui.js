@@ -153,7 +153,7 @@ window.addEventListener('load', () => {
 
   const steps = document.createElement('ol');
   steps.className = 'steps';
-  const items = ['Profil', 'Komposisi', 'Hasil'].map(text => {
+  const items = ['Profil Alergi', 'Masukkan Produk', 'Hasil'].map(text => {
     const li = document.createElement('li');
     li.textContent = text;
     steps.append(li);
@@ -165,6 +165,9 @@ window.addEventListener('load', () => {
     susu: 'M9 3h6M9 3v4l-2 3v11h10V10l-2-3V3M7 13h10',
     kacang: 'M12 3c4 0 5 4 3 7 3 3 3 11-3 11s-6-8-3-11c-2-3-1-7 3-7z',
     gluten: 'M12 22V8M12 8c-3-1-3-4 0-6 3 2 3 5 0 6M12 14c-4 0-6-2-6-5 4 0 6 2 6 5zm0 0c4 0 6-2 6-5-4 0-6 2-6 5z',
+    telur: 'M12 3c-3.8 0-7 6-7 10.5A7 7 0 0 0 12 21a7 7 0 0 0 7-7.5C19 9 15.8 3 12 3z',
+    seafood: 'M3 12s4-6 10-6c4 0 7 3 8 6-1 3-4 6-8 6-6 0-10-6-10-6zm13-1h.01M3 12l-1.5-3M3 12l-1.5 3',
+    wijen: 'M12 3c3 3 5 6.5 5 10a5 5 0 0 1-10 0c0-3.5 2-7 5-10zm0 5v8',
     anak: 'M12 3a9 9 0 100 18 9 9 0 000-18zM9 10h.01M15 10h.01M8 14q4 4 8 0'
   };
   document.querySelectorAll('.allergy-checkbox').forEach(box => {
@@ -174,6 +177,25 @@ window.addEventListener('load', () => {
     icon.innerHTML = `<svg viewBox="0 0 24 24"><path d="${icons[box.value]}"/></svg>`;
     box.after(icon);
   });
+
+  // Tab switcher antara Foto/Ketik Label dan Scan Barcode
+  const tabs = [...cek.querySelectorAll('[data-input-tab]')];
+  const panelManual = document.getElementById('panel-manual');
+  const panelBarcode = document.getElementById('panel-barcode');
+  const setTab = (mode) => {
+    if (!panelManual || !panelBarcode) return;
+    const isBarcode = mode === 'barcode';
+    panelManual.classList.toggle('hidden', isBarcode);
+    panelBarcode.classList.toggle('hidden', !isBarcode);
+    tabs.forEach(btn => {
+      btn.setAttribute('aria-selected', btn.dataset.inputTab === mode ? 'true' : 'false');
+    });
+  };
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => setTab(btn.dataset.inputTab));
+  });
+  // Jika fitur lain (misal Kamus "Uji di Cek Komposisi") memfokuskan textarea, pastikan tab manual terbuka
+  input.addEventListener('focus', () => setTab('manual'));
 
   photo.closest('label').parentElement.classList.add('scan-zone');
 
