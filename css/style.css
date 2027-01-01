@@ -1338,10 +1338,17 @@ body.dash #kamus > :first-child > span {
 }
 
 .dict-tools {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 1.25rem;
+  padding: 0.75rem 0;
+  background: rgba(246, 245, 239, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .dict-tools input {
@@ -1354,12 +1361,14 @@ body.dash #kamus > :first-child > span {
 }
 
 .dict-tools button {
+  flex: none;
   padding: 0 1rem;
   border: 1px solid var(--am-line);
   border-radius: var(--am-radius-btn);
   background: var(--am-surface);
   font-weight: 600;
   font-size: 0.9rem;
+  white-space: nowrap;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -1367,6 +1376,23 @@ body.dash #kamus > :first-child > span {
   background: var(--am-forest);
   border-color: var(--am-forest);
   color: #FFFFFF;
+}
+
+@media (max-width: 640px) {
+  .dict-tools {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .dict-tools::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dict-tools input {
+    flex: 0 0 13rem;
+  }
 }
 
 .dict-empty {
@@ -1381,8 +1407,8 @@ body.dash #kamus > :first-child > span {
 }
 
 #dictionary-list > div {
-  --tone: #7A6BC4;
-  --tint: #F0EDFB;
+  --tone: #2FA66A;
+  --tint: #EAF7EF;
   position: relative;
   overflow: hidden;
   background: var(--am-surface);
@@ -1398,9 +1424,17 @@ body.dash #kamus > :first-child > span {
   box-shadow: var(--am-shadow-hover);
 }
 
-#dictionary-list > div[data-type="susu"] { --tone: #2D7FB8; --tint: #E6F3FB; }
-#dictionary-list > div[data-type="kacang"] { --tone: #A8652A; --tint: #FBEFE3; }
-#dictionary-list > div[data-type="gluten"] { --tone: #9A7A0A; --tint: #FBF4D9; }
+#dictionary-list > div[data-type="susu"],
+#dictionary-list > div[data-type="kacang"],
+#dictionary-list > div[data-type="gluten"] {
+  --tone: #E0556A;
+  --tint: #FDECEF;
+}
+
+#dictionary-list > div[data-type="lain"] {
+  --tone: #F2B530;
+  --tint: #FFF6DF;
+}
 
 #dictionary-list > div::after {
   content: '';
@@ -1408,7 +1442,7 @@ body.dash #kamus > :first-child > span {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 5px;
+  width: 6px;
   background: var(--tone);
 }
 
