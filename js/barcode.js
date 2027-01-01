@@ -110,7 +110,7 @@
 
     try {
       const response = await fetch(
-        `${OFF_API_BASE}/${encodeURIComponent(barcode)}.json?fields=product_name,product_name_id,generic_name,brands,quantity,ingredients_text,ingredients_text_id,ingredients_text_en,image_front_small_url,image_url,nutriscore_grade,nova_group,allergens_tags`,
+        `${OFF_API_BASE}/${encodeURIComponent(barcode)}.json?fields=product_name,product_name_id,brands,ingredients_text,ingredients_text_id,ingredients_text_en`,
         {
           headers: {
             Accept: 'application/json'
@@ -135,7 +135,6 @@
       const productName =
         product.product_name_id ||
         product.product_name ||
-        product.generic_name ||
         `Produk ${barcode}`;
       const brand = product.brands ? product.brands.split(',')[0].trim() : '';
       const fullProductName = brand ? `${productName} - ${brand}` : productName;
