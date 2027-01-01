@@ -35,9 +35,15 @@
     );
     const isEstimate = aiData.sumber_data === 'perkiraan_data';
     const bahanList = Array.isArray(aiData.bahan) ? aiData.bahan : [];
+    const summaryRaw = String(aiData.ringkasan_temuan || '');
+    const isNonEdible =
+      aiData.bukan_makanan === true ||
+      bahanList.some((b) => String(b.status || '').toLowerCase() === 'bukan_makanan') ||
+      /bukan\s+(bahan\s+)?(pangan|makanan)|tidak\s+dapat\s+dimakan|alat\s+masak/i.test(summaryRaw);
 
     let dangerCount = 0;
     let warnCount = 0;
+    let nonEdibleCount = 0;
     resultCards.innerHTML = '';
 
     if (isEstimate) {
@@ -68,7 +74,11 @@
 
       let badge = '🟢 Aman';
       let cardStyle = 'bg-emerald-50 border-emerald-200';
-      if (status === 'alergi') {
+      if (status === 'bukan_makanan' || (isNonEdible && status === 'waspada')) {
+        badge = '⛔ Bukan Makanan';
+        cardStyle = 'bg-rose-50 border-rose-300';
+        nonEdibleCount++;
+      } else if (status === 'alergi') {
         badge = '🔴 Peringatan Alergi';
         cardStyle = 'bg-rose-50 border-rose-300';
         dangerCount++;
@@ -91,7 +101,12 @@
       resultCards.appendChild(card);
     });
 
-    if (dangerCount > 0) {
+    if (isNonEdible || nonEdibleCount > 0) {
+      summaryBanner.className =
+        'p-5 rounded-2xl border bg-rose-100 border-rose-400 text-rose-950 flex flex-col md:flex-row md:items-center justify-between gap-4';
+      summaryTitle.textContent = 'Tidak Dapat Dimakan (Bukan Makanan)';
+      summaryDesc.textContent = 'Input terdeteksi bukan bahan makanan/minuman yang layak dikonsumsi.';
+    } else if (dangerCount > 0) {
       summaryBanner.className =
         'p-5 rounded-2xl border bg-rose-50 border-rose-300 text-rose-900 flex flex-col md:flex-row md:items-center justify-between gap-4';
       summaryTitle.textContent = 'Tidak Disarankan (Terdeteksi Pemicu Alergi!)';

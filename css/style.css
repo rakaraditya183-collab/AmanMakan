@@ -783,7 +783,7 @@ body.dash #cek > div > :first-child > span {
 
   #cek > div > :nth-child(2) {
     grid-column: 1;
-    grid-row: 2 / span 2;
+    grid-row: 2 / span 3;
   }
 
   #cek > div > :nth-child(3) {
@@ -794,6 +794,11 @@ body.dash #cek > div > :first-child > span {
   #cek > div > :nth-child(4) {
     grid-column: 2;
     grid-row: 3;
+  }
+
+  #cek > div > :nth-child(5) {
+    grid-column: 2;
+    grid-row: 4;
   }
 }
 
