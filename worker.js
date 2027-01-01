@@ -93,21 +93,42 @@ Aturan keamanan wajib:
         return new Response(JSON.stringify({ error: 'Server AI belum dikonfigurasi.' }), { status: 500, headers });
       }
 
-      const aiRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-        {
+      const GEMINI_ENDPOINT =
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
+      const geminiBody = JSON.stringify({
+        systemInstruction: { parts: [{ text: systemInstruction }] },
+        contents: [{ role: 'user', parts: [{ text: userPayload }] }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          temperature: 0.2,
+          maxOutputTokens: 1024
+        }
+      });
+
+      const retryableStatuses = new Set([500, 502, 503, 504]);
+      let aiRes = null;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        aiRes = await fetch(`${GEMINI_ENDPOINT}?key=${apiKey}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemInstruction }] },
-            contents: [{ role: 'user', parts: [{ text: userPayload }] }],
-            generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
-          })
+          body: geminiBody
+        });
+        if (aiRes.ok || !retryableStatuses.has(aiRes.status) || attempt === 2) {
+          break;
         }
-      );
+        await new Promise((r) => setTimeout(r, 800));
+      }
 
       if (!aiRes.ok) {
-        return new Response(JSON.stringify({ error: 'Gagal menghubungi layanan AI.' }), { status: 502, headers });
+        let errSnippet = '';
+        try {
+          errSnippet = (await aiRes.text()).slice(0, 300);
+        } catch (_) {}
+        console.error('Gemini API error:', aiRes.status, errSnippet);
+        return new Response(
+          JSON.stringify({ error: `Gagal menghubungi layanan AI (Gemini ${aiRes.status}).` }),
+          { status: 502, headers }
+        );
       }
 
       const aiJson = await aiRes.json();
