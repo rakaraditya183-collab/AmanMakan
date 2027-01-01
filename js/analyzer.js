@@ -87,28 +87,46 @@ function matchKeyword(text, keyword) {
   return regex.test(text);
 }
 
-// Preprocessing gambar sebelum OCR untuk meningkatkan akurasi
-function preprocessImage(imageFile) {
+// Preprocessing gambar (File atau Canvas kamera) sebelum OCR untuk meningkatkan akurasi
+function preprocessImage(imageSource) {
   return new Promise((resolve) => {
-    const img = new Image();
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
-    const objectUrl = URL.createObjectURL(imageFile);
 
-    img.onload = () => {
-      canvas.width = img.width;
-      canvas.height = img.height;
-      ctx.filter = 'grayscale(100%) contrast(140%) brightness(105%)';
-      ctx.drawImage(img, 0, 0);
-      URL.revokeObjectURL(objectUrl);
+    const drawProcessed = (source, width, height) => {
+      // Skala optimal untuk OCR (hindari gambar terlalu besar/lambat atau terlalu kecil)
+      let targetW = width;
+      let targetH = height;
+      if (width > 1600) {
+        targetW = 1600;
+        targetH = Math.round((height * 1600) / width);
+      } else if (width < 900 && width > 0) {
+        targetW = 900;
+        targetH = Math.round((height * 900) / width);
+      }
+
+      canvas.width = targetW;
+      canvas.height = targetH;
+      ctx.filter = 'grayscale(100%) contrast(150%) brightness(108%)';
+      ctx.drawImage(source, 0, 0, targetW, targetH);
       resolve(canvas);
     };
 
+    if (imageSource instanceof HTMLCanvasElement) {
+      drawProcessed(imageSource, imageSource.width, imageSource.height);
+      return;
+    }
+
+    const img = new Image();
+    const objectUrl = URL.createObjectURL(imageSource);
+    img.onload = () => {
+      drawProcessed(img, img.width, img.height);
+      URL.revokeObjectURL(objectUrl);
+    };
     img.onerror = () => {
       URL.revokeObjectURL(objectUrl);
-      resolve(imageFile);
+      resolve(imageSource);
     };
-
     img.src = objectUrl;
   });
 }
@@ -136,6 +154,7 @@ async function runOcrOnImage(imageSource) {
 
     const cleanedText = result.data.text
       .replace(/[\r\n]+/g, ' ')
+      .replace(/[|~`]/g, '')
       .replace(/\s{2,}/g, ' ')
       .trim();
 
@@ -319,7 +338,8 @@ if (photoInput) {
     canvas.getContext('2d').drawImage(videoEl, 0, 0, canvas.width, canvas.height);
 
     stopCamera();
-    await runOcrOnImage(canvas);
+    const preprocessed = await preprocessImage(canvas);
+    await runOcrOnImage(preprocessed);
   });
 
   closeBtn.addEventListener('click', () => {
@@ -491,15 +511,18 @@ if (analyzeBtn) {
         const foundNames = foundItems.map((entry) => entry.item.name);
         const productName = document.getElementById('product-name')?.value.trim();
         const shareLines = [
-          '*Hasil Cek AmanMakan*',
-          productName ? `📦 Produk: ${productName}` : null,
-          `Status: ${summaryTitle.textContent}`,
-          dangerNames.length ? `🔴 Pemicu Alergi: ${dangerNames.join(', ')}` : null,
-          warnNames.length ? `🟡 Perlu Dibatasi: ${warnNames.join(', ')}` : null,
+          '🛡️ *HASIL CEK AMANMAKAN*',
+          productName ? `📦 *Produk:* ${productName}` : null,
+          `📋 *Status:* ${summaryTitle.textContent}`,
+          '',
+          dangerNames.length ? `🔴 *Pemicu Alergi:* ${dangerNames.join(', ')}` : null,
+          warnNames.length ? `🟡 *Perlu Dibatasi:* ${warnNames.join(', ')}` : null,
           foundNames.length === 0
-            ? 'ℹ️ Teks tidak dikenali sebagai komposisi makanan yang valid.'
-            : (dangerNames.length === 0 && warnNames.length === 0 ? '🟢 Tidak ditemukan bahan berisiko tinggi.' : null)
-        ].filter(Boolean);
+            ? 'ℹ️ _Teks tidak dikenali sebagai komposisi makanan yang valid._'
+            : (dangerNames.length === 0 && warnNames.length === 0 ? '🟢 *Info:* Tidak ditemukan bahan berisiko tinggi.' : null),
+          '',
+          '_Dicek menggunakan AmanMakan — Cek Bahan Alergen & Kimia Kemasan_'
+        ].filter((line) => line !== null);
 
         lastShareText = encodeURIComponent(shareLines.join('\n'));
         resultSection.classList.remove('hidden');
