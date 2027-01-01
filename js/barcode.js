@@ -110,7 +110,7 @@
 
     try {
       const response = await fetch(
-        `${OFF_API_BASE}/${encodeURIComponent(barcode)}.json?fields=product_name,product_name_id,brands,ingredients_text,ingredients_text_id,ingredients_text_en`,
+        `${OFF_API_BASE}/${encodeURIComponent(barcode)}.json?fields=product_name,product_name_id,generic_name,brands,categories,quantity,ingredients_text,ingredients_text_id,ingredients_text_en,image_front_small_url,image_url,nutriscore_grade,nova_group,allergens,allergens_tags,additives_tags`,
         {
           headers: {
             Accept: 'application/json'
@@ -124,54 +124,120 @@
 
       const data = await response.json();
       if (!data || data.status !== 1 || !data.product) {
+        // Kondisi C: tidak ada data produk maupun komposisi sama sekali -> sumber_data: 'kosong'
         setStatus(
-          `Produk dengan barcode ${barcode} tidak ditemukan di database Open Food Facts. Silakan ketik komposisi secara manual.`,
-          'error'
-        );
-        return;
-      }
-
-      const product = data.product;
-      const productName =
-        product.product_name_id ||
-        product.product_name ||
-        `Produk ${barcode}`;
-      const brand = product.brands ? product.brands.split(',')[0].trim() : '';
-      const fullProductName = brand ? `${productName} - ${brand}` : productName;
-
-      if (productNameInput) {
-        productNameInput.value = fullProductName;
-      }
-
-      renderProductCard(product, barcode);
-
-      const ingredients =
-        product.ingredients_text_id ||
-        product.ingredients_text ||
-        product.ingredients_text_en ||
-        '';
-
-      if (!ingredients.trim()) {
-        setStatus(
-          `Produk "${fullProductName}" ditemukan, tetapi data komposisi belum tersedia di Open Food Facts. Silakan ketik komposisi secara manual.`,
+          `Produk dengan barcode ${barcode} tidak ditemukan (sumber_data: kosong). Silakan foto kemasan (OCR) atau ketik komposisi manual.`,
           'error'
         );
         if (ingredientsInput) ingredientsInput.focus();
         return;
       }
 
-      if (ingredientsInput) {
-        ingredientsInput.value = ingredients.trim();
+      const product = data.product;
+      const rawName =
+        product.product_name_id ||
+        product.product_name ||
+        product.generic_name ||
+        '';
+      const brand = product.brands ? product.brands.split(',')[0].trim() : '';
+      const fullProductName = rawName ? (brand ? `${rawName} - ${brand}` : rawName) : '';
+
+      if (productNameInput && fullProductName) {
+        productNameInput.value = fullProductName;
       }
 
+      renderProductCard(product, barcode);
+
+      const ingredients = (
+        product.ingredients_text_id ||
+        product.ingredients_text ||
+        product.ingredients_text_en ||
+        ''
+      ).trim();
+
+      if (ingredients) {
+        // Kondisi A: ingredients_text ada -> sumber_data: 'label_resmi'
+        if (ingredientsInput) {
+          ingredientsInput.value = ingredients;
+        }
+        setStatus(
+          `Berhasil memuat komposisi resmi "${fullProductName || barcode}" dari Open Food Facts.`,
+          'success'
+        );
+
+        if (typeof window.analyzeWithAI === 'function') {
+          try {
+            await window.analyzeWithAI({
+              sumber_data: 'label_resmi',
+              komposisi: ingredients,
+              product_name: rawName || fullProductName,
+              brands: product.brands || ''
+            });
+            return;
+          } catch (_) {
+            // Fallback ke analisis lokal jika Worker AI gagal
+          }
+        }
+        if (analyzeBtn) analyzeBtn.click();
+        return;
+      }
+
+      if (rawName) {
+        // Kondisi B: nama produk ketemu, tapi ingredients_text kosong -> sumber_data: 'perkiraan_data'
+        const metadataOff = {
+          categories: product.categories || '',
+          allergens: product.allergens || '',
+          allergens_tags: Array.isArray(product.allergens_tags) ? product.allergens_tags : [],
+          additives_tags: Array.isArray(product.additives_tags) ? product.additives_tags : []
+        };
+        const kandidatLokal =
+          typeof sampleProducts !== 'undefined'
+            ? Object.entries(sampleProducts)
+                .filter(([k]) => rawName.toLowerCase().includes(k.toLowerCase()))
+                .map(([k, v]) => ({ produk: k, komposisi: v }))
+            : [];
+
+        setStatus(
+          `Produk "${fullProductName}" ditemukan tanpa komposisi resmi. Menyusun perkiraan berbasis data...`,
+          'loading'
+        );
+
+        if (typeof window.analyzeWithAI === 'function') {
+          try {
+            await window.analyzeWithAI({
+              sumber_data: 'perkiraan_data',
+              product_name: rawName,
+              brands: product.brands || '',
+              metadata_off: metadataOff,
+              kandidat_lokal: kandidatLokal
+            });
+            setStatus(
+              `Perkiraan berbasis data untuk "${fullProductName}" selesai. Wajib cek fisik kemasan!`,
+              'success'
+            );
+            return;
+          } catch (aiErr) {
+            setStatus(
+              `Gagal menyusun perkiraan AI (${aiErr.message}). Silakan foto kemasan (OCR) atau ketik manual.`,
+              'error'
+            );
+          }
+        } else {
+          setStatus(
+            `Produk "${fullProductName}" ditemukan, tetapi komposisi kosong. Silakan foto kemasan (OCR) atau ketik manual.`,
+            'error'
+          );
+        }
+        if (ingredientsInput) ingredientsInput.focus();
+        return;
+      }
+
+      // Kondisi C: tidak ada nama produk maupun komposisi
       setStatus(
-        `Berhasil memuat komposisi "${fullProductName}" dari Open Food Facts.`,
-        'success'
+        `Data produk & komposisi kosong (sumber_data: kosong). Silakan foto kemasan (OCR) atau ketik komposisi manual.`,
+        'error'
       );
-
-      if (analyzeBtn) {
-        analyzeBtn.click();
-      }
+      if (ingredientsInput) ingredientsInput.focus();
     } catch (err) {
       setStatus(
         `Gagal menghubungi Open Food Facts (${err.message}). Periksa koneksi internet Anda.`,
