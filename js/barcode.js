@@ -197,6 +197,19 @@
                 .map(([k, v]) => ({ produk: k, komposisi: v }))
             : [];
 
+        const komposisiParts = [
+          `Produk: ${rawName}`,
+          product.brands ? `Merek: ${product.brands}` : '',
+          metadataOff.categories ? `Kategori: ${metadataOff.categories}` : '',
+          metadataOff.allergens ? `Alergen: ${metadataOff.allergens}` : '',
+          metadataOff.allergens_tags.length ? `Tag Alergen: ${metadataOff.allergens_tags.join(', ')}` : '',
+          metadataOff.additives_tags.length ? `Aditif: ${metadataOff.additives_tags.join(', ')}` : '',
+          kandidatLokal.length
+            ? `Kandidat Lokal: ${kandidatLokal.map((k) => `${k.produk} (${k.komposisi})`).join('; ')}`
+            : ''
+        ].filter(Boolean);
+        const estimatedKomposisi = komposisiParts.join(' | ').slice(0, 3000);
+
         setStatus(
           `Produk "${fullProductName}" ditemukan tanpa komposisi resmi. Menyusun perkiraan berbasis data...`,
           'loading'
@@ -206,6 +219,7 @@
           try {
             await window.analyzeWithAI({
               sumber_data: 'perkiraan_data',
+              komposisi: estimatedKomposisi,
               product_name: rawName,
               brands: product.brands || '',
               metadata_off: metadataOff,

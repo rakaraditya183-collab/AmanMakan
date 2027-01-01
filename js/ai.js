@@ -119,12 +119,22 @@
   }
 
   window.analyzeWithAI = async function (payload) {
+    const bodyPayload =
+      payload && typeof payload === 'object' ? { ...payload } : { komposisi: String(payload || '') };
+
     const res = await fetch(AI_WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(bodyPayload)
     });
-    if (!res.ok) throw new Error(`Worker AI error (${res.status})`);
+    if (!res.ok) {
+      let errDetail = `Worker AI error (${res.status})`;
+      try {
+        const errJson = await res.json();
+        if (errJson?.error) errDetail = `${errDetail}: ${errJson.error}`;
+      } catch (_) {}
+      throw new Error(errDetail);
+    }
     const data = await res.json();
     renderAIResult(data);
     return data;

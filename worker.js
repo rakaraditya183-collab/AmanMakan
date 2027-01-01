@@ -52,11 +52,11 @@ export default {
         });
       }
 
-      if (sumberData === 'perkiraan_data' && !productName && !metadataOff && !kandidatLokal) {
-        return new Response(JSON.stringify({ error: 'Data produk tidak cukup untuk perkiraan_data.' }), {
-          status: 400,
-          headers
-        });
+      if (sumberData === 'perkiraan_data' && !komposisi && !productName && !metadataOff && !kandidatLokal) {
+        return new Response(
+          JSON.stringify({ error: 'Data produk atau komposisi tidak cukup untuk perkiraan_data.' }),
+          { status: 400, headers }
+        );
       }
 
       const modeInstruction =
