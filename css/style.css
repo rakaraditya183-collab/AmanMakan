@@ -1707,3 +1707,34 @@ body.dash #hero > div:first-child { padding-block: 1.75rem; }
 #hero .stat::before, #hero .stat::after { position: static; }
 #hero .stat::before, #hero .stat::after { order: -1; align-self: center; margin: 0; }
 #hero .stat { flex-direction: row; justify-content: flex-start; min-height: 0; }
+
+/* ---------- Tata letak Cek yang lebih sederhana ---------- */
+#cek .steps { display: none; }
+#cek > div { max-width: 44rem; }
+#cek div.allergy-grid { display: flex; flex-wrap: wrap; gap: .5rem; }
+#cek div.allergy-grid label { flex: 0 0 auto; width: auto; min-height: 44px; padding: .4rem .75rem; gap: .5rem; border-radius: 999px; }
+#cek .allergy-grid .pill-icon { display: none; }
+#cek .scan-zone { flex-direction: row; flex-wrap: wrap; align-items: center; min-height: 0; gap: .75rem; padding: 1.25rem; border: 2px dashed #9bb5a8; background: #f3f8f5; }
+#cek .scan-zone::after { display: none; }
+#cek .scan-zone label, #cek .scan-zone #open-cam-btn { flex: 1 1 12rem; justify-content: center; min-height: 48px; }
+#cek .scan-zone label { background: var(--am-forest); color: #fff; }
+#cek .scan-zone #open-cam-btn { background: #fff; border-color: var(--am-forest); color: var(--am-forest); }
+#cek .scan-zone #ocr-status { flex-basis: 100%; order: 3; background: none; padding: 0; font-size: .8rem; }
+#cek #camera-container { order: 4; }
+#cek .label-head::before { content: "atau ketik "; }
+#cek #analyze-btn { width: 100%; min-height: 52px; font-size: 1rem; }
+#cek div.allergy-grid input { position: static; order: -1; margin: 0; flex: none; }
+#cek div.allergy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { #cek div.allergy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#cek div.allergy-grid label { width: auto; border-radius: .75rem; line-height: 1.25; }
+#cek div.allergy-grid input { transform: none; }
+
+/* ---------- Beranda: arti warna dan riwayat terakhir ---------- */
+#hero .legend.legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; width: calc(100% - 2rem); max-width: 70rem; margin: 1rem auto; }
+#hero .legend.legend > * { padding: 1rem; background: var(--am-surface); border: 1px solid var(--am-line); border-radius: var(--am-radius-card); font-size: 1rem; justify-content: flex-start; }
+#hero .recent { width: calc(100% - 2rem); max-width: 70rem; margin: 1rem auto; display: grid; gap: .5rem; }
+#hero .recent[hidden] { display: none; }
+#hero .recent h3 { font-weight: 800; }
+#hero .recent a { display: block; min-width: 0; padding: .75rem 1rem; background: var(--am-surface); border: 1px solid var(--am-line); border-radius: .75rem; }
+#hero .recent b, #hero .recent span { display: block; font-size: .85rem; }
+#hero .recent span { color: var(--am-text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

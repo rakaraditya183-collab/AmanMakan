@@ -329,7 +329,7 @@ addEventListener('load', () => {
   const how = document.createElement('ol');
   how.className = 'how';
   how.setAttribute('aria-label', 'Cara pakai');
-  ['Pilih profil alergi', 'Foto atau ketik label', 'Lihat hasilnya'].forEach(text => {
+  ['Tandai alergi (boleh dilewati)', 'Foto atau ketik komposisi', 'Tekan Analisis'].forEach(text => {
     const li = document.createElement('li');
     li.textContent = text;
     how.append(li);
@@ -435,4 +435,46 @@ addEventListener('load', () => {
     const el = hero.querySelector(sel);
     if (el) hero.append(el);
   });
+})();
+
+// Riwayat: warna status dan filter
+(() => {
+  const list = document.getElementById('history-list');
+  if (!list) return;
+  const bar = document.createElement('div');
+  bar.className = 'hist-filter';
+  list.before(bar);
+  const empty = document.createElement('p');
+  empty.className = 'hist-none';
+  empty.textContent = 'Tidak ada riwayat dengan status ini.';
+  list.after(empty);
+  let active = 'semua';
+  const chips = [['semua', 'Semua'], ['ok', 'Aman'], ['warn', 'Batasi'], ['bad', 'Alergi'], ['unknown', 'Belum pasti']].map(([tone, label]) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.tone = tone;
+    b.addEventListener('click', () => { active = tone; apply(); });
+    bar.append(b);
+    return [tone, label, b];
+  });
+  const apply = () => {
+    const items = [...list.querySelectorAll(':scope > div')];
+    items.forEach(item => {
+      const s = item.querySelector('p')?.textContent || '';
+      item.dataset.tone = /bahaya|alergi|hindari|tidak aman|tidak disarankan|tidak dapat/i.test(s) ? 'bad'
+        : /batasi|waspada/i.test(s) ? 'warn'
+        : /relatif aman/i.test(s) ? 'ok' : 'unknown';
+    });
+    chips.forEach(([tone, label, b]) => {
+      const n = tone === 'semua' ? items.length : items.filter(i => i.dataset.tone === tone).length;
+      b.textContent = `${label} ${n}`;
+      b.setAttribute('aria-pressed', tone === active);
+    });
+    items.forEach(i => { i.hidden = active !== 'semua' && i.dataset.tone !== active; });
+    bar.hidden = !items.length;
+    empty.hidden = !items.length || items.some(i => !i.hidden);
+  };
+  new MutationObserver(apply).observe(list, { childList: true });
+  addEventListener('load', apply);
+  apply();
 })();
