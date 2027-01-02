@@ -590,12 +590,46 @@ if (analyzeBtn) {
   });
 }
 
-// Bagikan ke WhatsApp
+// Bagikan ke WhatsApp: teks disusun dari hasil yang sedang tampil di layar
 document.getElementById('share-wa-btn')?.addEventListener('click', () => {
-  if (!lastShareText) {
+  const ambil = (el, sel) => el.querySelector(sel)?.textContent.trim() || '';
+  const kartu = Array.from(document.querySelectorAll('#result-cards .result-card')).map((c) => {
+    const spans = c.querySelectorAll('span');
+    return { label: spans[1]?.textContent || '', nama: ambil(c, 'h4'), info: ambil(c, 'p') };
+  });
+  if (!kartu.length) {
     alert('Silakan lakukan analisis komposisi terlebih dahulu sebelum membagikan.');
     return;
   }
-  window.open(`https://wa.me/?text=${lastShareText}`, '_blank');
+
+  const produk = document.getElementById('product-name')?.value.trim();
+  const baris = ['🛡️ *HASIL CEK AMANMAKAN*', ''];
+  if (produk) baris.push(`📦 Produk: *${produk}*`);
+  baris.push(`📋 Status: *${document.getElementById('summary-title').textContent.trim()}*`);
+  baris.push(document.getElementById('summary-desc').textContent.trim());
+
+  let sisa = kartu;
+  [
+    ['⛔ *BUKAN MAKANAN*', /⛔/, true],
+    ['🔴 *PERINGATAN ALERGI*', /🔴/, true],
+    ['🟡 *PERLU DIWASPADAI*', /🟡/, true],
+    ['🟢 *BAHAN LAIN*', /./, false]
+  ].forEach(([judul, pola, rinci]) => {
+    const isi = sisa.filter((k) => pola.test(k.label));
+    sisa = sisa.filter((k) => !isi.includes(k));
+    if (!isi.length) return;
+    baris.push('', judul);
+    if (rinci) isi.forEach((k) => baris.push(`• *${k.nama}*`, `   ${k.info}`));
+    else baris.push(isi.map((k) => k.nama).join(', '));
+  });
+
+  // Catatan AI (termasuk sumber komposisi jika dari pencarian web)
+  const catatan = Array.from(document.querySelectorAll('#result-cards p'))
+    .find((p) => p.textContent.trim().startsWith('Catatan:'));
+  if (catatan) baris.push('', `📝 ${catatan.textContent.trim()}`);
+
+  baris.push('', '_Edukasi awal, bukan pengganti label asli atau saran medis._');
+  baris.push(`Cek juga: ${location.origin}${location.pathname}`);
+  window.open(`https://wa.me/?text=${encodeURIComponent(baris.join('\n'))}`, '_blank');
 });
 })();
