@@ -212,9 +212,10 @@
         return;
       }
 
-      if (rawName) {
+      if (barcode) {
         // Kondisi B: nama produk ketemu, tapi ingredients_text kosong -> sumber_data: 'perkiraan_data'
         const metadataOff = {
+          barcode,
           categories: product.categories || '',
           allergens: product.allergens || '',
           allergens_tags: Array.isArray(product.allergens_tags) ? product.allergens_tags : [],
@@ -228,6 +229,7 @@
             : [];
 
         const komposisiParts = [
+          `Barcode: ${barcode}`,
           `Produk: ${rawName}`,
           product.brands ? `Merek: ${product.brands}` : '',
           metadataOff.categories ? `Kategori: ${metadataOff.categories}` : '',
@@ -250,7 +252,7 @@
             await window.analyzeWithAI({
               sumber_data: 'perkiraan_data',
               komposisi: estimatedKomposisi,
-              product_name: rawName,
+              product_name: rawName || `Barcode ${barcode}`,
               brands: product.brands || '',
               metadata_off: metadataOff,
               kandidat_lokal: kandidatLokal
