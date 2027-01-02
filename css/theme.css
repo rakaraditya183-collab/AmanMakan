@@ -108,3 +108,34 @@ body.dash #riwayat { background: transparent; border: 0; padding-top: 2rem; }
 #kamus #dictionary-list > div h3 { grid-column: 2; grid-row: 2; font-size: 1rem; line-height: 1.3; }
 #kamus #dictionary-list > div p { align-self: start; font-size: .88rem; padding-top: .4rem; }
 #kamus #dictionary-list button[data-dict-test] { border: 0; border-radius: 999px; background: var(--am-primary-soft); color: var(--am-primary); padding-inline: .9rem; }
+
+/* ===== Hiasan: warna tetap, tampilan lebih hidup (hapus blok ini untuk membatalkan) ===== */
+:root { --am-pop: #C8F26B; }
+body.dash { background: radial-gradient(#1E2A7812 1px, transparent 1px) 0 0 / 22px 22px, var(--am-paper); }
+
+/* Beranda */
+body.dash #hero > div:first-child { background: radial-gradient(circle at 92% 8%, #DDE3FF, transparent 48%), #fff; }
+body.dash #hero h1 span { background: linear-gradient(transparent 68%, var(--am-pop) 68%); }
+body.dash #hero a[href="#cek"] { box-shadow: 0 6px 0 var(--am-pop); }
+body.dash #hero .sample { box-shadow: 12px 12px 0 var(--am-forest); }
+#hero .how li::before { background: var(--am-forest) !important; color: var(--am-pop) !important; }
+body.dash #hero .guide-ok { background: #EEFAF3; border-left: 6px solid #2FA866; }
+body.dash #hero .guide-warn { background: #FFF8E6; border-left: 6px solid #F2B233; }
+body.dash #hero .guide-bad { background: #FFF0F2; border-left: 6px solid #E05566; }
+
+/* Cek */
+#cek .cek-card { border-top: 5px solid var(--am-forest); box-shadow: var(--am-shadow-soft); }
+#cek .allergy-pill:has(input:checked) { background: var(--am-primary-soft); border-color: var(--am-forest); }
+
+/* Judul bagian */
+#cek h2, #kamus h2, #riwayat h2 { text-decoration: underline; text-decoration-color: var(--am-pop); text-decoration-thickness: .28em; text-underline-offset: .1em; text-decoration-skip-ink: none; }
+
+/* Kamus */
+#kamus #dictionary-list > div { border-top: 5px solid var(--am-primary); box-shadow: var(--am-shadow-soft); transition: transform .2s; }
+#kamus #dictionary-list > div:hover { transform: translateY(-3px); }
+
+/* Footer */
+footer { border-top: 4px solid var(--am-forest); }
+footer .font-semibold { color: var(--am-forest); }
+
+@media (prefers-reduced-motion: reduce) { #kamus #dictionary-list > div { transition: none; } }
