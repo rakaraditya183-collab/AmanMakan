@@ -13,6 +13,14 @@ Sub-Tema: **Pelayanan Masyarakat (Public Service)**.
 4. **Indikator Keamanan, Saran Alternatif & Dashboard:** Ringkasan status yang jelas (**Relatif Aman**, **Perlu Dibatasi**, **Tidak Disarankan / Pemicu Alergi**), saran alternatif yang lebih aman, label khusus seperti **Ramah Anak**, serta tampilan dashboard responsif dan statistik ringkas riwayat di Beranda.
 5. **Kamus Istilah Kemasan Populer (`#kamus`):** Menampilkan seluruh **56 istilah bahan, alergen, dan kode E-number** yang tersebar ke dalam **12 kelompok kategori** (Susu, Kacang & Kedelai, Gluten, Telur & Seafood, Alergen Lain, Gula & Pemanis, Pewarna, Pengawet, Penyedap, Perisa & Lemak, Stimulan & Khusus, Bahan & Bumbu Alami, serta Aditif & Nutrisi), lengkap dengan pencarian semua alias/kode E-number dan tombol **Uji di Cek Komposisi**.
 6. **Bagikan ke WhatsApp & Riwayat (`#riwayat`):** Kirim ringkasan hasil pengecekan ke WhatsApp (`wa.me`) dan simpan riwayat pengecekan secara otomatis di `localStorage` (`amanmakan_history`, tanpa batas jumlah dan bebas duplikasi berulang), lengkap dengan tombol **Cek Ulang** (memulihkan komposisi beserta profil alergi), **Hapus** satuan, dan **Hapus Semua Riwayat**.
+7. **Scan Barcode & Open Food Facts (`js/barcode.js`):** Memindai barcode kemasan atau mencari nomor barcode lewat **Open Food Facts API** untuk mengambil nama produk dan komposisi (`label_resmi`), atau menyusun perkiraan berbasis data (`perkiraan_data`) dari metadata produk dan kandidat lokal jika komposisi kosong.
+8. **Analisis AI (Cloudflare Worker + Gemini, `js/ai.js` & `worker.js`):** Mengirim komposisi atau metadata produk ke `worker.js` di Cloudflare Worker untuk dianalisis menggunakan **Gemini API**, lalu menampilkan ringkasan temuan, daftar bahan, dan catatan bersama indikator keamanan dari database lokal.
+
+## File Terkait
+- `css/theme.css` — Tema tampilan dan gaya visual tambahan.
+- `js/barcode.js` — Pemindai barcode dan integrasi Open Food Facts API.
+- `js/ai.js` — Integrasi frontend dengan Cloudflare Worker AI dan tampilan hasil analisis AI.
+- `worker.js` — Cloudflare Worker untuk meneruskan permintaan analisis ke Gemini API.
 
 ## Panduan Indikator Keamanan
 - 🟢 **Aman:** Bahan umum atau bahan tambahan pangan yang relatif aman dikonsumsi dalam batas wajar.
